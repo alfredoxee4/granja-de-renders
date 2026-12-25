@@ -4,7 +4,7 @@
     python juntar.py faltan trabajo.json --cuadros fuera                 (escribe los que faltan o vienen rotos, listos para «obrero.py --solo»)
     python juntar.py unir trabajo.json --cuadros fuera --salida entrega --entrega ffv1,prores,cuadros
     python juntar.py comparar carpetaA carpetaB                          (los mismos cuadros hechos en dos maquinas: cuanto se diferencian)
-    python juntar.py sacar escena.mkv carpeta [--cuadros 10-20]          (vuelve a sacar los PNG de 16 bits con transparencia)
+    python juntar.py sacar escena.mkv carpeta (vuelve a sacar los PNG de 16 bits con transparencia)
 
 La entrega trae, por escena, <escena>.mkv (FFV1 de 10 bits con transparencia, sin perdida) o <escena>.mov (ProRes 4444),
 mas muestra.mp4, hoja.jpg y resumen.json (que hizo cada maquina y los avisos).
@@ -18,7 +18,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from obrero import huella, solo, tareas
+from obrero import huella, rango, solo, tareas
 
 EXT = {'PNG': 'png', 'EXR': 'exr'}
 
@@ -114,9 +114,10 @@ def video(rutas, salida, fps, tipo):
 def hoja(rutas, salida, n=12):
     ims = []
     for r in [rutas[int((i + .5) * len(rutas) / min(n, len(rutas)))] for i in range(min(n, len(rutas)))]:
-        im = leer(r); im = cv2.resize(im[..., :3] * im[..., 3:] + .42 * (1 - im[..., 3:]), (360, round(360 * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA); cv2.putText(im, f'{r.parent.name} {r.stem[2:]}', (8, 22), 0, .55, (1, 1, 1), 1, cv2.LINE_AA); ims.append(im)
+        im = leer(r); im = cv2.resize(im[..., :3] * im[..., 3:] + .42 * (1 - im[..., 3:]), (360, round(360 * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA)
+        im = np.uint8(np.clip(im, 0, 1) * 255); cv2.putText(im, f'{r.parent.name} {r.stem[2:]}', (8, 22), 0, .55, (255, 255, 255), 1, cv2.LINE_AA); ims.append(im)
     while len(ims) % 6 and len(ims) > 6: ims.append(np.zeros_like(ims[0]))
-    filas = [np.hstack(ims[i:i + 6]) for i in range(0, len(ims), 6)]; cv2.imwrite(str(salida), np.uint8(np.clip(np.vstack(filas), 0, 1) * 255), [cv2.IMWRITE_JPEG_QUALITY, 88])
+    filas = [np.hstack(ims[i:i + 6]) for i in range(0, len(ims), 6)]; cv2.imwrite(str(salida), np.vstack(filas), [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
 def unir(T, carpeta, pedidos, salida, entrega, fps):
@@ -162,8 +163,10 @@ def main():
     A('orden', choices=('faltan', 'unir', 'comparar', 'sacar')); A('uno'); A('dos', nargs='?'); A('--cuadros', default='fuera'); A('--solo', default=''); A('--salida', default='entrega'); A('--entrega', default='ffv1'); a = ap.parse_args()
     if a.orden == 'comparar': return comparar(a.uno, a.dos)
     if a.orden == 'sacar':
-        Path(a.dos).mkdir(parents=True, exist_ok=True); r = json.loads((Path(a.uno).parent / 'resumen.json').read_text())['escenas'][Path(a.uno).stem]; primero = int(r.split('-')[0].split(',')[0])
-        return subprocess.run([ffmpeg(), '-v', 'error', '-y', '-i', a.uno, '-vf', 'scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=rgba64be', '-start_number', str(primero), str(Path(a.dos) / 'c_%04d.png')], check=True)
+        d = Path(a.dos); d.mkdir(parents=True, exist_ok=True); n = rango(json.loads((Path(a.uno).parent / 'resumen.json').read_text())['escenas'][Path(a.uno).stem])
+        subprocess.run([ffmpeg(), '-v', 'error', '-y', '-i', a.uno, '-vf', 'scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=rgba64be', '-start_number', '0', str(d / 't_%05d.png')], check=True)
+        for i, f in enumerate(n): os.replace(d / f't_{i:05d}.png', d / f'c_{f:04d}.png')
+        return print(f'{len(n)} cuadros en {d}')
     T = json.loads(Path(a.uno).read_text()); pedidos = solo(a.solo) if a.solo else tareas(T); carpeta = Path(a.cuadros)
     if a.orden == 'faltan': visto = repaso(T, carpeta, pedidos)[1]; print(escribir([t for t in pedidos if not visto[t]])); return
     unir(T, carpeta, pedidos, Path(a.salida), a.entrega, T.get('fps', 60))

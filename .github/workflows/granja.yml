@@ -7,9 +7,6 @@ on:
     paths: [granja/LANZAR.json]
 permissions:
   contents: read
-concurrency:
-  group: granja-${{ github.ref_name }}
-  cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-24.04
