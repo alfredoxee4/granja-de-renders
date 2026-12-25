@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Obrero de la granja: renderiza en ESTA maquina los cuadros que le tocan de un trabajo de Blender.
+
+    python obrero.py trabajo.json --parte 0 --de 40 --salida fuera
+    python obrero.py trabajo.json --solo "01_chasis:12-20,33;04_ruedas:7" --salida fuera
+    python obrero.py trabajo.json --medir 3 --salida fuera            (cuanto tarda esta maquina)
+
+Cada cuadro sale entero como <salida>/<escena>/c_0001.<ext> (primero con otro nombre, y al terminar se le pone el bueno,
+asi nunca queda uno a medias). Si se corta y se vuelve a lanzar, salta los que ya estan. Ver LEEME.md.
+"""
+import argparse, hashlib, json, os, platform, re, socket, sys, time
+from pathlib import Path
+
+
+def rango(texto):
+    """'1-5,9' -> [1, 2, 3, 4, 5, 9]"""
+    lista = []
+    for q in str(texto).replace(' ', '').split(','):
+        if not q: continue
+        m = re.fullmatch(r'(-?\d+)-(-?\d+)', q)
+        lista += range(int(m[1]), int(m[2]) + 1) if m else [int(q)]
+    return lista
+
+
+def tareas(trabajo):
+    """Todos los cuadros del trabajo en orden: [(escena, cuadro), ...]"""
+    return [(e['escena'], f) for e in trabajo['escenas'] for f in rango(e['cuadros'])]
+
+
+def repartir(lista, parte, de, pesos=None):
+    """Los cuadros que le tocan a una maquina. Van salteados (1, 41, 81...), para que los pesados y los livianos queden
+    parejos. Con pesos [4, 1, 1] la primera maquina recibe cuatro veces mas que cada una de las otras."""
+    if not pesos: return lista[parte::de]
+    lleva = [0.0] * len(pesos); mios = []
+    for t in lista:
+        k = min(range(len(pesos)), key=lambda i: ((lleva[i] + 1) / pesos[i], i)) ; lleva[k] += 1
+        if k == parte: mios.append(t)
+    return mios
+
+
+def solo(texto):
+    return [(e.strip(), f) for g in texto.split(';') if g.strip() for e, r in [g.rsplit(':', 1)] for f in rango(r)]
+
+
+def tarjeta(cual):
+    """Enciende la tarjeta grafica si hay. Devuelve el nombre de lo que se usa."""
+    import bpy
+    if cual == 'cpu': return None
+    pref = bpy.context.preferences.addons['cycles'].preferences
+    for tipo in ('OPTIX', 'CUDA', 'METAL', 'HIP', 'ONEAPI'):
+        try: pref.compute_device_type = tipo; disp = pref.get_devices_for_type(tipo)
+        except (TypeError, AttributeError, RuntimeError): continue
+        disp = [d for d in disp if d.type == tipo]
+        if disp:
+            for d in pref.devices: d.use = d.type == tipo
+            return f'{tipo}: ' + ', '.join(d.name for d in disp)
+    if cual == 'gpu': sys.exit('Esta maquina no tiene tarjeta grafica que Blender pueda usar')
+    return None
+
+
+def completa():
+    """Una escena que busca archivos de otra computadora saldria distinta aqui. Lo que es de Blender (por ejemplo el suavizado por
+    angulo) se vuelve a enlazar con el de esta maquina; si falta algo mas, se detiene en vez de renderizar mal."""
+    import bpy
+    falta, propios = [], Path(bpy.utils.system_resource('DATAFILES')); existe = lambda r: Path(bpy.path.abspath(r)).exists()
+    for l in bpy.data.libraries:
+        if existe(l.filepath): continue
+        partes = Path(bpy.path.abspath(l.filepath)).parts; aqui = propios.joinpath(*partes[partes.index('datafiles') + 1:]) if 'datafiles' in partes else None
+        if aqui and aqui.exists(): l.filepath = str(aqui); l.reload(); print(f'Enlazado con el de esta maquina: {aqui.name}', flush=True)
+        else: falta.append(l.filepath)
+    falta += [i.filepath for i in bpy.data.images if i.source in ('FILE', 'SEQUENCE', 'MOVIE') and i.users and not i.packed_file and i.filepath and not existe(i.filepath)]
+    falta += [f.filepath for f in bpy.data.fonts if f.filepath != '<builtin>' and not f.packed_file and not existe(f.filepath)]
+    if falta: sys.exit('A la escena le faltan archivos: ' + ', '.join(falta) + '. Empacalos dentro del .blend con bpy.ops.file.pack_all()')
+
+
+def procesador():
+    try: return next(l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name'))
+    except (OSError, StopIteration): return platform.processor() or platform.machine()
+
+
+def huella(ruta): return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = ap.add_argument
+    A('trabajo'); A('--salida', required=True); A('--parte', type=int, default=0); A('--de', type=int, default=1); A('--pesos', default='', help='velocidad de cada maquina, por ejemplo 4,1,1')
+    A('--solo', default='', help='cuadros sueltos: "escena:1-5,9;otra:3"'); A('--medir', type=int, default=0, help='renderiza solo N cuadros repartidos por el trabajo y dice cuanto tarda')
+    A('--equipo', choices=('auto', 'cpu', 'gpu'), default='auto'); A('--hilos', type=int, default=0); A('--minutos', type=float, default=0, help='se detiene solo antes de este tiempo'); A('--maquina', default=''); A('--rehacer', action='store_true')
+    a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else None)
+    ini = time.time(); tj = Path(a.trabajo).resolve(); T = json.loads(tj.read_text()); sal = Path(a.salida).resolve(); sal.mkdir(parents=True, exist_ok=True)
+    yo = re.sub(r'[^\w.-]', '_', a.maquina or f'{socket.gethostname()}_{a.parte}'); ext = {'PNG': 'png', 'EXR': 'exr'}[T.get('formato', 'PNG').upper()]
+    todas = tareas(T); mias = solo(a.solo) if a.solo else repartir(todas, a.parte, a.de, [float(p) for p in a.pesos.split(',')] if a.pesos else None)
+    if a.medir: n = min(a.medir, len(todas)); mias = [todas[int((i + .5) * len(todas) / n)] for i in range(n)]
+    ruta = lambda t: sal / t[0] / f'c_{t[1]:04d}.{ext}'; faltan = [t for t in mias if a.rehacer or not ruta(t).exists()]
+    print(f'{yo}: me tocan {len(mias)} cuadros y me faltan {len(faltan)}', flush=True)
+    if not faltan: return
+    import bpy
+    archivo = tj.parent / T['archivo']; bpy.ops.wm.open_mainfile(filepath=str(archivo), load_ui=False)
+    if T.get('blender') and not bpy.app.version_string.startswith(T['blender']): sys.exit(f'Este trabajo es para Blender {T["blender"]} y aqui hay {bpy.app.version_string}: los cuadros no unirian igual')
+    completa(); gpu = tarjeta(a.equipo); reg = sal / '_registro'; reg.mkdir(exist_ok=True); diario = open(reg / f'{yo}.jsonl', 'a')
+    ficha = dict(maquina=yo, equipo=gpu or procesador(), nucleos=len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count(), blender=bpy.app.version_string, archivo=huella(archivo)[:16])
+    print(json.dumps(ficha, ensure_ascii=False), flush=True); listas, seg = set(), []
+    # Primero todos los cuadros de una escena y luego los de la siguiente: asi Blender guarda en memoria lo que no cambia
+    orden = {e['escena']: i for i, e in enumerate(T['escenas'])}
+    for k, (esc, f) in enumerate(sorted(faltan, key=lambda t: (orden.get(t[0], 99), t[1]))):
+        media = sorted(seg)[len(seg) // 2] if seg else 0
+        if a.minutos and time.time() - ini + 1.6 * media > a.minutos * 60: print(f'Se acaba el tiempo: quedan {len(faltan) - k} cuadros sin hacer', flush=True); break
+        if esc not in bpy.data.scenes: sys.exit(f'No existe la escena «{esc}». Hay: {", ".join(s.name for s in bpy.data.scenes)}')
+        sc = bpy.data.scenes[esc]; r = sc.render
+        if esc not in listas:
+            listas.add(esc); r.engine = 'CYCLES'; r.use_persistent_data = True; r.use_file_extension = False; r.use_overwrite = True; r.use_compositing = bool(T.get('compositor', False)); r.use_sequencer = False
+            if T.get('ancho'): r.resolution_x, r.resolution_y, r.resolution_percentage = T['ancho'], T['alto'], 100
+            c = sc.cycles; c.device = 'GPU' if gpu else 'CPU'; c.seed = T.get('semilla', c.seed); c.use_animated_seed = False
+            if T.get('muestras'): c.samples = T['muestras']
+            if c.use_denoising: c.denoising_use_gpu = False      # el mismo limpiador de ruido en todas las maquinas
+            if a.hilos: r.threads_mode, r.threads = 'FIXED', a.hilos
+            i = r.image_settings
+            if hasattr(i, 'media_type'): i.media_type = 'IMAGE'
+            if ext == 'png': i.file_format, i.color_mode, i.color_depth, i.compression = 'PNG', 'RGBA', str(T.get('bits', 16)), 15
+            else: i.file_format, i.color_mode, i.color_depth, i.exr_codec, i.quality = "OPEN_EXR", "RGBA", "16", "DWAB", 97
+        t0 = time.time(); fin = ruta((esc, f)); fin.parent.mkdir(exist_ok=True); tmp = fin.with_name(f'_{yo}_{fin.name}')
+        sc.frame_set(f); r.filepath = str(tmp); bpy.ops.render.render(write_still=True, scene=esc); os.replace(tmp, fin); seg.append(time.time() - t0)
+        diario.write(json.dumps(dict(ficha, escena=esc, cuadro=f, segundos=round(seg[-1], 2), sha256=huella(fin), hora=round(time.time()))) + '\n'); diario.flush()
+        print(f'{esc} {f}: {seg[-1]:.1f} s ({k + 1}/{len(faltan)})', flush=True)
+    if seg:
+        resto = seg[1:] or seg; m = sum(resto) / len(resto)
+        print(f'LISTO {yo}: {len(seg)} cuadros en {time.time() - ini:.0f} s. El primero {seg[0]:.1f} s; los demas {m:.1f} s cada uno. El trabajo entero ({len(todas)} cuadros) serian {m * len(todas) / 60:.0f} min en esta sola maquina', flush=True)
+
+
+if __name__ == '__main__': main()

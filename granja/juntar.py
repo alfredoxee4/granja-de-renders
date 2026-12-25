@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Junta los pedazos que hizo cada maquina y comprueba que unan perfecto.
+
+    python juntar.py faltan trabajo.json --cuadros fuera                 (escribe los que faltan o vienen rotos, listos para «obrero.py --solo»)
+    python juntar.py unir trabajo.json --cuadros fuera --salida entrega --entrega ffv1,prores,cuadros
+    python juntar.py comparar carpetaA carpetaB                          (los mismos cuadros hechos en dos maquinas: cuanto se diferencian)
+    python juntar.py sacar escena.mkv carpeta [--cuadros 10-20]          (vuelve a sacar los PNG de 16 bits con transparencia)
+
+La entrega trae, por escena, <escena>.mkv (FFV1 de 10 bits con transparencia, sin perdida) o <escena>.mov (ProRes 4444),
+mas muestra.mp4, hoja.jpg y resumen.json (que hizo cada maquina y los avisos).
+"""
+import argparse, collections, json, os, shutil, statistics, subprocess, sys
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from pathlib import Path
+
+os.environ.setdefault('OPENCV_IO_ENABLE_OPENEXR', '1')
+import cv2
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+from obrero import huella, solo, tareas
+
+EXT = {'PNG': 'png', 'EXR': 'exr'}
+
+
+def comprimir(lista):
+    """[1, 2, 3, 9] -> '1-3,9'"""
+    s = []
+    for f in sorted(lista):
+        if s and f == s[-1][1] + 1: s[-1][1] = f
+        else: s.append([f, f])
+    return ','.join(f'{a}-{b}' if a != b else str(a) for a, b in s)
+
+
+def leer(ruta):
+    """Cuadro en BGRA de 0 a 1, o None si viene roto."""
+    im = cv2.imread(str(ruta), cv2.IMREAD_UNCHANGED)
+    if im is None or im.ndim != 3: return None
+    im = im.astype('f4') / {'uint8': 255, 'uint16': 65535}.get(str(im.dtype), 1)
+    return im if im.shape[2] == 4 else np.dstack([im, np.ones(im.shape[:2], 'f4')])
+
+
+def mirar(ruta):
+    """Luz de todo el cuadro y de cada tercio (arriba, centro, abajo), contando solo lo que se ve."""
+    im = leer(ruta)
+    if im is None or not np.isfinite(im).all(): return None
+    luz = cv2.resize((im[..., :3] @ np.float32([.0722, .7152, .2126])) * im[..., 3], None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); h = luz.shape[0] // 3
+    return dict(alto=im.shape[0], ancho=im.shape[1], luz=[float(z.mean()) for z in (luz, luz[:h], luz[h:2 * h], luz[2 * h:])], cubre=float((im[..., 3] > .02).mean()))
+
+
+def repaso(T, carpeta, pedidos):
+    """Mira todos los cuadros a la vez con todos los nucleos. Devuelve {(escena, cuadro): datos o None}"""
+    ext = EXT[T.get('formato', 'PNG').upper()]; rutas = {t: carpeta / t[0] / f'c_{t[1]:04d}.{ext}' for t in pedidos}; hay = [t for t in pedidos if rutas[t].exists()]
+    with ProcessPoolExecutor() as p: visto = dict(zip(hay, p.map(mirar, [rutas[t] for t in hay], chunksize=4)))
+    medidas = collections.Counter((v['ancho'], v['alto']) for v in visto.values() if v); bien = medidas.most_common(1)[0][0] if medidas else None
+    return rutas, {t: v if (v := visto.get(t)) and (v['ancho'], v['alto']) == bien else None for t in pedidos}
+
+
+def registros(carpeta):
+    r = {}
+    for j in sorted((carpeta / '_registro').glob('*.jsonl')):
+        for l in j.read_text().splitlines():
+            d = json.loads(l); r[(d['escena'], d['cuadro'])] = d
+    return r
+
+
+def saltos(visto, reg):
+    """Compara la luz de cada cuadro con el promedio de sus dos vecinos. Un cuadro suelto que se sale es un parpadeo; si se salen todos
+    los de un mismo procesador, esa maquina no esta dando la misma imagen."""
+    raros, grupo = [], collections.defaultdict(list)
+    for (e, f), v in visto.items():
+        a, b = visto.get((e, f - 1)), visto.get((e, f + 1))
+        if not (v and a and b): continue
+        d = [(v['luz'][k] - (a['luz'][k] + b['luz'][k]) / 2) / max(v['luz'][k], a['luz'][k], b['luz'][k], .004) for k in range(4)]
+        grupo[reg.get((e, f), {}).get('equipo', '?')].append(d[0]); raros.append(((e, f), max(d, key=abs)))
+    todos = sorted(abs(x) for _, x in raros); limite = max(.006, 8 * todos[len(todos) // 2]) if todos else 0
+    return [dict(escena=e, cuadro=f, salto=round(100 * x, 2)) for (e, f), x in raros if abs(x) > limite], {k: dict(cuadros=len(v), desvio_medio=round(100 * statistics.fmean(v), 4)) for k, v in grupo.items()}
+
+
+def ffmpeg():
+    if shutil.which('ffmpeg'): return 'ffmpeg'
+    import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def rellenar(im):
+    """Extiende el color unos pixeles hacia lo transparente: asi, al comprimir, el borde no se oscurece."""
+    c, a = im[..., :3], im[..., 3]; hecho = (a > .004).astype('f4')
+    if hecho.all(): return im
+    for lado in (3, 9, 25):
+        s = cv2.blur(hecho, (lado, lado)); m = cv2.blur(c * hecho[..., None], (lado, lado)) / np.maximum(s, 1e-6)[..., None]
+        nuevo = (hecho == 0) & (s > 1e-4); c = np.where(nuevo[..., None], m, c); hecho = np.where(nuevo, 1, hecho).astype('f4')
+    return np.dstack([c, a])
+
+
+def video(rutas, salida, fps, tipo):
+    """Cuadros seguidos -> un video. ffv1 y prores guardan la transparencia; la muestra va sobre gris."""
+    h, w = leer(rutas[0]).shape[:2]; bt = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv']
+    fmt = {'ffv1': ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuva444p10le', '-c:v', 'ffv1', '-level', '3', '-coder', '2', '-context', '1', '-g', '1', '-slices', '16', '-slicecrc', '1'],
+           'prores': ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuva444p10le', '-c:v', 'prores_ks', '-profile:v', '4', '-alpha_bits', '16', '-qscale:v', '4', '-vendor', 'apl0'],
+           'muestra': ['-vf', 'scale=720:-2:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '21', '-preset', 'veryfast', '-movflags', '+faststart']}[tipo]
+    p = subprocess.Popen([ffmpeg(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24' if tipo == 'muestra' else 'bgra64le', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', *fmt, *bt, str(salida)], stdin=subprocess.PIPE)
+
+    def uno(r):
+        im = leer(r)
+        if tipo == 'muestra': return np.uint8(np.clip(im[..., :3] * im[..., 3:] + .42 * (1 - im[..., 3:]), 0, 1) * 255 + .5).tobytes()
+        return np.uint16(np.clip(rellenar(im), 0, 1) * 65535 + .5).tobytes()
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        for i in range(0, len(rutas), 32):
+            for b in pool.map(uno, rutas[i:i + 32]): p.stdin.write(b)
+    p.stdin.close()
+    if p.wait(): sys.exit(f'ffmpeg no pudo hacer {salida}')
+
+
+def hoja(rutas, salida, n=12):
+    ims = []
+    for r in [rutas[int((i + .5) * len(rutas) / min(n, len(rutas)))] for i in range(min(n, len(rutas)))]:
+        im = leer(r); im = cv2.resize(im[..., :3] * im[..., 3:] + .42 * (1 - im[..., 3:]), (360, round(360 * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA); cv2.putText(im, f'{r.parent.name} {r.stem[2:]}', (8, 22), 0, .55, (1, 1, 1), 1, cv2.LINE_AA); ims.append(im)
+    while len(ims) % 6 and len(ims) > 6: ims.append(np.zeros_like(ims[0]))
+    filas = [np.hstack(ims[i:i + 6]) for i in range(0, len(ims), 6)]; cv2.imwrite(str(salida), np.uint8(np.clip(np.vstack(filas), 0, 1) * 255), [cv2.IMWRITE_JPEG_QUALITY, 88])
+
+
+def unir(T, carpeta, pedidos, salida, entrega, fps):
+    salida.mkdir(parents=True, exist_ok=True); rutas, visto = repaso(T, carpeta, pedidos); reg = registros(carpeta); faltan = [t for t in pedidos if not visto[t]]
+    if faltan: sys.exit('Faltan cuadros: ' + escribir(faltan))
+    distintos = [t for t in pedidos if t in reg and reg[t]['sha256'] != huella(rutas[t])]; raros, equipos = saltos(visto, reg); maq = collections.defaultdict(list)
+    for t in pedidos:
+        if t in reg: maq[reg[t]['maquina']].append(reg[t])
+    tabla = [dict(maquina=m, equipo=v[0]['equipo'], nucleos=v[0]['nucleos'], cuadros=len(v), segundos_por_cuadro=round(statistics.median(d['segundos'] for d in v), 1), total_min=round(sum(d['segundos'] for d in v) / 60, 1)) for m, v in sorted(maq.items(), key=lambda x: (len(x[0]), x[0]))]
+    horas = [d['hora'] for d in reg.values()]; ini = min((d['hora'] - d['segundos'] for d in reg.values()), default=0)
+    res = dict(trabajo=T['nombre'], cuadros=len(pedidos), maquinas=len(tabla), minutos_de_reloj=round((max(horas, default=0) - ini) / 60, 1), minutos_en_una_sola=round(sum(d['segundos'] for d in reg.values()) / 60, 1),
+               cambiados_en_el_camino=[f'{e}:{f}' for e, f in distintos], posibles_parpadeos=raros, por_procesador=equipos, tabla=tabla)
+    escenas = collections.OrderedDict()
+    for t in pedidos: escenas.setdefault(t[0], []).append(t)
+    res['escenas'] = {e: comprimir(f for _, f in ts) for e, ts in escenas.items()}
+    for que in [q for q in entrega.split(',') if q in ('ffv1', 'prores')]:
+        for e, ts in escenas.items(): video([rutas[t] for t in ts], salida / f'{e}.{"mkv" if que == "ffv1" else "mov"}', fps, que)
+    if 'cuadros' in entrega:
+        for t in pedidos: (salida / t[0]).mkdir(exist_ok=True); shutil.copy2(rutas[t], salida / t[0] / rutas[t].name)
+    if EXT[T.get('formato', 'PNG').upper()] == 'png' and len(pedidos) > 1: video([rutas[t] for t in pedidos], salida / 'muestra.mp4', fps, 'muestra')
+    hoja([rutas[t] for t in pedidos], salida / 'hoja.jpg'); (salida / 'resumen.json').write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    print(f'## {T["nombre"]}: {len(pedidos)} cuadros con {len(tabla)} maquinas\n\n{res["minutos_de_reloj"]} minutos de reloj; en una sola habrian sido {res["minutos_en_una_sola"]} minutos.\n')
+    print('| Maquina | Procesador | Nucleos | Cuadros | Segundos por cuadro | Minutos |\n|---|---|---|---|---|---|'); [print(f'| {m["maquina"]} | {m["equipo"]} | {m["nucleos"]} | {m["cuadros"]} | {m["segundos_por_cuadro"]} | {m["total_min"]} |') for m in tabla]
+    print(f'\nArchivos cambiados en el camino: {len(distintos)}. Posibles parpadeos: {len(raros)} {raros[:12]}\n\nDesvio de luz por procesador (en %): {equipos}')
+
+
+def escribir(lista):
+    g = collections.OrderedDict()
+    for e, f in lista: g.setdefault(e, []).append(f)
+    return ';'.join(f'{e}:{comprimir(fs)}' for e, fs in g.items())
+
+
+def comparar(A, B):
+    peor = []
+    for r in sorted(p for p in Path(A).rglob('c_*.*') if (Path(B) / p.relative_to(A)).exists()):
+        a, b = leer(r), leer(Path(B) / r.relative_to(A)); a[..., :3] *= a[..., 3:]; b[..., :3] *= b[..., 3:]; d = np.abs(a - b); m = float(np.mean(d ** 2)); peor.append(float(d.max()) * 255)
+        print(f'{r.relative_to(A)}: {"IDENTICOS" if m == 0 else f"PSNR {10 * np.log10(1 / m):.1f} dB"}, diferencia mas grande {d.max() * 255:.2f} de 255, pixeles que cambian mas de 1: {100 * float((d.max(2) * 255 > 1).mean()):.3f} %, luz {100 * (float(b[..., :3].mean()) / max(float(a[..., :3].mean()), 1e-9) - 1):+.4f} %')
+    if not peor: sys.exit('No hay cuadros en comun')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = ap.add_argument
+    A('orden', choices=('faltan', 'unir', 'comparar', 'sacar')); A('uno'); A('dos', nargs='?'); A('--cuadros', default='fuera'); A('--solo', default=''); A('--salida', default='entrega'); A('--entrega', default='ffv1'); a = ap.parse_args()
+    if a.orden == 'comparar': return comparar(a.uno, a.dos)
+    if a.orden == 'sacar':
+        Path(a.dos).mkdir(parents=True, exist_ok=True); r = json.loads((Path(a.uno).parent / 'resumen.json').read_text())['escenas'][Path(a.uno).stem]; primero = int(r.split('-')[0].split(',')[0])
+        return subprocess.run([ffmpeg(), '-v', 'error', '-y', '-i', a.uno, '-vf', 'scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=rgba64be', '-start_number', str(primero), str(Path(a.dos) / 'c_%04d.png')], check=True)
+    T = json.loads(Path(a.uno).read_text()); pedidos = solo(a.solo) if a.solo else tareas(T); carpeta = Path(a.cuadros)
+    if a.orden == 'faltan': visto = repaso(T, carpeta, pedidos)[1]; print(escribir([t for t in pedidos if not visto[t]])); return
+    unir(T, carpeta, pedidos, Path(a.salida), a.entrega, T.get('fps', 60))
+
+
+if __name__ == '__main__': main()

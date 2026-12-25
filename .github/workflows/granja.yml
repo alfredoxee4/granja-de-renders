@@ -1,0 +1,85 @@
+# Granja de renders: reparte los cuadros de una animacion de Blender entre muchas maquinas de GitHub y luego los junta.
+# Arranca sola cuando cambia granja/LANZAR.json. Como se usa: granja/LEEME.md
+name: Granja de renders
+run-name: 'Granja: ${{ github.event.head_commit.message }}'
+on:
+  push:
+    paths: [granja/LANZAR.json]
+permissions:
+  contents: read
+concurrency:
+  group: granja-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      trabajo: ${{ steps.p.outputs.trabajo }}
+      carpeta: ${{ steps.p.outputs.carpeta }}
+      partes: ${{ steps.p.outputs.partes }}
+      de: ${{ steps.p.outputs.de }}
+      solo: ${{ steps.p.outputs.solo }}
+      etiqueta: ${{ steps.p.outputs.etiqueta }}
+      blender: ${{ steps.p.outputs.blender }}
+      entrega: ${{ steps.p.outputs.entrega }}
+      aparte: ${{ steps.p.outputs.aparte }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: granja }
+      - id: p
+        run: python3 granja/plan.py >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    name: maquina ${{ matrix.parte }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJson(needs.plan.outputs.partes) }}
+    env:
+      TRABAJO: ${{ needs.plan.outputs.trabajo }}
+      DE: ${{ needs.plan.outputs.de }}
+      SOLO: ${{ needs.plan.outputs.solo }}
+      BLENDER: ${{ needs.plan.outputs.blender }}
+      PARTE: ${{ matrix.parte }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "granja/*.py\ngranja/*.sh\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
+      - run: bash granja/preparar.sh "$BLENDER"
+      - run: /tmp/v/bin/python granja/obrero.py "$TRABAJO" --parte "$PARTE" --de "$DE" --solo "$SOLO" --maquina "github_$PARTE" --minutos 320 --salida fuera
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'parte-${{ matrix.parte }}', path: fuera, compression-level: 0, retention-days: 7 }
+
+  juntar:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    env:
+      TRABAJO: ${{ needs.plan.outputs.trabajo }}
+      SOLO: ${{ needs.plan.outputs.solo }}
+      BLENDER: ${{ needs.plan.outputs.blender }}
+      ENTREGA: ${{ needs.plan.outputs.entrega }}
+      ETIQUETA: ${{ needs.plan.outputs.etiqueta }}
+      APARTE: ${{ needs.plan.outputs.aparte }}
+      RAMA: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "granja/*.py\ngranja/*.sh\ngranja/LANZAR.json\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
+      - run: bash granja/preparar.sh "$BLENDER"
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'parte-*', path: fuera, merge-multiple: true }
+      - name: Terminar los cuadros que falten
+        run: |
+          FALTAN=$(/tmp/v/bin/python granja/juntar.py faltan "$TRABAJO" --cuadros fuera --solo "$SOLO")
+          if [ -n "$FALTAN" ]; then echo "Faltan: $FALTAN"; /tmp/v/bin/python granja/obrero.py "$TRABAJO" --solo "$FALTAN" --maquina github_juntar --minutos 300 --salida fuera; else echo "No falta ninguno"; fi
+      - name: Revisar y armar la entrega
+        run: /tmp/v/bin/python granja/juntar.py unir "$TRABAJO" --cuadros fuera --solo "$SOLO" --entrega "$ENTREGA" --salida entrega | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar en el repositorio
+        run: bash granja/guardar.sh entrega "$ETIQUETA" "$RAMA" "$APARTE"
