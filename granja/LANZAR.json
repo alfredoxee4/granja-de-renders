@@ -1,1 +1,1 @@
-{"trabajo": "granja/trabajos/ejemplo-codigo/trabajo.json", "maquinas": 10, "etiqueta": "ejemplo-tandas", "solo": "", "entrega": "ffv1", "rama_aparte": true, "hora": 1798242554}
+{"trabajo": "granja/trabajos/prueba/trabajo.json", "maquinas": 3, "etiqueta": "prueba-freno", "solo": "Scene:41-49", "entrega": "ffv1", "rama_aparte": true, "hora": 1798242990}
