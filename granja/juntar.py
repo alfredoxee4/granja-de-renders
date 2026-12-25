@@ -52,12 +52,16 @@ def repaso(T, carpeta, pedidos):
     return rutas, {t: v if (v := visto.get(t)) and (v['ancho'], v['alto']) == bien else None for t in pedidos}
 
 
-def registros(carpeta):
-    r = {}
+def registros(carpeta, rutas):
+    """Quien hizo cada cuadro. Si dos maquinas hicieron el mismo, vale la que coincide con el archivo que quedo; si no coincide ninguna, el
+    archivo cambio en el camino. Devuelve ({(escena, cuadro): ficha}, [los que cambiaron])"""
+    todos = collections.defaultdict(list)
     for j in sorted((carpeta / '_registro').glob('*.jsonl')):
-        for l in j.read_text().splitlines():
-            d = json.loads(l); r[(d['escena'], d['cuadro'])] = d
-    return r
+        for l in j.read_text().splitlines(): d = json.loads(l); todos[(d['escena'], d['cuadro'])].append(d)
+    hechos = [t for t in rutas if t in todos and rutas[t].exists()]
+    with ThreadPoolExecutor(os.cpu_count()) as p: huellas = dict(zip(hechos, p.map(huella, [rutas[t] for t in hechos])))
+    r = {t: next((d for d in todos[t] if d['sha256'] == huellas[t]), None) for t in hechos}
+    return {t: d or todos[t][-1] for t, d in r.items()}, [t for t in hechos if not r[t]]
 
 
 def saltos(visto, reg):
@@ -117,9 +121,9 @@ def hoja(rutas, salida, n=12):
 
 
 def unir(T, carpeta, pedidos, salida, entrega, fps):
-    salida.mkdir(parents=True, exist_ok=True); rutas, visto = repaso(T, carpeta, pedidos); reg = registros(carpeta); faltan = [t for t in pedidos if not visto[t]]
+    salida.mkdir(parents=True, exist_ok=True); rutas, visto = repaso(T, carpeta, pedidos); reg, distintos = registros(carpeta, rutas); faltan = [t for t in pedidos if not visto[t]]
     if faltan: sys.exit('Faltan cuadros: ' + escribir(faltan))
-    distintos = [t for t in pedidos if t in reg and reg[t]['sha256'] != huella(rutas[t])]; raros, equipos = saltos(visto, reg); maq = collections.defaultdict(list)
+    raros, equipos = saltos(visto, reg); maq = collections.defaultdict(list)
     for t in pedidos:
         if t in reg: maq[reg[t]['maquina']].append(reg[t])
     tabla = [dict(maquina=m, equipo=v[0]['equipo'], nucleos=v[0]['nucleos'], cuadros=len(v), segundos_por_cuadro=round(statistics.median(d['segundos'] for d in v), 1), total_min=round(sum(d['segundos'] for d in v) / 60, 1)) for m, v in sorted(maq.items(), key=lambda x: (len(x[0]), x[0]))]
