@@ -1,0 +1,72 @@
+# Mide cuanto tarda un cuadro en cada clase de maquina que GitHub presta gratis, para escoger la mas rapida.
+# Arranca sola cuando cambia granja/MEDIR.json: {"trabajo": "granja/trabajos/prueba/trabajo.json", "solo": "Scene:100-101", "equipos": ["ubuntu-24.04", "windows-11-arm"]}
+name: Medir maquinas
+on:
+  push:
+    paths: [granja/MEDIR.json]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      equipos: ${{ steps.p.outputs.equipos }}
+      trabajo: ${{ steps.p.outputs.trabajo }}
+      solo: ${{ steps.p.outputs.solo }}
+      blender: ${{ steps.p.outputs.blender }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: granja }
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          M = json.load(open('granja/MEDIR.json')); T = json.load(open(M['trabajo']))
+          print('equipos=' + json.dumps([e for e in M['equipos'] if re.fullmatch(r'[\w.-]+', e)])); print('trabajo=' + re.sub(r'[^\w./-]', '', M['trabajo']))
+          print('solo=' + re.sub(r'[^\w.,:; -]', '', M['solo'])); print('blender=' + re.sub(r'[^\d.]', '', T['blender']))
+          PY
+  medir:
+    needs: plan
+    name: ${{ matrix.equipo }}
+    runs-on: ${{ matrix.equipo }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        equipo: ${{ fromJson(needs.plan.outputs.equipos) }}
+    defaults:
+      run: { shell: bash }
+    env:
+      TRABAJO: ${{ needs.plan.outputs.trabajo }}
+      SOLO: ${{ needs.plan.outputs.solo }}
+      BLENDER: ${{ needs.plan.outputs.blender }}
+      EQUIPO: ${{ matrix.equipo }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar
+        run: |
+          [ "$RUNNER_OS" != Linux ] || sudo apt-get install -y -qq libxi6 libxkbcommon0 libxfixes3 libxxf86vm1 libgl1 libegl1 libsm6 libxrender1 > /dev/null
+          [ "$RUNNER_OS" = macOS ] && P=python3 || P=python; command -v $P > /dev/null || P=python3
+          $P -m pip install -q uv --break-system-packages 2> /dev/null || $P -m pip install -q uv
+          $P -m uv venv -q --python 3.13 v; [ -d v/Scripts ] && V=v/Scripts/python.exe || V=v/bin/python
+          $P -m uv pip install -q --python "$V" "bpy==$BLENDER" numpy; echo "V=$V" >> "$GITHUB_ENV"
+          "$V" -c "import platform, os; print('MAQUINA', platform.platform(), platform.machine(), os.cpu_count(), 'nucleos', platform.processor())"
+      - name: Medir
+        run: '"$V" granja/obrero.py "$TRABAJO" --solo "$SOLO" --maquina "$EQUIPO" --salida fuera'
+      - uses: actions/upload-artifact@v4
+        with: { name: 'medida-${{ matrix.equipo }}', path: fuera, compression-level: 0, retention-days: 7 }
+  comparar:
+    needs: medir
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: granja }
+      - run: python3 -m pip install -q --break-system-packages numpy opencv-python-headless
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'medida-*', path: m }
+      - run: |
+          cat m/*/_registro/*.jsonl; A=$(ls -d m/medida-ubuntu-24.04 m/medida-* 2> /dev/null | head -1)
+          for d in m/medida-*; do [ "$d" = "$A" ] || { echo "== $A contra $d"; python3 granja/juntar.py comparar "$A" "$d"; }; done
