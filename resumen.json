@@ -1,0 +1,33 @@
+{
+ "trabajo": "prueba",
+ "cuadros": 4,
+ "maquinas": 1,
+ "minutos_de_reloj": 10.5,
+ "minutos_en_una_sola": 10.5,
+ "cambiados_en_el_camino": [
+  "Scene:100",
+  "Scene:101",
+  "Scene:102",
+  "Scene:103"
+ ],
+ "posibles_parpadeos": [],
+ "por_procesador": {
+  "AMD EPYC 9V74 80-Core Processor": {
+   "cuadros": 2,
+   "desvio_medio": 0.0608
+  }
+ },
+ "tabla": [
+  {
+   "maquina": "github_3",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 156.8,
+   "total_min": 10.5
+  }
+ ],
+ "escenas": {
+  "Scene": "100-103"
+ }
+}
