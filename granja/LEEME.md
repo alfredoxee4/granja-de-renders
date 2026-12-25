@@ -1,8 +1,16 @@
 # Granja de renders
 
-Reparte los cuadros de una animación de Blender entre muchas máquinas y los vuelve a juntar, comprobando que unan perfecto. Sirve igual en GitHub, en la nube de Claude, en una Mac o en una máquina con tarjeta gráfica.
+Reparte los cuadros de una animación entre muchas máquinas y los vuelve a juntar, comprobando que unan perfecto. Sirve para Blender y para cualquier programa que dibuje cuadros, igual en GitHub, en la nube de Claude, en una Mac o en una máquina con tarjeta gráfica.
 
 ## Usarla (GitHub, hasta 40 máquinas a la vez)
+
+0. **Limpia la escena.** Este repositorio es público y un `.blend` suele traer dentro las fotos que se usaron de referencia:
+
+   ```bash
+   v/bin/python granja/limpiar.py original.blend limpio.blend
+   ```
+
+   Quita las fotos de referencia, los textos y lo que no se usa, empaca lo demás, avisa si ve correos, llaves o carpetas personales, y deja `limpio.imagenes.jpg` con todas las imágenes que se quedan dentro. **Hay que mirar esa hoja antes de subir nada.**
 
 1. **Deja la escena** en `granja/trabajos/NOMBRE/`: el `.blend` con todo empacado (`bpy.ops.file.pack_all()`, menos de 100 MB) y su `trabajo.json`:
 
@@ -20,6 +28,7 @@ Reparte los cuadros de una animación de Blender entre muchas máquinas y los vu
    {"trabajo": "granja/trabajos/gokart/trabajo.json", "maquinas": 40, "etiqueta": "gokart-v1", "solo": "", "entrega": "ffv1"}
    ```
 
+   - `maquinas`: cuántas abrir a la vez. La cuenta permite 40 sumando todos sus repositorios; lo que pase de ahí espera su turno. En trabajos grandes (10 cuadros o más por máquina) el reparto va en dos tandas, una de pedazos grandes y otra de chicos, para que las máquinas rápidas ayuden a las lentas.
    - `solo`: para repetir cuadros sueltos, `"01_chasis:12-20,33;02_ruedas:7"`. Vacío hace el trabajo entero.
    - `entrega`: `ffv1` (un video por escena, con transparencia y sin pérdida), `prores` (ProRes 4444), `cuadros` (los PNG tal cual) o varios con coma.
 
@@ -30,6 +39,31 @@ Reparte los cuadros de una animación de Blender entre muchas máquinas y los vu
    ```
 
 Primero lanza una prueba con `solo` y 3 o 4 cuadros: tarda unos minutos y evita gastar 40 máquinas en una escena con un error.
+
+Los registros de cada máquina se leen cuando termina: `gh api repos/OWNER/REPO/actions/jobs/ID/logs`. Los «artifacts» no se pueden bajar desde la nube de Claude; por eso la entrega va en una rama.
+
+## Animaciones que no son de Blender
+
+Con `"tipo": "comando"` la granja reparte cualquier programa que dibuje cuadros:
+
+```json
+{"nombre": "bolita", "tipo": "comando", "formato": "PNG", "fps": 60, "paquetes": ["skia-python==144.1"], "librerias": ["libfontconfig1"],
+ "comando": ["{python}", "dibuja.py", "{escena}", "{cuadros}", "{salida}"], "escenas": [{"escena": "pelota", "cuadros": "0-599"}]}
+```
+
+La orden corre dentro de la carpeta del trabajo y tiene que dejar `c_0000.png`, `c_0001.png`… en `{salida}`. Huecos disponibles: `{python}`, `{escena}`, `{cuadros}` (`1-5,9`), `{desde}`, `{hasta}`, `{salida}`. Con `"seguidos": true` cada máquina recibe un tramo corrido en vez de cuadros salteados, para programas que necesitan ir en orden. Si la animación entera sale en menos de 20 minutos en una sola máquina, no vale la pena repartirla.
+
+## Cuánto tarda
+
+`granja/MEDIR.json` prende una máquina de cada clase y mide unos cuadros (`.github/workflows/medir.yml`). La cuenta para saber cuánto tardará un trabajo: cuadros × segundos por cuadro ÷ máquinas, más unos 3 minutos de prender y juntar.
+
+## En la nube de Claude
+
+Cada hilo tiene su propia computadora (4 núcleos) y cada orden puede durar 10 minutos como mucho. Se repite la misma orden hasta que diga «me faltan 0»:
+
+```bash
+bash granja/nube.sh granja/trabajos/gokart/trabajo.json 0 40 /mnt/project-files/granja/gokart/fuera
+```
 
 ## En cualquier otra máquina
 
