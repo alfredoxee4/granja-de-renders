@@ -1,7 +1,7 @@
 # Granja de renders: reparte los cuadros de una animacion de Blender entre muchas maquinas de GitHub y luego los junta.
 # Arranca sola cuando cambia granja/LANZAR.json. Como se usa: granja/LEEME.md
 name: Granja de renders
-run-name: 'Granja: ${{ github.event.head_commit.message }}'
+run-name: 'Granja #${{ github.run_number }}'
 on:
   push:
     paths: [granja/LANZAR.json]
@@ -16,6 +16,7 @@ jobs:
       carpeta: ${{ steps.p.outputs.carpeta }}
       partes: ${{ steps.p.outputs.partes }}
       de: ${{ steps.p.outputs.de }}
+      pesos: ${{ steps.p.outputs.pesos }}
       solo: ${{ steps.p.outputs.solo }}
       etiqueta: ${{ steps.p.outputs.etiqueta }}
       blender: ${{ steps.p.outputs.blender }}
@@ -39,6 +40,7 @@ jobs:
     env:
       TRABAJO: ${{ needs.plan.outputs.trabajo }}
       DE: ${{ needs.plan.outputs.de }}
+      PESOS: ${{ needs.plan.outputs.pesos }}
       SOLO: ${{ needs.plan.outputs.solo }}
       BLENDER: ${{ needs.plan.outputs.blender }}
       PARTE: ${{ matrix.parte }}
@@ -46,7 +48,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "granja/*.py\ngranja/*.sh\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
       - run: bash granja/preparar.sh "$BLENDER"
-      - run: /tmp/v/bin/python granja/obrero.py "$TRABAJO" --parte "$PARTE" --de "$DE" --solo "$SOLO" --maquina "github_$PARTE" --minutos 320 --salida fuera
+      - run: /tmp/v/bin/python granja/obrero.py "$TRABAJO" --parte "$PARTE" --de "$DE" --pesos "$PESOS" --solo "$SOLO" --maquina "github_$PARTE" --minutos 320 --salida fuera
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'parte-${{ matrix.parte }}', path: fuera, compression-level: 0, retention-days: 7 }

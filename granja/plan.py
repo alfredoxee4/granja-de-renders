@@ -14,7 +14,10 @@ from obrero import solo, tareas
 L = json.loads(Path('granja/LANZAR.json').read_text()); tj = L['trabajo']; T = json.loads(Path(tj).read_text())
 if not re.fullmatch(r'granja/trabajos/[\w.-]+/[\w.-]+\.json', tj): sys.exit(f'El trabajo tiene que estar en granja/trabajos/NOMBRE/: {tj}')
 sueltos = re.sub(r'[^\w.,:; -]', '', L.get('solo', '')); total = len(solo(sueltos)) if sueltos else len(tareas(T))
-n = max(1, min(int(L.get('maquinas', 40)), total, 256))
-for k, v in dict(trabajo=tj, carpeta=str(Path(tj).parent), partes=json.dumps(list(range(n))), de=n, solo=sueltos, etiqueta=re.sub(r'[^\w-]', '', L['etiqueta']),
+n = max(1, min(int(L.get('maquinas', 40)), total, 128))
+# Unas maquinas de GitHub salen mas lentas que otras. En los trabajos grandes van dos tandas: n pedazos grandes y, segun se van liberando
+# maquinas, n chicos. Asi las rapidas ayudan a las lentas (termina un 10 % antes que con un solo reparto parejo).
+pesos = [6] * n + [1] * n if total >= 10 * n and L.get('dos_tandas', True) else []; partes = len(pesos) or n
+for k, v in dict(trabajo=tj, carpeta=str(Path(tj).parent), partes=json.dumps(list(range(partes))), de=partes, pesos=','.join(map(str, pesos)), solo=sueltos, etiqueta=re.sub(r'[^\w-]', '', L['etiqueta']),
                  blender=re.sub(r'[^\d.]', '', T['blender']), entrega=re.sub(r'[^\w,]', '', L.get('entrega', 'ffv1')), aparte='si' if L.get('rama_aparte', True) else 'no').items(): print(f'{k}={v}')
-print(f'{total} cuadros entre {n} maquinas: {total / n:.1f} cada una', file=sys.stderr)
+print(f'{total} cuadros entre {n} maquinas: {total / n:.1f} cada una, en {partes} pedazos', file=sys.stderr)
