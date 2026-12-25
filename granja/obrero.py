@@ -27,18 +27,20 @@ def tareas(trabajo):
     return [(e['escena'], f) for e in trabajo['escenas'] for f in rango(e['cuadros'])]
 
 
+def duenos(cuantos, pesos):
+    """A que maquina le toca cada uno de los cuadros. Con pesos [4, 1, 1] la primera recibe cuatro veces mas que cada una de las otras."""
+    import heapq
+    lleva, cola, r = [0] * len(pesos), [(1 / p, k) for k, p in enumerate(pesos)], []; heapq.heapify(cola)
+    for _ in range(cuantos): _, k = heapq.heappop(cola); lleva[k] += 1; r.append(k); heapq.heappush(cola, ((lleva[k] + 1) / pesos[k], k))
+    return r
+
+
 def repartir(lista, parte, de, pesos=None, seguidos=False):
-    """Los cuadros que le tocan a una maquina. Van salteados (1, 41, 81...), para que los pesados y los livianos queden
-    parejos. Con pesos [4, 1, 1] la primera maquina recibe cuatro veces mas que cada una de las otras. Con seguidos, cada
-    una recibe un tramo corrido (para programas que necesitan los cuadros en orden)."""
-    if seguidos:
-        w = pesos or [1] * de; corte = lambda k: round(len(lista) * sum(w[:k]) / sum(w)); return lista[corte(parte):corte(parte + 1)]
-    if not pesos: return lista[parte::de]
-    lleva = [0.0] * len(pesos); mios = []
-    for t in lista:
-        k = min(range(len(pesos)), key=lambda i: ((lleva[i] + 1) / pesos[i], i)) ; lleva[k] += 1
-        if k == parte: mios.append(t)
-    return mios
+    """Los cuadros que le tocan a una maquina. Van salteados (1, 41, 81...), para que los pesados y los livianos queden parejos.
+    Con seguidos, cada una recibe un tramo corrido (para programas que necesitan los cuadros en orden)."""
+    if not (pesos or seguidos): return lista[parte::de]
+    d = duenos(len(lista), pesos or [1] * de)
+    return [t for t, k in zip(lista, sorted(d) if seguidos else d) if k == parte]
 
 
 def comprimir(lista):

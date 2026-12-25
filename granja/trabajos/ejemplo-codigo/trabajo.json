@@ -1,0 +1,2 @@
+{"nombre": "ejemplo-codigo", "tipo": "comando", "formato": "PNG", "fps": 60, "paquetes": [], "librerias": [],
+ "comando": ["{python}", "dibuja.py", "{escena}", "{cuadros}", "{salida}"], "escenas": [{"escena": "pelota", "cuadros": "0-119"}]}

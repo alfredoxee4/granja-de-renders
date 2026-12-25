@@ -16,11 +16,11 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
 
    ```json
    {"nombre": "gokart", "archivo": "gokart.blend", "blender": "5.3.1", "formato": "PNG", "bits": 16, "fps": 60,
-    "ancho": 1080, "alto": 1920, "muestras": 64, "semilla": 7,
+    "ancho": 1080, "alto": 1920, "muestras": 32, "semilla": 7,
     "escenas": [{"escena": "01_chasis", "cuadros": "1-120"}, {"escena": "02_ruedas", "cuadros": "1-90"}]}
    ```
 
-   Cada `escena` es el nombre de una escena dentro del `.blend`. Lo que no se ponga (muestras, tamaño) se queda como está en el archivo.
+   Con el limpiador de ruido de Blender encendido, 32 muestras se ven igual que 64 y tardan la mitad (16, la cuarta parte: comparar antes un cuadro). Cada `escena` es el nombre de una escena dentro del `.blend`. Lo que no se ponga (muestras, tamaño) se queda como está en el archivo.
 
 2. **Lánzala.** Sube la escena, prende las máquinas y dice qué corrida es:
 
@@ -36,7 +36,7 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
    {"trabajo": "granja/trabajos/gokart/trabajo.json", "maquinas": 40, "etiqueta": "gokart-v1", "solo": "", "entrega": "ffv1"}
    ```
 
-   - `maquinas`: cuántas abrir a la vez. La cuenta permite 40 sumando todos sus repositorios; lo que pase de ahí espera su turno. En trabajos grandes (10 cuadros o más por máquina) el reparto va en dos tandas, una de pedazos grandes y otra de chicos, para que las máquinas rápidas ayuden a las lentas.
+   - `maquinas`: cuántas abrir a la vez. La cuenta permite 40 sumando todos sus repositorios; lo que pase de ahí espera su turno. Las hay el doble de rápidas que otras, así que en trabajos de 5 cuadros o más por máquina el reparto va en tres tandas (pedazos grandes, medianos y chicos): las rápidas toman más pedazos y ayudan a las lentas.
    - `solo`: para repetir cuadros sueltos, `"01_chasis:12-20,33;02_ruedas:7"`. Vacío hace el trabajo entero.
    - `entrega`: `ffv1` (un video por escena, con transparencia y sin pérdida), `prores` (ProRes 4444), `cuadros` (los PNG tal cual) o varios con coma.
 

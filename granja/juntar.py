@@ -37,11 +37,11 @@ def leer(ruta):
 
 
 def mirar(ruta):
-    """Luz de todo el cuadro y de cada tercio (arriba, centro, abajo), contando solo lo que se ve."""
+    """Lo que hace falta para revisar un cuadro sin volver a abrirlo: su medida, su luz total y una miniatura (16 veces mas chica, sobre gris)."""
     im = leer(ruta)
     if im is None or not np.isfinite(im).all(): return None
-    luz = cv2.resize((im[..., :3] @ np.float32([.0722, .7152, .2126])) * im[..., 3], None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); h = luz.shape[0] // 3
-    return dict(alto=im.shape[0], ancho=im.shape[1], luz=[float(z.mean()) for z in (luz, luz[:h], luz[h:2 * h], luz[2 * h:])], cubre=float((im[..., 3] > .02).mean()))
+    luz = (im[..., :3] @ np.float32([.0722, .7152, .2126])) * im[..., 3]; mini = cv2.resize(luz + .42 * (1 - im[..., 3]), (im.shape[1] // 16, im.shape[0] // 16), interpolation=cv2.INTER_AREA)
+    return dict(alto=im.shape[0], ancho=im.shape[1], luz=float(luz.mean()), mini=mini)
 
 
 def repaso(T, carpeta, pedidos):
@@ -65,16 +65,19 @@ def registros(carpeta, rutas):
 
 
 def saltos(visto, reg):
-    """Compara la luz de cada cuadro con el promedio de sus dos vecinos. Un cuadro suelto que se sale es un parpadeo; si se salen todos
-    los de un mismo procesador, esa maquina no esta dando la misma imagen."""
-    raros, grupo = [], collections.defaultdict(list)
+    """Busca parpadeos: cuadros cuya luz total se sale del promedio de sus dos vecinos, o con una zona que cambia solo en ese cuadro (el de antes
+    y el de despues son iguales ahi; asi lo que se mueve no cuenta). Tambien dice si todos los cuadros de un mismo procesador salen mas claros
+    o mas oscuros que sus vecinos: eso seria una maquina que no da la misma imagen."""
+    datos, grupo = [], collections.defaultdict(list)
     for (e, f), v in visto.items():
         a, b = visto.get((e, f - 1)), visto.get((e, f + 1))
         if not (v and a and b): continue
-        d = [(v['luz'][k] - (a['luz'][k] + b['luz'][k]) / 2) / max(v['luz'][k], a['luz'][k], b['luz'][k], .004) for k in range(4)]
-        grupo[reg.get((e, f), {}).get('equipo', '?')].append(d[0]); raros.append(((e, f), max(d, key=abs)))
-    todos = sorted(abs(x) for _, x in raros); limite = max(.006, 8 * todos[len(todos) // 2]) if todos else 0
-    return [dict(escena=e, cuadro=f, salto=round(100 * x, 2)) for (e, f), x in raros if abs(x) > limite], {k: dict(cuadros=len(v), desvio_medio=round(100 * statistics.fmean(v), 4)) for k, v in grupo.items()}
+        d = (v['luz'] - (a['luz'] + b['luz']) / 2) / max(v['luz'], a['luz'], b['luz'], .004)
+        zona = float(((np.abs(v['mini'] - (a['mini'] + b['mini']) / 2) > .03) & (np.abs(a['mini'] - b['mini']) < .01)).mean())
+        grupo[reg.get((e, f), {}).get('equipo', '?')].append(d); datos.append((e, f, d, zona))
+    todos = sorted(abs(d) for _, _, d, _ in datos); limite = max(.006, 8 * todos[len(todos) // 2]) if todos else 0
+    return ([dict(escena=e, cuadro=f, salto_de_luz=round(100 * d, 2), zona_que_parpadea=round(100 * z, 2)) for e, f, d, z in datos if abs(d) > limite or z > .01],
+            {k: dict(cuadros=len(v), desvio_medio=round(100 * statistics.fmean(v), 4)) for k, v in grupo.items()})
 
 
 def ffmpeg():
