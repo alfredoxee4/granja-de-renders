@@ -22,7 +22,15 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
 
    Cada `escena` es el nombre de una escena dentro del `.blend`. Lo que no se ponga (muestras, tamaño) se queda como está en el archivo.
 
-2. **Lánzala** escribiendo `granja/LANZAR.json` y haciendo push. Eso solo ya prende las máquinas:
+2. **Lánzala.** Sube la escena, prende las máquinas y dice qué corrida es:
+
+   ```bash
+   granja/lanzar.sh gokart gokart-prueba "01_chasis:1;02_ruedas:45"     # primero unos cuadros sueltos
+   granja/lanzar.sh gokart gokart-v1                                    # el trabajo entero, 40 máquinas
+   granja/ver.sh                                                        # cómo va
+   ```
+
+   Lo que hace es escribir `granja/LANZAR.json` y subirlo (se puede hacer a mano):
 
    ```json
    {"trabajo": "granja/trabajos/gokart/trabajo.json", "maquinas": 40, "etiqueta": "gokart-v1", "solo": "", "entrega": "ffv1"}
@@ -32,10 +40,11 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
    - `solo`: para repetir cuadros sueltos, `"01_chasis:12-20,33;02_ruedas:7"`. Vacío hace el trabajo entero.
    - `entrega`: `ffv1` (un video por escena, con transparencia y sin pérdida), `prores` (ProRes 4444), `cuadros` (los PNG tal cual) o varios con coma.
 
-3. **Recoge el resultado** en la rama `resultados/ETIQUETA`: un `.mkv` por escena, `muestra.mp4`, `hoja.jpg` y `resumen.json` (qué hizo cada máquina, y avisos de posibles parpadeos). Los archivos de más de 90 MB vienen en pedazos: `cat escena.mkv.pedazo* > escena.mkv`. Para volver a tener los PNG de 16 bits con transparencia:
+3. **Recoge el resultado**, que queda en la rama `resultados/ETIQUETA`: un `.mkv` por escena, `muestra.mp4`, `hoja.jpg` y `resumen.json` (qué hizo cada máquina, y avisos de posibles parpadeos):
 
    ```bash
-   python granja/juntar.py sacar escena.mkv carpeta
+   granja/recoger.sh gokart-v1 carpeta                          # baja y une los archivos que vinieron en pedazos
+   python granja/juntar.py sacar carpeta/01_chasis.mkv cuadros  # si hacen falta los PNG de 16 bits con transparencia
    ```
 
 Primero lanza una prueba con `solo` y 3 o 4 cuadros: tarda unos minutos y evita gastar 40 máquinas en una escena con un error.

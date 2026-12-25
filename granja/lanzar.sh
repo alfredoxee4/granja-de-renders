@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Lanza un trabajo que ya esta en granja/trabajos/NOMBRE/ y dice que corrida es
+#   lanzar.sh NOMBRE ETIQUETA ["01_chasis:1-3;02_ruedas:7"] [MAQUINAS] [ENTREGA]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+NOMBRE=$1; ETIQUETA=$2; SOLO=${3:-}; MAQUINAS=${4:-40}; ENTREGA=${5:-ffv1}
+python3 - "granja/trabajos/$NOMBRE/trabajo.json" "$ETIQUETA" "$SOLO" "$MAQUINAS" "$ENTREGA" <<'PY'
+import json, sys, time
+trabajo, etiqueta, solo, maquinas, entrega = sys.argv[1:]
+json.load(open(trabajo))
+# La hora hace que cada lanzamiento sea un cambio, aunque se repita igual
+open('granja/LANZAR.json', 'w').write(json.dumps(dict(trabajo=trabajo, maquinas=int(maquinas), etiqueta=etiqueta, solo=solo, entrega=entrega, rama_aparte=True, hora=int(time.time())), ensure_ascii=False) + '\n')
+PY
+python3 granja/plan.py > /dev/null
+git add granja/LANZAR.json "granja/trabajos/$NOMBRE"
+git commit -q -m "Render: $NOMBRE ($ETIQUETA)" ${COAUTOR:+-m "$COAUTOR"}
+git push -q origin HEAD:main 2> /dev/null || { git pull -q --rebase origin main; git push -q origin HEAD:main; }
+REPO=$(git remote get-url origin | sed -E 's|.*[:/]([^/]+/[^/]+)$|\1|; s|\.git$||'); SHA=$(git rev-parse HEAD)
+for _ in $(seq 15); do
+  ID=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA" --jq '[.workflow_runs[] | select(.path | endswith("granja.yml"))][0].id // empty')
+  [ -n "$ID" ] && { echo "Corrida $ID: https://github.com/$REPO/actions/runs/$ID"; exit 0; }; sleep 2
+done
+echo "Se subio, pero GitHub todavia no abre la corrida: mirar https://github.com/$REPO/actions"
