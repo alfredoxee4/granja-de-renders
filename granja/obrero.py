@@ -89,7 +89,7 @@ def main():
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else None)
     ini = time.time(); tj = Path(a.trabajo).resolve(); T = json.loads(tj.read_text()); sal = Path(a.salida).resolve(); sal.mkdir(parents=True, exist_ok=True)
     yo = re.sub(r'[^\w.-]', '_', a.maquina or f'{socket.gethostname()}_{a.parte}'); ext = {'PNG': 'png', 'EXR': 'exr'}[T.get('formato', 'PNG').upper()]
-    todas = tareas(T); mias = solo(a.solo) if a.solo else repartir(todas, a.parte, a.de, [float(p) for p in a.pesos.split(',')] if a.pesos else None)
+    todas = tareas(T); mias = repartir(solo(a.solo) if a.solo else todas, a.parte, a.de, [float(p) for p in a.pesos.split(',')] if a.pesos else None)
     if a.medir: n = min(a.medir, len(todas)); mias = [todas[int((i + .5) * len(todas) / n)] for i in range(n)]
     ruta = lambda t: sal / t[0] / f'c_{t[1]:04d}.{ext}'; faltan = [t for t in mias if a.rehacer or not ruta(t).exists()]
     print(f'{yo}: me tocan {len(mias)} cuadros y me faltan {len(faltan)}', flush=True)

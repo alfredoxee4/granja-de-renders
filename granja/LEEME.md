@@ -1,0 +1,55 @@
+# Granja de renders
+
+Reparte los cuadros de una animación de Blender entre muchas máquinas y los vuelve a juntar, comprobando que unan perfecto. Sirve igual en GitHub, en la nube de Claude, en una Mac o en una máquina con tarjeta gráfica.
+
+## Usarla (GitHub, hasta 40 máquinas a la vez)
+
+1. **Deja la escena** en `granja/trabajos/NOMBRE/`: el `.blend` con todo empacado (`bpy.ops.file.pack_all()`, menos de 100 MB) y su `trabajo.json`:
+
+   ```json
+   {"nombre": "gokart", "archivo": "gokart.blend", "blender": "5.3.1", "formato": "PNG", "bits": 16, "fps": 60,
+    "ancho": 1080, "alto": 1920, "muestras": 64, "semilla": 7,
+    "escenas": [{"escena": "01_chasis", "cuadros": "1-120"}, {"escena": "02_ruedas", "cuadros": "1-90"}]}
+   ```
+
+   Cada `escena` es el nombre de una escena dentro del `.blend`. Lo que no se ponga (muestras, tamaño) se queda como está en el archivo.
+
+2. **Lánzala** escribiendo `granja/LANZAR.json` y haciendo push. Eso solo ya prende las máquinas:
+
+   ```json
+   {"trabajo": "granja/trabajos/gokart/trabajo.json", "maquinas": 40, "etiqueta": "gokart-v1", "solo": "", "entrega": "ffv1"}
+   ```
+
+   - `solo`: para repetir cuadros sueltos, `"01_chasis:12-20,33;02_ruedas:7"`. Vacío hace el trabajo entero.
+   - `entrega`: `ffv1` (un video por escena, con transparencia y sin pérdida), `prores` (ProRes 4444), `cuadros` (los PNG tal cual) o varios con coma.
+
+3. **Recoge el resultado** en la rama `resultados/ETIQUETA`: un `.mkv` por escena, `muestra.mp4`, `hoja.jpg` y `resumen.json` (qué hizo cada máquina, y avisos de posibles parpadeos). Los archivos de más de 90 MB vienen en pedazos: `cat escena.mkv.pedazo* > escena.mkv`. Para volver a tener los PNG de 16 bits con transparencia:
+
+   ```bash
+   python granja/juntar.py sacar escena.mkv carpeta
+   ```
+
+Primero lanza una prueba con `solo` y 3 o 4 cuadros: tarda unos minutos y evita gastar 40 máquinas en una escena con un error.
+
+## En cualquier otra máquina
+
+```bash
+uv venv --python 3.13 v && uv pip install --python v bpy==5.3.1 numpy opencv-python-headless imageio-ffmpeg
+v/bin/python granja/obrero.py trabajo.json --medir 3 --salida fuera              # cuánto tarda esta máquina
+v/bin/python granja/obrero.py trabajo.json --parte 0 --de 4 --salida fuera       # la primera de cuatro partes
+v/bin/python granja/obrero.py trabajo.json --parte 0 --de 3 --pesos 6,1,1 ...    # la primera es seis veces más rápida
+v/bin/python granja/juntar.py faltan trabajo.json --cuadros fuera                # lo que falta, listo para --solo
+v/bin/python granja/juntar.py unir trabajo.json --cuadros fuera --salida entrega
+v/bin/python granja/juntar.py comparar carpetaA carpetaB                         # los mismos cuadros hechos en dos máquinas
+```
+
+Usa la tarjeta gráfica si la encuentra (`--equipo cpu` para no usarla). Si se corta, se vuelve a lanzar igual y sigue donde iba.
+
+## Por qué los pedazos unen perfecto
+
+- Los cuadros van salteados (1, 41, 81…): los pesados y los livianos quedan parejos entre todas.
+- La misma versión de Blender, la misma semilla, las mismas muestras y el limpiador de ruido siempre en el procesador. Si la versión no coincide, el obrero se detiene.
+- Si a la escena le falta un archivo o una textura, se detiene en vez de dibujarla mal.
+- Cada cuadro se guarda entero o no se guarda, con su huella digital; al juntar se comprueba una por una.
+- Se mide la luz de cada cuadro contra la de sus vecinos: así salta a la vista un parpadeo o una máquina que no da la misma imagen.
+- Nunca se pegan pedazos de MP4 ya comprimidos: se juntan los cuadros y se comprime una sola vez al final.
