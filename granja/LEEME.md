@@ -28,6 +28,7 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
    granja/lanzar.sh gokart gokart-prueba "01_chasis:1;02_ruedas:45"     # primero unos cuadros sueltos
    granja/lanzar.sh gokart gokart-v1                                    # el trabajo entero, 40 máquinas
    granja/ver.sh                                                        # cómo va
+   granja/parar.sh gokart-v1                                            # frenarla si ya no hace falta: suelta las máquinas en menos de un minuto
    ```
 
    Lo que hace es escribir `granja/LANZAR.json` y subirlo (se puede hacer a mano):

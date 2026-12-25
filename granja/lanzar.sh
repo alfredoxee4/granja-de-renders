@@ -12,6 +12,7 @@ json.load(open(trabajo))
 open('granja/LANZAR.json', 'w').write(json.dumps(dict(trabajo=trabajo, maquinas=int(maquinas), etiqueta=etiqueta, solo=solo, entrega=entrega, rama_aparte=True, hora=int(time.time())), ensure_ascii=False) + '\n')
 PY
 python3 granja/plan.py > /dev/null
+if git ls-remote --exit-code origin "refs/heads/parar/$ETIQUETA" > /dev/null; then echo "La etiqueta $ETIQUETA esta frenada: usa otra"; exit 1; fi
 git add granja/LANZAR.json "granja/trabajos/$NOMBRE"
 git commit -q -m "Render: $NOMBRE ($ETIQUETA)" ${COAUTOR:+-m "$COAUTOR"}
 git push -q origin HEAD:main 2> /dev/null || { git pull -q --rebase origin main; git push -q origin HEAD:main; }

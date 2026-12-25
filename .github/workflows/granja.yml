@@ -46,13 +46,19 @@ jobs:
       PAQUETES: ${{ needs.plan.outputs.paquetes }}
       LIBRERIAS: ${{ needs.plan.outputs.librerias }}
       PARTE: ${{ matrix.parte }}
+      GRANJA_FRENO: https://github.com/${{ github.repository }} refs/heads/parar/${{ needs.plan.outputs.etiqueta }}
     steps:
+      - id: freno
+        run: if git ls-remote --exit-code $GRANJA_FRENO > /dev/null; then echo "Este lanzamiento se freno"; echo "parado=si" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.freno.outputs.parado != 'si'
         with: { sparse-checkout: "granja/*.py\ngranja/*.sh\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
       - run: bash granja/preparar.sh "$PAQUETES" "$LIBRERIAS"
-      - run: /tmp/v/bin/python granja/obrero.py "$TRABAJO" --parte "$PARTE" --de "$DE" --pesos "$PESOS" --solo "$SOLO" --maquina "github_$PARTE" --minutos 320 --salida fuera
+        if: steps.freno.outputs.parado != 'si'
+      - if: steps.freno.outputs.parado != 'si'
+        run: /tmp/v/bin/python granja/obrero.py "$TRABAJO" --parte "$PARTE" --de "$DE" --pesos "$PESOS" --solo "$SOLO" --maquina "github_$PARTE" --minutos 320 --salida fuera
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.freno.outputs.parado != 'si'
         with: { name: 'parte-${{ matrix.parte }}', path: fuera, compression-level: 0, retention-days: 7 }
 
   juntar:
@@ -71,17 +77,26 @@ jobs:
       ETIQUETA: ${{ needs.plan.outputs.etiqueta }}
       APARTE: ${{ needs.plan.outputs.aparte }}
       RAMA: ${{ github.ref_name }}
+      GRANJA_FRENO: https://github.com/${{ github.repository }} refs/heads/parar/${{ needs.plan.outputs.etiqueta }}
     steps:
+      - id: freno
+        run: if git ls-remote --exit-code $GRANJA_FRENO > /dev/null; then echo "Este lanzamiento se freno"; echo "parado=si" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.freno.outputs.parado != 'si'
         with: { sparse-checkout: "granja/*.py\ngranja/*.sh\ngranja/LANZAR.json\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
       - run: bash granja/preparar.sh "$PAQUETES" "$LIBRERIAS"
+        if: steps.freno.outputs.parado != 'si'
       - uses: actions/download-artifact@v4
+        if: steps.freno.outputs.parado != 'si'
         with: { pattern: 'parte-*', path: fuera, merge-multiple: true }
       - name: Terminar los cuadros que falten
+        if: steps.freno.outputs.parado != 'si'
         run: |
           FALTAN=$(/tmp/v/bin/python granja/juntar.py faltan "$TRABAJO" --cuadros fuera --solo "$SOLO")
           if [ -n "$FALTAN" ]; then echo "Faltan: $FALTAN"; /tmp/v/bin/python granja/obrero.py "$TRABAJO" --solo "$FALTAN" --rehacer --maquina github_juntar --minutos 300 --salida fuera; else echo "No falta ninguno"; fi
       - name: Revisar y armar la entrega
+        if: steps.freno.outputs.parado != 'si'
         run: /tmp/v/bin/python granja/juntar.py unir "$TRABAJO" --cuadros fuera --solo "$SOLO" --entrega "$ENTREGA" --salida entrega | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Guardar en el repositorio
+        if: steps.freno.outputs.parado != 'si'
         run: bash granja/guardar.sh entrega "$ETIQUETA" "$RAMA" "$APARTE"

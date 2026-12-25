@@ -95,6 +95,22 @@ def procesador():
 def huella(ruta): return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()
 
 
+def vigilar_freno():
+    """«granja/parar.sh ETIQUETA» crea la rama parar/ETIQUETA. Al verla, esta maquina se suelta en segundos en vez de terminar un trabajo que
+    ya no hace falta. GRANJA_FRENO trae el repositorio y la rama: «https://github.com/DUENO/REPO refs/heads/parar/ETIQUETA»."""
+    import subprocess, threading
+    donde = os.environ.get('GRANJA_FRENO', '').split()
+    if len(donde) != 2: return
+
+    def mirar():
+        while True:
+            try: hay = subprocess.run(['git', 'ls-remote', '--exit-code', *donde], capture_output=True, timeout=20).returncode == 0
+            except (OSError, subprocess.SubprocessError): hay = False
+            if hay: print('Frenado: este lanzamiento ya no hace falta', flush=True); os._exit(0)
+            time.sleep(15)
+    threading.Thread(target=mirar, daemon=True).start()
+
+
 def con_comando(T, carpeta, faltan, sal, ficha, diario, ext):
     """Trabajos que no son de Blender ("tipo": "comando"). La orden recibe la lista de cuadros y deja c_0001.png, c_0002.png... en {salida}.
     Huecos que se llenan solos: {python} {escena} {cuadros} (1-5,9) {desde} {hasta} {salida}"""
@@ -123,7 +139,7 @@ def main():
     ruta = lambda t: sal / t[0] / f'c_{t[1]:04d}.{ext}'; faltan = [t for t in mias if a.rehacer or not ruta(t).exists()]
     print(f'{yo}: me tocan {len(mias)} cuadros y me faltan {len(faltan)}', flush=True)
     if not faltan: return
-    reg = sal / '_registro'; reg.mkdir(exist_ok=True); diario = open(reg / f'{yo}.jsonl', 'a'); nucleos = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count()
+    vigilar_freno(); reg = sal / '_registro'; reg.mkdir(exist_ok=True); diario = open(reg / f'{yo}.jsonl', 'a'); nucleos = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count()
     if T.get('tipo') == 'comando': return con_comando(T, tj.parent, faltan, sal, dict(maquina=yo, equipo=procesador(), nucleos=nucleos), diario, ext)
     import bpy
     archivo = tj.parent / T['archivo']; bpy.ops.wm.open_mainfile(filepath=str(archivo), load_ui=False)
