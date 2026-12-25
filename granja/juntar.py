@@ -13,27 +13,23 @@ import argparse, collections, json, os, shutil, statistics, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
-os.environ.setdefault('OPENCV_IO_ENABLE_OPENEXR', '1')
 import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from obrero import huella, rango, solo, tareas
+from obrero import comprimir, huella, rango, solo, tareas
 
 EXT = {'PNG': 'png', 'EXR': 'exr'}
 
 
-def comprimir(lista):
-    """[1, 2, 3, 9] -> '1-3,9'"""
-    s = []
-    for f in sorted(lista):
-        if s and f == s[-1][1] + 1: s[-1][1] = f
-        else: s.append([f, f])
-    return ','.join(f'{a}-{b}' if a != b else str(a) for a, b in s)
-
-
 def leer(ruta):
     """Cuadro en BGRA de 0 a 1, o None si viene roto."""
+    if str(ruta).endswith('.exr'):      # luz lineal: aqui se le pone la curva sRGB solo para revisarlo y para la muestra
+        import OpenEXR
+        try: c = OpenEXR.File(str(ruta)).parts[0].channels; im = next(c[k] for k in ('RGBA', 'RGB') if k in c).pixels.astype('f4')
+        except Exception: return None
+        a = im[..., 3:] if im.shape[2] == 4 else np.ones((*im.shape[:2], 1), 'f4'); rgb = np.where(a > 0, im[..., :3] / np.maximum(a, 1e-6), 0)[..., ::-1]
+        return np.dstack([np.where(rgb <= .0031308, 12.92 * rgb, 1.055 * np.maximum(rgb, 1e-9) ** (1 / 2.4) - .055), a])
     im = cv2.imread(str(ruta), cv2.IMREAD_UNCHANGED)
     if im is None or im.ndim != 3: return None
     im = im.astype('f4') / {'uint8': 255, 'uint16': 65535}.get(str(im.dtype), 1)
@@ -94,9 +90,9 @@ def rellenar(im):
 
 def video(rutas, salida, fps, tipo):
     """Cuadros seguidos -> un video. ffv1 y prores guardan la transparencia; la muestra va sobre gris."""
-    h, w = leer(rutas[0]).shape[:2]; bt = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv']
-    fmt = {'ffv1': ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuva444p10le', '-c:v', 'ffv1', '-level', '3', '-coder', '2', '-context', '1', '-g', '1', '-slices', '16', '-slicecrc', '1'],
-           'prores': ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuva444p10le', '-c:v', 'prores_ks', '-profile:v', '4', '-alpha_bits', '16', '-qscale:v', '4', '-vendor', 'apl0'],
+    h, w = leer(rutas[0]).shape[:2]; alfa = 'a' if tipo != 'muestra' and cv2.imread(str(rutas[0]), cv2.IMREAD_UNCHANGED).shape[2] == 4 else ''; bt = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv']
+    fmt = {'ffv1': ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv' + alfa + '444p10le', '-c:v', 'ffv1', '-level', '3', '-coder', '2', '-context', '1', '-g', '1', '-slices', '16', '-slicecrc', '1'],
+           'prores': ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv' + alfa + '444p10le', '-c:v', 'prores_ks', '-profile:v', '4', '-alpha_bits', '16' if alfa else '0', '-qscale:v', '4', '-vendor', 'apl0'],
            'muestra': ['-vf', 'scale=720:-2:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '21', '-preset', 'veryfast', '-movflags', '+faststart']}[tipo]
     p = subprocess.Popen([ffmpeg(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24' if tipo == 'muestra' else 'bgra64le', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', *fmt, *bt, str(salida)], stdin=subprocess.PIPE)
 
@@ -132,12 +128,13 @@ def unir(T, carpeta, pedidos, salida, entrega, fps):
                cambiados_en_el_camino=[f'{e}:{f}' for e, f in distintos], posibles_parpadeos=raros, por_procesador=equipos, tabla=tabla)
     escenas = collections.OrderedDict()
     for t in pedidos: escenas.setdefault(t[0], []).append(t)
+    if EXT[T.get('formato', 'PNG').upper()] == 'exr' and set(entrega.split(',')) & {'ffv1', 'prores'}: entrega = 'cuadros'; print('Los EXR guardan mas luz de la que cabe en un video: se entregan los cuadros tal cual.\n')
     res['escenas'] = {e: comprimir(f for _, f in ts) for e, ts in escenas.items()}
     for que in [q for q in entrega.split(',') if q in ('ffv1', 'prores')]:
         for e, ts in escenas.items(): video([rutas[t] for t in ts], salida / f'{e}.{"mkv" if que == "ffv1" else "mov"}', fps, que)
     if 'cuadros' in entrega:
         for t in pedidos: (salida / t[0]).mkdir(exist_ok=True); shutil.copy2(rutas[t], salida / t[0] / rutas[t].name)
-    if EXT[T.get('formato', 'PNG').upper()] == 'png' and len(pedidos) > 1: video([rutas[t] for t in pedidos], salida / 'muestra.mp4', fps, 'muestra')
+    if len(pedidos) > 1: video([rutas[t] for t in pedidos], salida / 'muestra.mp4', fps, 'muestra')
     hoja([rutas[t] for t in pedidos], salida / 'hoja.jpg'); (salida / 'resumen.json').write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print(f'## {T["nombre"]}: {len(pedidos)} cuadros con {len(tabla)} maquinas\n\n{res["minutos_de_reloj"]} minutos de reloj; en una sola habrian sido {res["minutos_en_una_sola"]} minutos.\n')
     print('| Maquina | Procesador | Nucleos | Cuadros | Segundos por cuadro | Minutos |\n|---|---|---|---|---|---|'); [print(f'| {m["maquina"]} | {m["equipo"]} | {m["nucleos"]} | {m["cuadros"]} | {m["segundos_por_cuadro"]} | {m["total_min"]} |') for m in tabla]
@@ -168,7 +165,9 @@ def main():
         for i, f in enumerate(n): os.replace(d / f't_{i:05d}.png', d / f'c_{f:04d}.png')
         return print(f'{len(n)} cuadros en {d}')
     T = json.loads(Path(a.uno).read_text()); pedidos = solo(a.solo) if a.solo else tareas(T); carpeta = Path(a.cuadros)
-    if a.orden == 'faltan': visto = repaso(T, carpeta, pedidos)[1]; print(escribir([t for t in pedidos if not visto[t]])); return
+    if a.orden == 'faltan':
+        # Por la salida normal va SOLO la lista: los avisos de las librerias se mandan a la de errores
+        salida = os.dup(1); os.dup2(2, 1); visto = repaso(T, carpeta, pedidos)[1]; os.write(salida, (escribir([t for t in pedidos if not visto[t]]) + '\n').encode()); return
     unir(T, carpeta, pedidos, Path(a.salida), a.entrega, T.get('fps', 60))
 
 

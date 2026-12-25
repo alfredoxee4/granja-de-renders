@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Obrero de la granja: renderiza en ESTA maquina los cuadros que le tocan de un trabajo de Blender.
+"""Obrero de la granja: renderiza en ESTA maquina los cuadros que le tocan de un trabajo (de Blender o de cualquier programa).
 
     python obrero.py trabajo.json --parte 0 --de 40 --salida fuera
     python obrero.py trabajo.json --solo "01_chasis:12-20,33;04_ruedas:7" --salida fuera
@@ -27,15 +27,27 @@ def tareas(trabajo):
     return [(e['escena'], f) for e in trabajo['escenas'] for f in rango(e['cuadros'])]
 
 
-def repartir(lista, parte, de, pesos=None):
+def repartir(lista, parte, de, pesos=None, seguidos=False):
     """Los cuadros que le tocan a una maquina. Van salteados (1, 41, 81...), para que los pesados y los livianos queden
-    parejos. Con pesos [4, 1, 1] la primera maquina recibe cuatro veces mas que cada una de las otras."""
+    parejos. Con pesos [4, 1, 1] la primera maquina recibe cuatro veces mas que cada una de las otras. Con seguidos, cada
+    una recibe un tramo corrido (para programas que necesitan los cuadros en orden)."""
+    if seguidos:
+        w = pesos or [1] * de; corte = lambda k: round(len(lista) * sum(w[:k]) / sum(w)); return lista[corte(parte):corte(parte + 1)]
     if not pesos: return lista[parte::de]
     lleva = [0.0] * len(pesos); mios = []
     for t in lista:
         k = min(range(len(pesos)), key=lambda i: ((lleva[i] + 1) / pesos[i], i)) ; lleva[k] += 1
         if k == parte: mios.append(t)
     return mios
+
+
+def comprimir(lista):
+    """[1, 2, 3, 9] -> '1-3,9'"""
+    s = []
+    for f in sorted(lista):
+        if s and f == s[-1][1] + 1: s[-1][1] = f
+        else: s.append([f, f])
+    return ','.join(f'{a}-{b}' if a != b else str(a) for a, b in s)
 
 
 def solo(texto):
@@ -81,6 +93,21 @@ def procesador():
 def huella(ruta): return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()
 
 
+def con_comando(T, carpeta, faltan, sal, ficha, diario, ext):
+    """Trabajos que no son de Blender ("tipo": "comando"). La orden recibe la lista de cuadros y deja c_0001.png, c_0002.png... en {salida}.
+    Huecos que se llenan solos: {python} {escena} {cuadros} (1-5,9) {desde} {hasta} {salida}"""
+    import shutil, subprocess
+    for esc in dict.fromkeys(e for e, _ in faltan):
+        fs = sorted(f for e, f in faltan if e == esc); tmp = sal / f'_{ficha["maquina"]}_{esc}'; tmp.mkdir(exist_ok=True); t0 = time.time()
+        subprocess.run([x.format(python=sys.executable, escena=esc, cuadros=comprimir(fs), desde=fs[0], hasta=fs[-1], salida=tmp) for x in T['comando']], cwd=carpeta, check=True)
+        cada = (time.time() - t0) / len(fs); (sal / esc).mkdir(exist_ok=True)
+        for f in fs:
+            r = tmp / f'c_{f:04d}.{ext}'
+            if not r.exists(): sys.exit(f'La orden termino pero no hizo el cuadro {esc}:{f}')
+            fin = sal / esc / r.name; os.replace(r, fin); diario.write(json.dumps(dict(ficha, escena=esc, cuadro=f, segundos=round(cada, 3), sha256=huella(fin), hora=round(time.time()))) + '\n')
+        diario.flush(); shutil.rmtree(tmp); print(f'{esc}: {len(fs)} cuadros a {cada:.2f} s cada uno', flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = ap.add_argument
     A('trabajo'); A('--salida', required=True); A('--parte', type=int, default=0); A('--de', type=int, default=1); A('--pesos', default='', help='velocidad de cada maquina, por ejemplo 4,1,1')
@@ -89,16 +116,18 @@ def main():
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else None)
     ini = time.time(); tj = Path(a.trabajo).resolve(); T = json.loads(tj.read_text()); sal = Path(a.salida).resolve(); sal.mkdir(parents=True, exist_ok=True)
     yo = re.sub(r'[^\w.-]', '_', a.maquina or f'{socket.gethostname()}_{a.parte}'); ext = {'PNG': 'png', 'EXR': 'exr'}[T.get('formato', 'PNG').upper()]
-    todas = tareas(T); mias = repartir(solo(a.solo) if a.solo else todas, a.parte, a.de, [float(p) for p in a.pesos.split(',')] if a.pesos else None)
+    todas = tareas(T); mias = repartir(solo(a.solo) if a.solo else todas, a.parte, a.de, [float(p) for p in a.pesos.split(',')] if a.pesos else None, bool(T.get('seguidos')))
     if a.medir: n = min(a.medir, len(todas)); mias = [todas[int((i + .5) * len(todas) / n)] for i in range(n)]
     ruta = lambda t: sal / t[0] / f'c_{t[1]:04d}.{ext}'; faltan = [t for t in mias if a.rehacer or not ruta(t).exists()]
     print(f'{yo}: me tocan {len(mias)} cuadros y me faltan {len(faltan)}', flush=True)
     if not faltan: return
+    reg = sal / '_registro'; reg.mkdir(exist_ok=True); diario = open(reg / f'{yo}.jsonl', 'a'); nucleos = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count()
+    if T.get('tipo') == 'comando': return con_comando(T, tj.parent, faltan, sal, dict(maquina=yo, equipo=procesador(), nucleos=nucleos), diario, ext)
     import bpy
     archivo = tj.parent / T['archivo']; bpy.ops.wm.open_mainfile(filepath=str(archivo), load_ui=False)
     if T.get('blender') and not bpy.app.version_string.startswith(T['blender']): sys.exit(f'Este trabajo es para Blender {T["blender"]} y aqui hay {bpy.app.version_string}: los cuadros no unirian igual')
-    completa(); gpu = tarjeta(a.equipo); reg = sal / '_registro'; reg.mkdir(exist_ok=True); diario = open(reg / f'{yo}.jsonl', 'a')
-    ficha = dict(maquina=yo, equipo=gpu or procesador(), nucleos=len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count(), blender=bpy.app.version_string, archivo=huella(archivo)[:16])
+    completa(); gpu = tarjeta(a.equipo)
+    ficha = dict(maquina=yo, equipo=gpu or procesador(), nucleos=nucleos, blender=bpy.app.version_string, archivo=huella(archivo)[:16])
     print(json.dumps(ficha, ensure_ascii=False), flush=True); listas, seg = set(), []
     # Primero todos los cuadros de una escena y luego los de la siguiente: asi Blender guarda en memoria lo que no cambia
     orden = {e['escena']: i for i, e in enumerate(T['escenas'])}

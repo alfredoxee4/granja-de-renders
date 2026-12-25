@@ -34,7 +34,7 @@ Primero lanza una prueba con `solo` y 3 o 4 cuadros: tarda unos minutos y evita 
 ## En cualquier otra máquina
 
 ```bash
-uv venv --python 3.13 v && uv pip install --python v bpy==5.3.1 numpy opencv-python-headless imageio-ffmpeg
+uv venv --python 3.13 v && uv pip install --python v bpy==5.3.1 numpy opencv-python-headless imageio-ffmpeg OpenEXR
 v/bin/python granja/obrero.py trabajo.json --medir 3 --salida fuera              # cuánto tarda esta máquina
 v/bin/python granja/obrero.py trabajo.json --parte 0 --de 4 --salida fuera       # la primera de cuatro partes
 v/bin/python granja/obrero.py trabajo.json --parte 0 --de 3 --pesos 6,1,1 ...    # la primera es seis veces más rápida
