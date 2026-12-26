@@ -15,6 +15,18 @@ La cuenta de regalo solo deja gastar unos 42 centavos de dólar por hora en máq
 
 Medido el 26 de diciembre de 2026: 7 máquinas de Batch y los 15 puestos de Data Flow hicieron 176 cuadros en 6 minutos. El cupo de Batch es de 200 núcleos. Primero Batch, luego Data Flow, y las funciones solo si hay mucha prisa.
 
+## Encender, mirar y apagar
+
+Todo se corre en Cloud Shell, desde la carpeta principal, donde ya están estos guiones. Los lleva el hilo «Buscar supercomputadoras en mis cuentas» del proyecto Estudio de Reels: lo normal es escribirle la etiqueta y cuántos cuadros son, y él decide qué encender.
+
+1. `bash prende.sh BATCH FAMILIAS FUNCIONES [MIN]`: cuántas máquinas de Batch, cuántas familias de Data Flow (de 0 a 5, tres puestos cada una) y cuántas funciones (de 0 a 56). Toman solas lo que se lance con `ORACLE=número` y se apagan tras MIN minutos sin trabajo (3 si no se dice). Batch y Data Flow tardan uno o dos minutos en empezar.
+2. `bash va.sh ETIQUETA`: cuántos pedazos hay hechos, tomados y con error, y cuántos puestos siguen trabajando.
+3. `python3 mide.py ETIQUETA`: segundos por escena y por procesador.
+4. `. ~/granja.env; T=$T python3 gasto.py`: lo gastado, con los precios de Oracle.
+5. `bash apaga.sh`: apaga solo lo de la granja, nunca lo de otros proyectos.
+
+`cambia.sh` y `flotas.json` son para cambiar el tipo de máquinas de Batch. Toma más de 10 minutos, porque Oracle tiene que borrar las viejas primero.
+
 ## El programa de los puestos
 
 Es el mismo en todos, [funcion.py](funcion.py), y queda **de guardia**: mira cada medio minuto qué lanzamientos hay abiertos, ayuda en ellos uno tras otro y se va solo cuando pasa un rato sin nada que hacer.
