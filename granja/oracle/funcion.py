@@ -74,9 +74,12 @@ def main():
     from obrero import procesador
     decir(f'{YO}: lista en {time.time() - EMPECE:.0f} s; {len(pedazos)} pedazos en la cola; {procesador()}')
 
+    def reporte(t): pedir(SUBIR + f'vivas/{ETIQUETA}/{YO}', json.dumps(dict(maquina=YO, procesador=procesador(), hilos=int(HILOS), pedazos_a_la_vez=1, t=t)).encode())
+    fin = threading.Event()
+
     def vida():
-        while True: pedir(SUBIR + 'vivas/' + YO, json.dumps(dict(maquina=YO, procesador=procesador(), hilos=int(HILOS), pedazos_a_la_vez=1, t=time.time())).encode()); time.sleep(120)
-    threading.Thread(target=vida, daemon=True).start(); tarda, fallos = [], 0
+        while not fin.is_set(): reporte(time.time()); fin.wait(120)
+    latido = threading.Thread(target=vida, daemon=True); latido.start(); tarda, fallos = [], 0
     while fallos < 2:      # si falla dos veces, el problema no es de un cuadro
         if time.time() + 1.4 * max(tarda, default=0) > FIN: decir('Se acaba la hora'); break
         if cerrado(): decir('Este lanzamiento ya termino'); break
@@ -88,6 +91,7 @@ def main():
         t0 = time.time(); r = hacer(k, pedazos[k], trabajo)
         if r == 'listo': tarda.append(time.time() - t0)
         fallos += r == 'fallo'
+    fin.set(); latido.join(30); reporte(0)      # asi GitHub no espera por una que ya se fue
     decir(f'{YO}: {len(tarda)} pedazos' + (f' a {sum(tarda) / len(tarda):.0f} s cada uno' if tarda else ''))
 
 

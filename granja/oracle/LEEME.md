@@ -1,6 +1,6 @@
 # Las computadoras de Oracle en la granja
 
-Refuerzan a las de GitHub hasta que venza el crédito de regalo (2 de enero de 2027). Toman pedacitos de una cola, de un cuadro cada uno, y suben lo que hacen: las rápidas toman más, y si una se apaga a mitad, otra termina lo suyo. Un problema en Oracle nunca detiene un video: lo que no hagan se reparte entre las máquinas de GitHub (los trabajos «refuerzo»). Se deja de esperar si ninguna da señales de vida, si a los 10 minutos no ha llegado ningún cuadro, o si pasan 6 sin uno nuevo.
+Refuerzan a las de GitHub hasta que venza el crédito de regalo (2 de enero de 2027). Toman pedacitos de una cola, de un cuadro cada uno, y suben lo que hacen: las rápidas toman más, y si una se apaga a mitad, otra termina lo suyo. Un problema en Oracle nunca detiene un video: lo que no hagan se reparte entre las máquinas de GitHub (los trabajos «refuerzo»). Se deja de esperar apenas ninguna siga trabajando, o si pasan 15 minutos sin un cuadro nuevo.
 
 **Preparar el depósito** (una vez, en Cloud Shell de Oracle con la red en «Public Network»): `bash oracle.sh preparar`. El enlace de LEER que enseña va en `granja/oracle/deposito.txt`. El de SUBIR se queda solo dentro de Oracle: nunca va en el proyecto. Todo lo que entra ahí es de animaciones públicas.
 
