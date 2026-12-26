@@ -1,0 +1,1339 @@
+{
+ "trabajo": "globos-2027",
+ "cuadros": 420,
+ "maquinas": 71,
+ "minutos_de_reloj": 13.4,
+ "minutos_en_una_sola": 750.3,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [
+  {
+   "escena": "2027",
+   "cuadro": 11,
+   "salto_de_luz": -1.21,
+   "zona_que_parpadea": 0.0
+  },
+  {
+   "escena": "2027",
+   "cuadro": 12,
+   "salto_de_luz": -48.52,
+   "zona_que_parpadea": 0.0
+  },
+  {
+   "escena": "2027",
+   "cuadro": 13,
+   "salto_de_luz": -5.99,
+   "zona_que_parpadea": 0.02
+  },
+  {
+   "escena": "2027",
+   "cuadro": 14,
+   "salto_de_luz": 6.51,
+   "zona_que_parpadea": 0.05
+  },
+  {
+   "escena": "2027",
+   "cuadro": 15,
+   "salto_de_luz": 1.96,
+   "zona_que_parpadea": 0.09
+  },
+  {
+   "escena": "2027",
+   "cuadro": 17,
+   "salto_de_luz": -1.01,
+   "zona_que_parpadea": 0.12
+  },
+  {
+   "escena": "2027",
+   "cuadro": 18,
+   "salto_de_luz": -4.89,
+   "zona_que_parpadea": 0.11
+  },
+  {
+   "escena": "2027",
+   "cuadro": 19,
+   "salto_de_luz": 2.6,
+   "zona_que_parpadea": 0.19
+  },
+  {
+   "escena": "2027",
+   "cuadro": 20,
+   "salto_de_luz": 4.92,
+   "zona_que_parpadea": 0.39
+  },
+  {
+   "escena": "2027",
+   "cuadro": 21,
+   "salto_de_luz": -4.39,
+   "zona_que_parpadea": 0.3
+  },
+  {
+   "escena": "2027",
+   "cuadro": 22,
+   "salto_de_luz": -1.09,
+   "zona_que_parpadea": 0.31
+  },
+  {
+   "escena": "2027",
+   "cuadro": 23,
+   "salto_de_luz": 0.78,
+   "zona_que_parpadea": 0.4
+  },
+  {
+   "escena": "2027",
+   "cuadro": 28,
+   "salto_de_luz": 1.85,
+   "zona_que_parpadea": 0.58
+  },
+  {
+   "escena": "2027",
+   "cuadro": 29,
+   "salto_de_luz": 1.97,
+   "zona_que_parpadea": 0.76
+  },
+  {
+   "escena": "2027",
+   "cuadro": 40,
+   "salto_de_luz": -1.53,
+   "zona_que_parpadea": 0.93
+  },
+  {
+   "escena": "2027",
+   "cuadro": 41,
+   "salto_de_luz": -1.25,
+   "zona_que_parpadea": 0.9
+  },
+  {
+   "escena": "2027",
+   "cuadro": 42,
+   "salto_de_luz": 0.77,
+   "zona_que_parpadea": 1.06
+  },
+  {
+   "escena": "2027",
+   "cuadro": 43,
+   "salto_de_luz": 0.57,
+   "zona_que_parpadea": 1.07
+  },
+  {
+   "escena": "2027",
+   "cuadro": 49,
+   "salto_de_luz": -2.61,
+   "zona_que_parpadea": 0.7
+  },
+  {
+   "escena": "2027",
+   "cuadro": 52,
+   "salto_de_luz": 0.8,
+   "zona_que_parpadea": 0.87
+  },
+  {
+   "escena": "2027",
+   "cuadro": 71,
+   "salto_de_luz": 0.17,
+   "zona_que_parpadea": 1.24
+  },
+  {
+   "escena": "2027",
+   "cuadro": 72,
+   "salto_de_luz": 0.17,
+   "zona_que_parpadea": 1.22
+  },
+  {
+   "escena": "2027",
+   "cuadro": 73,
+   "salto_de_luz": 0.16,
+   "zona_que_parpadea": 1.47
+  },
+  {
+   "escena": "2027",
+   "cuadro": 74,
+   "salto_de_luz": -0.37,
+   "zona_que_parpadea": 1.49
+  },
+  {
+   "escena": "2027",
+   "cuadro": 75,
+   "salto_de_luz": -0.12,
+   "zona_que_parpadea": 1.7
+  },
+  {
+   "escena": "2027",
+   "cuadro": 76,
+   "salto_de_luz": 0.05,
+   "zona_que_parpadea": 1.59
+  },
+  {
+   "escena": "2027",
+   "cuadro": 77,
+   "salto_de_luz": -0.12,
+   "zona_que_parpadea": 1.79
+  },
+  {
+   "escena": "2027",
+   "cuadro": 78,
+   "salto_de_luz": 0.2,
+   "zona_que_parpadea": 1.95
+  },
+  {
+   "escena": "2027",
+   "cuadro": 79,
+   "salto_de_luz": 0.23,
+   "zona_que_parpadea": 2.04
+  },
+  {
+   "escena": "2027",
+   "cuadro": 80,
+   "salto_de_luz": -0.39,
+   "zona_que_parpadea": 2.39
+  },
+  {
+   "escena": "2027",
+   "cuadro": 81,
+   "salto_de_luz": 0.42,
+   "zona_que_parpadea": 2.56
+  },
+  {
+   "escena": "2027",
+   "cuadro": 82,
+   "salto_de_luz": -0.16,
+   "zona_que_parpadea": 2.23
+  },
+  {
+   "escena": "2027",
+   "cuadro": 83,
+   "salto_de_luz": 0.18,
+   "zona_que_parpadea": 2.25
+  },
+  {
+   "escena": "2027",
+   "cuadro": 84,
+   "salto_de_luz": 0.16,
+   "zona_que_parpadea": 2.49
+  },
+  {
+   "escena": "2027",
+   "cuadro": 85,
+   "salto_de_luz": -0.09,
+   "zona_que_parpadea": 2.4
+  },
+  {
+   "escena": "2027",
+   "cuadro": 86,
+   "salto_de_luz": 0.08,
+   "zona_que_parpadea": 2.35
+  },
+  {
+   "escena": "2027",
+   "cuadro": 87,
+   "salto_de_luz": 0.22,
+   "zona_que_parpadea": 2.71
+  },
+  {
+   "escena": "2027",
+   "cuadro": 88,
+   "salto_de_luz": -0.03,
+   "zona_que_parpadea": 2.46
+  },
+  {
+   "escena": "2027",
+   "cuadro": 89,
+   "salto_de_luz": -0.14,
+   "zona_que_parpadea": 2.62
+  },
+  {
+   "escena": "2027",
+   "cuadro": 90,
+   "salto_de_luz": -0.0,
+   "zona_que_parpadea": 2.76
+  },
+  {
+   "escena": "2027",
+   "cuadro": 91,
+   "salto_de_luz": -0.34,
+   "zona_que_parpadea": 2.84
+  },
+  {
+   "escena": "2027",
+   "cuadro": 92,
+   "salto_de_luz": 0.01,
+   "zona_que_parpadea": 2.67
+  },
+  {
+   "escena": "2027",
+   "cuadro": 93,
+   "salto_de_luz": 0.2,
+   "zona_que_parpadea": 2.29
+  },
+  {
+   "escena": "2027",
+   "cuadro": 94,
+   "salto_de_luz": -0.16,
+   "zona_que_parpadea": 2.13
+  },
+  {
+   "escena": "2027",
+   "cuadro": 95,
+   "salto_de_luz": 0.64,
+   "zona_que_parpadea": 2.3
+  },
+  {
+   "escena": "2027",
+   "cuadro": 96,
+   "salto_de_luz": -0.23,
+   "zona_que_parpadea": 2.04
+  },
+  {
+   "escena": "2027",
+   "cuadro": 97,
+   "salto_de_luz": -0.21,
+   "zona_que_parpadea": 1.9
+  },
+  {
+   "escena": "2027",
+   "cuadro": 98,
+   "salto_de_luz": 0.1,
+   "zona_que_parpadea": 2.05
+  },
+  {
+   "escena": "2027",
+   "cuadro": 99,
+   "salto_de_luz": 0.14,
+   "zona_que_parpadea": 1.88
+  },
+  {
+   "escena": "2027",
+   "cuadro": 100,
+   "salto_de_luz": -0.0,
+   "zona_que_parpadea": 1.67
+  },
+  {
+   "escena": "2027",
+   "cuadro": 101,
+   "salto_de_luz": -0.17,
+   "zona_que_parpadea": 1.41
+  },
+  {
+   "escena": "2027",
+   "cuadro": 102,
+   "salto_de_luz": 0.22,
+   "zona_que_parpadea": 1.42
+  },
+  {
+   "escena": "2027",
+   "cuadro": 332,
+   "salto_de_luz": -0.07,
+   "zona_que_parpadea": 1.02
+  },
+  {
+   "escena": "2027",
+   "cuadro": 333,
+   "salto_de_luz": 0.07,
+   "zona_que_parpadea": 1.03
+  },
+  {
+   "escena": "2027",
+   "cuadro": 334,
+   "salto_de_luz": -0.0,
+   "zona_que_parpadea": 1.11
+  },
+  {
+   "escena": "2027",
+   "cuadro": 335,
+   "salto_de_luz": 0.09,
+   "zona_que_parpadea": 1.18
+  },
+  {
+   "escena": "2027",
+   "cuadro": 336,
+   "salto_de_luz": -0.21,
+   "zona_que_parpadea": 1.18
+  },
+  {
+   "escena": "2027",
+   "cuadro": 337,
+   "salto_de_luz": -0.04,
+   "zona_que_parpadea": 1.27
+  },
+  {
+   "escena": "2027",
+   "cuadro": 338,
+   "salto_de_luz": 0.23,
+   "zona_que_parpadea": 1.36
+  },
+  {
+   "escena": "2027",
+   "cuadro": 339,
+   "salto_de_luz": -0.11,
+   "zona_que_parpadea": 1.38
+  },
+  {
+   "escena": "2027",
+   "cuadro": 340,
+   "salto_de_luz": -0.17,
+   "zona_que_parpadea": 1.26
+  },
+  {
+   "escena": "2027",
+   "cuadro": 341,
+   "salto_de_luz": -0.11,
+   "zona_que_parpadea": 1.12
+  },
+  {
+   "escena": "2027",
+   "cuadro": 342,
+   "salto_de_luz": 0.09,
+   "zona_que_parpadea": 1.57
+  },
+  {
+   "escena": "2027",
+   "cuadro": 343,
+   "salto_de_luz": 0.17,
+   "zona_que_parpadea": 1.7
+  },
+  {
+   "escena": "2027",
+   "cuadro": 344,
+   "salto_de_luz": 0.06,
+   "zona_que_parpadea": 1.47
+  },
+  {
+   "escena": "2027",
+   "cuadro": 345,
+   "salto_de_luz": 0.28,
+   "zona_que_parpadea": 1.54
+  },
+  {
+   "escena": "2027",
+   "cuadro": 346,
+   "salto_de_luz": 0.52,
+   "zona_que_parpadea": 1.53
+  },
+  {
+   "escena": "2027",
+   "cuadro": 347,
+   "salto_de_luz": -0.19,
+   "zona_que_parpadea": 1.68
+  },
+  {
+   "escena": "2027",
+   "cuadro": 348,
+   "salto_de_luz": 0.03,
+   "zona_que_parpadea": 1.79
+  },
+  {
+   "escena": "2027",
+   "cuadro": 349,
+   "salto_de_luz": -0.26,
+   "zona_que_parpadea": 2.04
+  },
+  {
+   "escena": "2027",
+   "cuadro": 350,
+   "salto_de_luz": 0.01,
+   "zona_que_parpadea": 2.06
+  },
+  {
+   "escena": "2027",
+   "cuadro": 351,
+   "salto_de_luz": 0.74,
+   "zona_que_parpadea": 1.78
+  },
+  {
+   "escena": "2027",
+   "cuadro": 352,
+   "salto_de_luz": 0.28,
+   "zona_que_parpadea": 2.18
+  },
+  {
+   "escena": "2027",
+   "cuadro": 353,
+   "salto_de_luz": -0.26,
+   "zona_que_parpadea": 1.95
+  },
+  {
+   "escena": "2027",
+   "cuadro": 354,
+   "salto_de_luz": -0.09,
+   "zona_que_parpadea": 2.03
+  },
+  {
+   "escena": "2027",
+   "cuadro": 355,
+   "salto_de_luz": 0.23,
+   "zona_que_parpadea": 1.75
+  },
+  {
+   "escena": "2027",
+   "cuadro": 356,
+   "salto_de_luz": 0.2,
+   "zona_que_parpadea": 1.87
+  },
+  {
+   "escena": "2027",
+   "cuadro": 357,
+   "salto_de_luz": 0.4,
+   "zona_que_parpadea": 2.16
+  },
+  {
+   "escena": "2027",
+   "cuadro": 358,
+   "salto_de_luz": 0.3,
+   "zona_que_parpadea": 1.98
+  },
+  {
+   "escena": "2027",
+   "cuadro": 359,
+   "salto_de_luz": 0.21,
+   "zona_que_parpadea": 1.75
+  },
+  {
+   "escena": "2027",
+   "cuadro": 360,
+   "salto_de_luz": -0.81,
+   "zona_que_parpadea": 1.85
+  },
+  {
+   "escena": "2027",
+   "cuadro": 361,
+   "salto_de_luz": -1.29,
+   "zona_que_parpadea": 2.06
+  },
+  {
+   "escena": "2027",
+   "cuadro": 362,
+   "salto_de_luz": 0.59,
+   "zona_que_parpadea": 2.1
+  },
+  {
+   "escena": "2027",
+   "cuadro": 363,
+   "salto_de_luz": 0.09,
+   "zona_que_parpadea": 1.97
+  },
+  {
+   "escena": "2027",
+   "cuadro": 364,
+   "salto_de_luz": -0.03,
+   "zona_que_parpadea": 2.04
+  },
+  {
+   "escena": "2027",
+   "cuadro": 365,
+   "salto_de_luz": -1.05,
+   "zona_que_parpadea": 1.83
+  },
+  {
+   "escena": "2027",
+   "cuadro": 366,
+   "salto_de_luz": -0.88,
+   "zona_que_parpadea": 1.75
+  },
+  {
+   "escena": "2027",
+   "cuadro": 367,
+   "salto_de_luz": -0.08,
+   "zona_que_parpadea": 1.85
+  },
+  {
+   "escena": "2027",
+   "cuadro": 368,
+   "salto_de_luz": 0.1,
+   "zona_que_parpadea": 1.99
+  },
+  {
+   "escena": "2027",
+   "cuadro": 369,
+   "salto_de_luz": 0.05,
+   "zona_que_parpadea": 2.01
+  },
+  {
+   "escena": "2027",
+   "cuadro": 370,
+   "salto_de_luz": 0.46,
+   "zona_que_parpadea": 1.99
+  },
+  {
+   "escena": "2027",
+   "cuadro": 371,
+   "salto_de_luz": -0.42,
+   "zona_que_parpadea": 2.06
+  },
+  {
+   "escena": "2027",
+   "cuadro": 372,
+   "salto_de_luz": 1.36,
+   "zona_que_parpadea": 1.84
+  },
+  {
+   "escena": "2027",
+   "cuadro": 373,
+   "salto_de_luz": 1.25,
+   "zona_que_parpadea": 1.82
+  },
+  {
+   "escena": "2027",
+   "cuadro": 374,
+   "salto_de_luz": -0.42,
+   "zona_que_parpadea": 1.94
+  },
+  {
+   "escena": "2027",
+   "cuadro": 375,
+   "salto_de_luz": -0.48,
+   "zona_que_parpadea": 1.94
+  },
+  {
+   "escena": "2027",
+   "cuadro": 376,
+   "salto_de_luz": -0.57,
+   "zona_que_parpadea": 1.95
+  },
+  {
+   "escena": "2027",
+   "cuadro": 377,
+   "salto_de_luz": 0.57,
+   "zona_que_parpadea": 1.89
+  },
+  {
+   "escena": "2027",
+   "cuadro": 378,
+   "salto_de_luz": 2.45,
+   "zona_que_parpadea": 1.78
+  },
+  {
+   "escena": "2027",
+   "cuadro": 379,
+   "salto_de_luz": 1.78,
+   "zona_que_parpadea": 1.69
+  },
+  {
+   "escena": "2027",
+   "cuadro": 380,
+   "salto_de_luz": 0.66,
+   "zona_que_parpadea": 1.41
+  },
+  {
+   "escena": "2027",
+   "cuadro": 381,
+   "salto_de_luz": 0.21,
+   "zona_que_parpadea": 1.31
+  },
+  {
+   "escena": "2027",
+   "cuadro": 382,
+   "salto_de_luz": -4.6,
+   "zona_que_parpadea": 1.23
+  },
+  {
+   "escena": "2027",
+   "cuadro": 383,
+   "salto_de_luz": -4.96,
+   "zona_que_parpadea": 1.03
+  },
+  {
+   "escena": "2027",
+   "cuadro": 384,
+   "salto_de_luz": -1.21,
+   "zona_que_parpadea": 0.9
+  },
+  {
+   "escena": "2027",
+   "cuadro": 385,
+   "salto_de_luz": 0.73,
+   "zona_que_parpadea": 1.02
+  },
+  {
+   "escena": "2027",
+   "cuadro": 387,
+   "salto_de_luz": -2.05,
+   "zona_que_parpadea": 0.72
+  },
+  {
+   "escena": "2027",
+   "cuadro": 388,
+   "salto_de_luz": -3.35,
+   "zona_que_parpadea": 0.72
+  },
+  {
+   "escena": "2027",
+   "cuadro": 389,
+   "salto_de_luz": -9.09,
+   "zona_que_parpadea": 0.44
+  },
+  {
+   "escena": "2027",
+   "cuadro": 390,
+   "salto_de_luz": -2.04,
+   "zona_que_parpadea": 0.41
+  },
+  {
+   "escena": "2027",
+   "cuadro": 391,
+   "salto_de_luz": -2.85,
+   "zona_que_parpadea": 0.31
+  },
+  {
+   "escena": "2027",
+   "cuadro": 392,
+   "salto_de_luz": 0.86,
+   "zona_que_parpadea": 0.39
+  },
+  {
+   "escena": "2027",
+   "cuadro": 394,
+   "salto_de_luz": 2.77,
+   "zona_que_parpadea": 0.32
+  },
+  {
+   "escena": "2027",
+   "cuadro": 395,
+   "salto_de_luz": -1.23,
+   "zona_que_parpadea": 0.22
+  },
+  {
+   "escena": "2027",
+   "cuadro": 398,
+   "salto_de_luz": -1.21,
+   "zona_que_parpadea": 0.25
+  },
+  {
+   "escena": "2027",
+   "cuadro": 399,
+   "salto_de_luz": -4.36,
+   "zona_que_parpadea": 0.21
+  },
+  {
+   "escena": "2027",
+   "cuadro": 401,
+   "salto_de_luz": 4.95,
+   "zona_que_parpadea": 0.19
+  },
+  {
+   "escena": "2027",
+   "cuadro": 402,
+   "salto_de_luz": -2.35,
+   "zona_que_parpadea": 0.2
+  },
+  {
+   "escena": "2027",
+   "cuadro": 403,
+   "salto_de_luz": -3.57,
+   "zona_que_parpadea": 0.19
+  },
+  {
+   "escena": "2027",
+   "cuadro": 404,
+   "salto_de_luz": -0.8,
+   "zona_que_parpadea": 0.14
+  },
+  {
+   "escena": "2027",
+   "cuadro": 419,
+   "salto_de_luz": 1.83,
+   "zona_que_parpadea": 0.1
+  }
+ ],
+ "iguales_al_anterior": {
+  "2027": "2-11"
+ },
+ "congeladas": [],
+ "por_procesador": {
+  "AMD EPYC 7J13 64-Core Processor": {
+   "cuadros": 246,
+   "desvio_medio": -0.2639
+  },
+  "AMD EPYC 9J14 96-Core Processor": {
+   "cuadros": 29,
+   "desvio_medio": 0.169
+  },
+  "AMD EPYC 9J45 128-Core Processor": {
+   "cuadros": 64,
+   "desvio_medio": -0.0424
+  },
+  "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz": {
+   "cuadros": 23,
+   "desvio_medio": -0.0693
+  },
+  "AMD EPYC 7763 64-Core Processor": {
+   "cuadros": 37,
+   "desvio_medio": -0.3996
+  },
+  "AMD EPYC 7742 64-Core Processor": {
+   "cuadros": 19,
+   "desvio_medio": 0.268
+  }
+ },
+ "tabla": [
+  {
+   "maquina": "oracle_funcion-0814ca78",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 177.9,
+   "total_min": 11.8
+  },
+  {
+   "maquina": "oracle_funcion-0f90b423",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 6,
+   "segundos_por_cuadro": 142.3,
+   "total_min": 11.6
+  },
+  {
+   "maquina": "oracle_funcion-14709ea1",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 159.9,
+   "total_min": 10.3
+  },
+  {
+   "maquina": "oracle_funcion-1aa5b4d4",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 178.2,
+   "total_min": 11.8
+  },
+  {
+   "maquina": "oracle_funcion-29e37651",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 112.7,
+   "total_min": 10.4
+  },
+  {
+   "maquina": "oracle_funcion-2b3814db",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 169.1,
+   "total_min": 8.7
+  },
+  {
+   "maquina": "oracle_funcion-2cf5a774",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 178.4,
+   "total_min": 11.8
+  },
+  {
+   "maquina": "oracle_funcion-2d013e08",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 166.7,
+   "total_min": 10.9
+  },
+  {
+   "maquina": "oracle_funcion-30fcf4a1",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 172.6,
+   "total_min": 11.1
+  },
+  {
+   "maquina": "oracle_funcion-31fe3a20",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 175.4,
+   "total_min": 11.5
+  },
+  {
+   "maquina": "oracle_funcion-32198b25",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 8,
+   "segundos_por_cuadro": 79.3,
+   "total_min": 10.0
+  },
+  {
+   "maquina": "oracle_funcion-4218e1aa",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 8,
+   "segundos_por_cuadro": 93.2,
+   "total_min": 12.0
+  },
+  {
+   "maquina": "oracle_funcion-47214955",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 165.1,
+   "total_min": 10.2
+  },
+  {
+   "maquina": "oracle_funcion-47a536c2",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 175.4,
+   "total_min": 11.4
+  },
+  {
+   "maquina": "oracle_funcion-491319f4",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 166.2,
+   "total_min": 9.7
+  },
+  {
+   "maquina": "oracle_funcion-4928df7f",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 2,
+   "cuadros": 4,
+   "segundos_por_cuadro": 182.8,
+   "total_min": 10.5
+  },
+  {
+   "maquina": "oracle_funcion-534f53ef",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 5,
+   "segundos_por_cuadro": 143.4,
+   "total_min": 11.7
+  },
+  {
+   "maquina": "oracle_funcion-59b0b94b",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 175.2,
+   "total_min": 11.7
+  },
+  {
+   "maquina": "oracle_funcion-5a39944e",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 3,
+   "cuadros": 6,
+   "segundos_por_cuadro": 126.4,
+   "total_min": 11.7
+  },
+  {
+   "maquina": "oracle_funcion-5b4a4580",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 6,
+   "segundos_por_cuadro": 137.8,
+   "total_min": 11.9
+  },
+  {
+   "maquina": "oracle_funcion-5c3275f9",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 6,
+   "segundos_por_cuadro": 118.0,
+   "total_min": 10.6
+  },
+  {
+   "maquina": "oracle_funcion-5da87022",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 2,
+   "cuadros": 4,
+   "segundos_por_cuadro": 153.3,
+   "total_min": 9.6
+  },
+  {
+   "maquina": "oracle_funcion-61494119",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 120.0,
+   "total_min": 10.2
+  },
+  {
+   "maquina": "oracle_funcion-6c6fc996",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 175.1,
+   "total_min": 10.1
+  },
+  {
+   "maquina": "oracle_funcion-6d453c77",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 156.4,
+   "total_min": 12.1
+  },
+  {
+   "maquina": "oracle_funcion-7068314d",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 170.1,
+   "total_min": 11.3
+  },
+  {
+   "maquina": "oracle_funcion-77737b22",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 6,
+   "segundos_por_cuadro": 131.1,
+   "total_min": 11.4
+  },
+  {
+   "maquina": "oracle_funcion-77c949fe",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 164.7,
+   "total_min": 11.8
+  },
+  {
+   "maquina": "oracle_funcion-7c20c14b",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 169.2,
+   "total_min": 12.1
+  },
+  {
+   "maquina": "oracle_funcion-84fb0f2a",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 3,
+   "cuadros": 5,
+   "segundos_por_cuadro": 155.6,
+   "total_min": 11.5
+  },
+  {
+   "maquina": "oracle_funcion-90cd3a67",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 176.6,
+   "total_min": 11.8
+  },
+  {
+   "maquina": "oracle_funcion-93e7ba45",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 176.2,
+   "total_min": 10.5
+  },
+  {
+   "maquina": "oracle_funcion-94a84e95",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 115.8,
+   "total_min": 10.5
+  },
+  {
+   "maquina": "oracle_funcion-9668ebfd",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 151.9,
+   "total_min": 12.1
+  },
+  {
+   "maquina": "oracle_funcion-97dc6c57",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 167.2,
+   "total_min": 12.4
+  },
+  {
+   "maquina": "oracle_funcion-99e9a42d",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 150.8,
+   "total_min": 9.8
+  },
+  {
+   "maquina": "oracle_funcion-a0bf0b57",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 117.8,
+   "total_min": 10.4
+  },
+  {
+   "maquina": "oracle_funcion-a4299cb4",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 176.6,
+   "total_min": 11.5
+  },
+  {
+   "maquina": "oracle_funcion-b189caa5",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 155.8,
+   "total_min": 10.1
+  },
+  {
+   "maquina": "oracle_funcion-c43a3afe",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 153.8,
+   "total_min": 12.0
+  },
+  {
+   "maquina": "oracle_funcion-c533aa95",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 180.2,
+   "total_min": 11.1
+  },
+  {
+   "maquina": "oracle_funcion-d5d8dbd9",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 179.3,
+   "total_min": 11.9
+  },
+  {
+   "maquina": "oracle_funcion-db2b1f45",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 170.0,
+   "total_min": 10.4
+  },
+  {
+   "maquina": "oracle_funcion-ddeaee13",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 173.3,
+   "total_min": 11.1
+  },
+  {
+   "maquina": "oracle_funcion-dfb5c900",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 178.8,
+   "total_min": 11.2
+  },
+  {
+   "maquina": "oracle_funcion-e56fe345",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 5,
+   "segundos_por_cuadro": 114.8,
+   "total_min": 10.1
+  },
+  {
+   "maquina": "oracle_funcion-e95b8365",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 6,
+   "segundos_por_cuadro": 120.9,
+   "total_min": 11.0
+  },
+  {
+   "maquina": "oracle_funcion-eb767cd5",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 5,
+   "segundos_por_cuadro": 143.3,
+   "total_min": 9.9
+  },
+  {
+   "maquina": "oracle_funcion-ec20ba78",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 3,
+   "cuadros": 5,
+   "segundos_por_cuadro": 120.5,
+   "total_min": 11.0
+  },
+  {
+   "maquina": "oracle_funcion-f1402c5d",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 181.5,
+   "total_min": 11.9
+  },
+  {
+   "maquina": "oracle_funcion-f2ea7e2e",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 173.8,
+   "total_min": 10.9
+  },
+  {
+   "maquina": "oracle_funcion-f3901b2a",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 6,
+   "segundos_por_cuadro": 94.5,
+   "total_min": 11.4
+  },
+  {
+   "maquina": "oracle_funcion-f5ab3793",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 174.8,
+   "total_min": 10.7
+  },
+  {
+   "maquina": "oracle_funcion-f6703e20",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 174.8,
+   "total_min": 11.6
+  },
+  {
+   "maquina": "oracle_funcion-f8181b3c",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 5,
+   "segundos_por_cuadro": 144.4,
+   "total_min": 11.0
+  },
+  {
+   "maquina": "oracle_funcion-fa312ae7",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 3,
+   "cuadros": 6,
+   "segundos_por_cuadro": 139.3,
+   "total_min": 12.2
+  },
+  {
+   "maquina": "oracle_dataflow-2268a7bd",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 22,
+   "segundos_por_cuadro": 36.5,
+   "total_min": 11.6
+  },
+  {
+   "maquina": "oracle_dataflow-34e7b101",
+   "equipo": "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 68.0,
+   "total_min": 8.5
+  },
+  {
+   "maquina": "oracle_dataflow-3b19568a",
+   "equipo": "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 73.9,
+   "total_min": 7.9
+  },
+  {
+   "maquina": "oracle_dataflow-6abc3c31",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 22,
+   "segundos_por_cuadro": 36.3,
+   "total_min": 11.0
+  },
+  {
+   "maquina": "oracle_dataflow-90badc30",
+   "equipo": "AMD EPYC 9J14 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 10,
+   "segundos_por_cuadro": 59.3,
+   "total_min": 8.1
+  },
+  {
+   "maquina": "oracle_dataflow-91542db4",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 76.8,
+   "total_min": 7.1
+  },
+  {
+   "maquina": "oracle_dataflow-996fcf51",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 71.0,
+   "total_min": 8.1
+  },
+  {
+   "maquina": "oracle_dataflow-9ff93758",
+   "equipo": "AMD EPYC 7742 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 82.6,
+   "total_min": 7.8
+  },
+  {
+   "maquina": "oracle_dataflow-a31a63d2",
+   "equipo": "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 70.7,
+   "total_min": 8.7
+  },
+  {
+   "maquina": "oracle_dataflow-a7fc9dd7",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 74.8,
+   "total_min": 6.8
+  },
+  {
+   "maquina": "oracle_dataflow-cb05fdb7",
+   "equipo": "AMD EPYC 9J14 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 10,
+   "segundos_por_cuadro": 58.6,
+   "total_min": 8.6
+  },
+  {
+   "maquina": "oracle_dataflow-cd83719d",
+   "equipo": "AMD EPYC 7742 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 76.9,
+   "total_min": 8.3
+  },
+  {
+   "maquina": "oracle_dataflow-e65dfc9c",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 21,
+   "segundos_por_cuadro": 34.5,
+   "total_min": 11.0
+  },
+  {
+   "maquina": "oracle_dataflow-ee35c912",
+   "equipo": "AMD EPYC 7742 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 77.8,
+   "total_min": 8.1
+  },
+  {
+   "maquina": "oracle_dataflow-f20812c7",
+   "equipo": "AMD EPYC 9J14 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 9,
+   "segundos_por_cuadro": 59.1,
+   "total_min": 8.6
+  }
+ ],
+ "escenas": {
+  "2027": "1-420"
+ }
+}
