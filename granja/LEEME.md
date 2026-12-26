@@ -86,7 +86,12 @@ python granja/hilos.py preparar gokart gokart-v1 --hilos 20 --oracle 20 --segund
 bash /mnt/project-files/granja/hilos/obrar.sh NUMERO                                     # lo corre cada hilo, con su número
 python granja/hilos.py ver gokart-v1                                                     # cómo van
 python granja/hilos.py juntar gokart-v1 SALIDA                                           # une y revisa lo de los hilos
+python granja/hilos.py juntar gokart-v1 SALIDA --escenas 03_rueda                        # solo esa, para entregarla apenas esté
 ```
+
+Los hilos los abre el coordinador del proyecto. A cada uno se le da exactamente este encargo, cambiando solo la N (20 hilos = del 0 al 19):
+
+> Eres un obrero de render. Tu número es el N. Corre esto con Bash, con timeout de 600000 ms: `bash /mnt/project-files/granja/hilos/obrar.sh N`. Si la última línea dice REPITE, vuelve a correr exactamente la misma orden. Cuando diga TERMINE, marca este hilo como resuelto sin escribirle a nadie. No leas la memoria, no revises nada más y no publiques lista de avances: tu computadora es lo que hace falta.
 
 Cada hilo repite la misma orden mientras diga REPITE (ninguna dura más de 10 minutos). La orden sirve para todas las animaciones: siempre trabaja en la última que se preparó. `--segundos` es lo que tarda un cuadro de esa animación en la media de GitHub.
 
@@ -111,4 +116,5 @@ Usa la tarjeta gráfica si la encuentra (`--equipo cpu` para no usarla). Si se c
 - Si a la escena le falta un archivo o una textura, se detiene en vez de dibujarla mal.
 - Cada cuadro se guarda entero o no se guarda, con su huella digital; al juntar se comprueba una por una.
 - Se mide la luz de cada cuadro contra la de sus vecinos: así salta a la vista un parpadeo o una máquina que no da la misma imagen.
+- Si una animación sale congelada (cuadros repetidos), el obrero se detiene y la revisión avisa. En un archivo con varias escenas, Blender solo mueve la que está activa: por eso el obrero activa cada una antes de hacerla.
 - Nunca se pegan pedazos de MP4 ya comprimidos: se juntan los cuadros y se comprime una sola vez al final.
