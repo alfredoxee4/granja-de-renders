@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Reparte parte de un trabajo entre hilos de Claude: cada hilo tiene su propia computadora de 4 nucleos,
-entre 1,3 y 2,1 veces la media de GitHub.
+unas 1,3 veces la media de GitHub.
 Los hilos hacen escenas completas y GitHub (con Oracle) las demas, asi cada equipo entrega sus videos y no hay que volver a mezclar cuadros.
 
-    python granja/hilos.py preparar gokart gokart-v1 --hilos 20 [--oracle 28]     copia lo necesario a la carpeta compartida y dice que lanzar
+    python granja/hilos.py preparar gokart gokart-v1 --hilos 20 [--oracle 6]      copia lo necesario a la carpeta compartida y dice que lanzar
     python granja/hilos.py ver gokart-v1                                          que ha llegado
     python granja/hilos.py juntar gokart-v1 SALIDA                                une y revisa lo de los hilos
 """
@@ -29,8 +29,8 @@ exec "$V/bin/python" "$L/hilo.py" "$N" "$AQUI" "$L"
 
 def preparar(a):
     T = json.loads((AQUI / 'trabajos' / a.nombre / 'trabajo.json').read_text()); largo = {e['escena']: len(rango(e['cuadros'])) for e in T['escenas']}; total = sum(largo.values())
-    # Cuadros que hace cada equipo hasta que terminan a la vez: la media de GitHub vale 1, un hilo 1,6 y arranca 2 minutos despues
-    github, nube = a.maquinas * .88 + a.oracle, a.hilos * 1.6; meta = total * nube / (github + nube) - 2 * 60 / a.segundos * nube * github / (github + nube)
+    # Cuadros que hace cada equipo hasta que terminan a la vez: la media de GitHub vale 1, un hilo 1,3 y arranca 2 minutos despues
+    github, nube = a.maquinas * .88 + a.oracle, a.hilos * 1.3; meta = total * nube / (github + nube) - 2 * 60 / a.segundos * nube * github / (github + nube)
     if a.escenas: mios = solo(a.escenas)
     else:
         grupos = (g for n in range(1, len(largo)) for g in itertools.combinations(largo, n)); mias = min(grupos, key=lambda g: abs(sum(largo[e] for e in g) - meta), default=())
@@ -67,6 +67,6 @@ def juntar(a):
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='orden', required=True)
-p = s.add_parser('preparar'); p.add_argument('nombre'); p.add_argument('etiqueta'); p.add_argument('--hilos', type=int, default=20); p.add_argument('--maquinas', type=int, default=40); p.add_argument('--oracle', type=float, default=0); p.add_argument('--segundos', type=float, default=76, help='segundos por cuadro en la media de GitHub'); p.add_argument('--escenas', default='', help='que hacen los hilos, por ejemplo "01_chasis:1-90;04_ruedas:7" (vacio = lo decide la cuenta)')
+p = s.add_parser('preparar'); p.add_argument('nombre'); p.add_argument('etiqueta'); p.add_argument('--hilos', type=int, default=20); p.add_argument('--maquinas', type=int, default=40); p.add_argument('--oracle', type=float, default=0); p.add_argument('--segundos', type=float, default=91, help='segundos por cuadro en la media de GitHub'); p.add_argument('--escenas', default='', help='que hacen los hilos, por ejemplo "01_chasis:1-90;04_ruedas:7" (vacio = lo decide la cuenta)')
 p = s.add_parser('ver'); p.add_argument('etiqueta'); p = s.add_parser('juntar'); p.add_argument('etiqueta'); p.add_argument('salida'); p.add_argument('--escenas', default='', help='solo estas, separadas por comas: para entregar cada una apenas este completa'); p.add_argument('--entrega', default='ffv1')
 a = ap.parse_args(); globals()[a.orden](a)

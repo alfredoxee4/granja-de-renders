@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Lanza un trabajo que ya esta en granja/trabajos/NOMBRE/ y dice que corrida es
-#   [ORACLE=20] lanzar.sh NOMBRE ETIQUETA ["01_chasis:1-3;02_ruedas:7"] [MAQUINAS] [ENTREGA]
+#   [ORACLE=6] lanzar.sh NOMBRE ETIQUETA ["01_chasis:1-3;02_ruedas:7"] [MAQUINAS] [ENTREGA]
 # ORACLE es a cuantas maquinas de GitHub equivalen las de Oracle que esten encendidas; con MAQUINAS en 0 lo hace todo Oracle
 set -euo pipefail
 cd "$(dirname "$0")/.."

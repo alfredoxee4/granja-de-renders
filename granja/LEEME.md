@@ -48,6 +48,8 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
    python granja/juntar.py sacar carpeta/01_chasis.mkv cuadros  # si hacen falta los PNG de 16 bits con transparencia
    ```
 
+   **Al montarlo con ffmpeg, pon `-r 60` justo antes de cada `-i escena.mkv`** (los cuadros por segundo del trabajo). El `.mkv` guarda el tiempo redondeado a milésimas, y encima de una toma a 60 cuadros `overlay` repetiría uno de cada tres: el movimiento va a tirones sin que nada avise (medido: de 79 cuadros quedan 53 distintos; con `-r 60`, los 79).
+
 Primero lanza una prueba con `solo` y 3 o 4 cuadros: tarda unos minutos y evita gastar 40 máquinas en una escena con un error.
 
 Los registros de cada máquina se leen cuando termina: `gh api repos/OWNER/REPO/actions/jobs/ID/logs`. Los «artifacts» no se pueden bajar desde la nube de Claude; por eso la entrega va en una rama.
@@ -67,22 +69,24 @@ La orden corre dentro de la carpeta del trabajo y tiene que dejar `c_0000.png`, 
 
 `granja/MEDIR.json` prende una máquina de cada clase y mide unos cuadros (`.github/workflows/medir.yml`). La cuenta para saber cuánto tardará un trabajo: cuadros × segundos por cuadro ÷ máquinas, más unos 3 minutos de prender y juntar.
 
+Referencia, el go-kart del 25 de diciembre de 2026: 854 cuadros de 1080x1920 en 9 escenas, 32 muestras y limpieza de ruido. En una sola máquina de GitHub, unas 21 horas. Con 38 máquinas de GitHub (561 cuadros) y 20 hilos de Claude (293), 36 minutos en total. Segundos por cuadro: GitHub 91 en promedio (de 65 a 139 según la máquina que toque), un hilo 85 en las escenas más pesadas.
+
 ## Con Oracle además (hasta el 2 de enero de 2027)
 
 Las máquinas de Oracle toman pedazos chicos de una cola y GitHub los junta con los suyos en el mismo video. Cómo encenderlas: [oracle/LEEME.md](oracle/LEEME.md). Con ellas encendidas solo cambia el lanzamiento:
 
 ```bash
-ORACLE=20 granja/lanzar.sh gokart gokart-v1
+ORACLE=6 granja/lanzar.sh gokart gokart-v1
 ```
 
-El número es a cuántas máquinas de GitHub equivalen las de Oracle: hilos encendidos ÷ 4 × (segundos por cuadro de la media de GitHub ÷ los de un puesto de 4 hilos de Oracle). Los dos datos salen en `resumen.json`. Si Oracle falla, GitHub reparte entre sus máquinas lo que falte.
+El número es a cuántas máquinas de GitHub equivalen las de Oracle. La cuenta de prueba solo deja encendida una E5 de 12 núcleos a la vez, que vale por 6: hace 6 pedazos juntos y entrega un cuadro cada 18 segundos. Si Oracle falla, GitHub reparte entre sus máquinas lo que falte.
 
 ## Con hilos de Claude además
 
-Cada hilo tiene su propia computadora de 4 núcleos, que rinde como 2 de GitHub. Los hilos hacen escenas completas y GitHub (con Oracle) las demás, para que terminen a la vez:
+Cada hilo tiene su propia computadora de 4 núcleos, que rinde como 1,3 de GitHub. Los hilos hacen escenas completas y GitHub (con Oracle) las demás, para que terminen a la vez:
 
 ```bash
-python granja/hilos.py preparar gokart gokart-v1 --hilos 20 --oracle 20 --segundos 76    # reparte y dice qué lanzar en GitHub
+python granja/hilos.py preparar gokart gokart-v1 --hilos 20 --oracle 6 --segundos 91    # reparte y dice qué lanzar en GitHub
 bash /mnt/project-files/granja/hilos/obrar.sh NUMERO                                     # lo corre cada hilo, con su número
 python granja/hilos.py ver gokart-v1                                                     # cómo van
 python granja/hilos.py juntar gokart-v1 SALIDA                                           # une y revisa lo de los hilos
