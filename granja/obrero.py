@@ -154,6 +154,7 @@ def main():
         if a.minutos and time.time() - ini + 1.6 * media > a.minutos * 60: print(f'Se acaba el tiempo: quedan {len(faltan) - k} cuadros sin hacer', flush=True); break
         if esc not in bpy.data.scenes: sys.exit(f'No existe la escena «{esc}». Hay: {", ".join(s.name for s in bpy.data.scenes)}')
         sc = bpy.data.scenes[esc]; r = sc.render
+        if bpy.context.window and bpy.context.window.scene != sc: bpy.context.window.scene = sc      # si la escena no es la activa, Blender no mueve su animacion y todos los cuadros salen iguales
         if esc not in listas:
             listas.add(esc); r.engine = 'CYCLES'; r.use_persistent_data = True; r.use_file_extension = False; r.use_overwrite = True; r.use_compositing = bool(T.get('compositor', False)); r.use_sequencer = False
             if T.get('ancho'): r.resolution_x, r.resolution_y, r.resolution_percentage = T['ancho'], T['alto'], 100
