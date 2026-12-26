@@ -154,7 +154,8 @@ def main():
         if a.minutos and time.time() - ini + 1.6 * media > a.minutos * 60: print(f'Se acaba el tiempo: quedan {len(faltan) - k} cuadros sin hacer', flush=True); break
         if esc not in bpy.data.scenes: sys.exit(f'No existe la escena «{esc}». Hay: {", ".join(s.name for s in bpy.data.scenes)}')
         sc = bpy.data.scenes[esc]; r = sc.render
-        if bpy.context.window and bpy.context.window.scene != sc: bpy.context.window.scene = sc      # si la escena no es la activa, Blender no mueve su animacion y todos los cuadros salen iguales
+        # Al renderizar, Blender le pone a la escena el cuadro de la escena ACTIVA: si no es la misma, todos los cuadros salen iguales
+        if bpy.context.window and bpy.context.window.scene != sc: bpy.context.window.scene = sc
         if esc not in listas:
             listas.add(esc); r.engine = 'CYCLES'; r.use_persistent_data = True; r.use_file_extension = False; r.use_overwrite = True; r.use_compositing = bool(T.get('compositor', False)); r.use_sequencer = False
             if T.get('ancho'): r.resolution_x, r.resolution_y, r.resolution_percentage = T['ancho'], T['alto'], 100
@@ -168,7 +169,9 @@ def main():
             else: i.file_format, i.color_mode, i.color_depth, i.exr_codec, i.quality = "OPEN_EXR", "RGBA", "16", "DWAB", 97
         if a.vistos and (Path(a.vistos) / esc / f'c_{f:04d}.{ext}').exists(): print(f'{esc} {f}: ya lo hizo otra maquina', flush=True); continue
         t0 = time.time(); fin = ruta((esc, f)); fin.parent.mkdir(exist_ok=True); tmp = fin.with_name(f'_{yo}_{fin.name}')
-        sc.frame_set(f); r.filepath = str(tmp); bpy.ops.render.render(write_still=True, scene=esc); os.replace(tmp, fin); seg.append(time.time() - t0)
+        sc.frame_set(f); r.filepath = str(tmp); bpy.ops.render.render(write_still=True, scene=esc)
+        if sc.frame_current != f: tmp.unlink(missing_ok=True); sys.exit(f'«{esc}» salio en el cuadro {sc.frame_current} y se pidio el {f}: la animacion estaria congelada')
+        os.replace(tmp, fin); seg.append(time.time() - t0)
         diario.write(json.dumps(dict(ficha, escena=esc, cuadro=f, segundos=round(seg[-1], 2), sha256=huella(fin), hora=round(time.time()))) + '\n'); diario.flush()
         print(f'{esc} {f}: {seg[-1]:.1f} s ({k + 1}/{len(faltan)})', flush=True)
     if seg:

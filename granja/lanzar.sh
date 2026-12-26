@@ -16,7 +16,8 @@ python3 granja/plan.py > /dev/null
 if git ls-remote --exit-code origin "refs/heads/parar/$ETIQUETA" > /dev/null; then echo "La etiqueta $ETIQUETA esta frenada: usa otra"; exit 1; fi
 git add granja/LANZAR.json "granja/trabajos/$NOMBRE"
 git commit -q -m "Render: $NOMBRE ($ETIQUETA)" ${COAUTOR:+-m "$COAUTOR"}
-git push -q origin HEAD:main 2> /dev/null || { git pull -q --rebase origin main; git push -q origin HEAD:main; }
+# Si otro hilo lanzo algo en este momento, este lanzamiento queda encima del suyo: los dos se hacen
+for I in 1 2 3 4 5; do git push -q origin HEAD:main 2> /dev/null && break; [ "$I" = 5 ] && { echo "No se pudo subir a GitHub"; exit 1; }; git pull -q --rebase -X theirs origin main; done
 REPO=$(git remote get-url origin | sed -E 's|.*[:/]([^/]+/[^/]+)$|\1|; s|\.git$||'); SHA=$(git rev-parse HEAD)
 for _ in $(seq 15); do
   ID=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA" --jq '[.workflow_runs[] | select(.path | endswith("granja.yml"))][0].id // empty')
