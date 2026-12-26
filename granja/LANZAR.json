@@ -1,1 +1,1 @@
-{"trabajo": "granja/trabajos/billetes/trabajo.json", "maquinas": 18, "oracle": 0.0, "etiqueta": "billetes-sala-2", "solo": "sala:220-237", "entrega": "ffv1", "rama_aparte": true, "hora": 1798252009}
+{"trabajo": "granja/trabajos/gokart/trabajo.json", "maquinas": 0, "oracle": 12.0, "etiqueta": "lote-1", "solo": "06_aleron:0-78;08_banderin:0-96", "entrega": "ffv1", "rama_aparte": true, "hora": 1798252162}
