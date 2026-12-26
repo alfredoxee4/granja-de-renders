@@ -3,6 +3,7 @@
 unas 1,3 veces la media de GitHub.
 Los hilos hacen escenas completas y GitHub (con Oracle) las demas, asi cada equipo entrega sus videos y no hay que volver a mezclar cuadros.
 
+    python granja/hilos.py avisar                                                 viene otra animacion: los hilos que se abran van instalando Blender y la esperan
     python granja/hilos.py preparar gokart gokart-v1 --hilos 20 [--oracle 6]      copia lo necesario a la carpeta compartida y dice que lanzar
     python granja/hilos.py ver gokart-v1                                          que ha llegado
     python granja/hilos.py juntar gokart-v1 SALIDA                                une y revisa lo de los hilos
@@ -22,6 +23,9 @@ set -uo pipefail
 N=$1; RAIZ=$(cd "$(dirname "$0")" && pwd); E=$(cat "$RAIZ/actual.txt"); AQUI="$RAIZ/$E"; L=/tmp/granja_$E; mkdir -p "$L"
 PAQ=$(python3 -c "import json; print(json.load(open('$AQUI/hilos.json'))['paquetes'])"); V=/tmp/granja_v_$(echo "$PAQ" | md5sum | cut -c1-8)
 [ -f "$V/listo" ] || { { command -v uv > /dev/null || python3 -m pip install -q --break-system-packages uv; } && uv venv -q --allow-existing --python 3.13 "$V" && uv pip install -q --python "$V" $PAQ && touch "$V/listo"; } || { echo "No se pudo preparar Python. REPITE una vez; si vuelve a salir, para aqui y cuentalo."; exit 1; }
+# viene.txt avisa que se prepara otra animacion: espera aqui, con todo ya instalado, en vez de irse
+for i in $(seq 95); do [ "$(cat "$RAIZ/viene.txt" 2>/dev/null)" = "$E" ] || break; [ "$i" = 95 ] && { echo "La siguiente animacion esta por llegar. REPITE"; exit 0; }; sleep 5; done
+[ "$(cat "$RAIZ/actual.txt")" = "$E" ] || { echo "Llego la siguiente animacion. REPITE"; exit 0; }
 [ -f "$L/listo" ] || { find "$AQUI" -maxdepth 1 -type f -exec cp {} "$L/" \\; && touch "$L/listo"; } || { echo "No se pudo copiar el trabajo. REPITE una vez; si vuelve a salir, para aqui y cuentalo."; exit 1; }
 exec "$V/bin/python" "$L/hilo.py" "$N" "$AQUI" "$L"
 '''
@@ -42,10 +46,13 @@ def preparar(a):
         if f.is_file() and f.name != 'trabajo.json': shutil.copy(f, d / f.name)
     shutil.copy(AQUI / 'obrero.py', d); shutil.copy(AQUI / 'hilo.py', d); (d / 'trabajo.json').write_text(json.dumps(mio, ensure_ascii=False)); n = min(a.hilos, len(tareas(mio)))
     paquetes = ' '.join(([f'bpy=={T["blender"]}'] if T.get('tipo') != 'comando' else []) + T.get('paquetes', []) + ['numpy', 'OpenEXR'])
-    (d / 'hilos.json').write_text(json.dumps(dict(hilos=n, paquetes=paquetes))); (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'actual.txt').write_text(a.etiqueta)
+    (d / 'hilos.json').write_text(json.dumps(dict(hilos=n, paquetes=paquetes))); (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'actual.txt').write_text(a.etiqueta); (COMPARTIDA / 'viene.txt').unlink(missing_ok=True)
     print(f'Hilos ({n}): {", ".join(por_escena(mios))}: {len(mios)} cuadros, {len(mios) / n:.1f} cada uno (meta {meta:.0f})')
     print('GitHub y Oracle:\n  ' + f'ORACLE={a.oracle:g} granja/lanzar.sh {a.nombre} {a.etiqueta} "' + ';'.join(f'{e}:{c}' for e, c in resto.items()) + f'" {a.maquinas}')
     print(f'Cada hilo, con su numero del 0 al {n - 1}:\n  bash {COMPARTIDA}/obrar.sh NUMERO')
+
+
+def avisar(a): (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'viene.txt').write_text((COMPARTIDA / 'actual.txt').read_text()); print('Los hilos que se abran ahora esperan a la siguiente animacion (borrar viene.txt para que se vayan)')
 
 
 def ver(a):
@@ -67,6 +74,6 @@ def juntar(a):
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='orden', required=True)
-p = s.add_parser('preparar'); p.add_argument('nombre'); p.add_argument('etiqueta'); p.add_argument('--hilos', type=int, default=20); p.add_argument('--maquinas', type=int, default=40); p.add_argument('--oracle', type=float, default=0); p.add_argument('--segundos', type=float, default=91, help='segundos por cuadro en la media de GitHub'); p.add_argument('--escenas', default='', help='que hacen los hilos, por ejemplo "01_chasis:1-90;04_ruedas:7" (vacio = lo decide la cuenta)')
+s.add_parser('avisar'); p = s.add_parser('preparar'); p.add_argument('nombre'); p.add_argument('etiqueta'); p.add_argument('--hilos', type=int, default=20); p.add_argument('--maquinas', type=int, default=40); p.add_argument('--oracle', type=float, default=0); p.add_argument('--segundos', type=float, default=91, help='segundos por cuadro en la media de GitHub'); p.add_argument('--escenas', default='', help='que hacen los hilos, por ejemplo "01_chasis:1-90;04_ruedas:7" (vacio = lo decide la cuenta)')
 p = s.add_parser('ver'); p.add_argument('etiqueta'); p = s.add_parser('juntar'); p.add_argument('etiqueta'); p.add_argument('salida'); p.add_argument('--escenas', default='', help='solo estas, separadas por comas: para entregar cada una apenas este completa'); p.add_argument('--entrega', default='ffv1')
 a = ap.parse_args(); globals()[a.orden](a)
