@@ -18,7 +18,7 @@ if git ls-remote --exit-code origin "refs/heads/parar/$ETIQUETA" > /dev/null; th
 git add granja/LANZAR.json "granja/trabajos/$NOMBRE"
 git commit -q -m "Render: $NOMBRE ($ETIQUETA)" ${COAUTOR:+-m "$COAUTOR"}
 # Si otro hilo lanzo algo en este momento, este lanzamiento queda encima del suyo: los dos se hacen
-for I in 1 2 3 4 5; do git push -q origin HEAD:main 2> /dev/null && break; [ "$I" = 5 ] && { echo "No se pudo subir a GitHub"; exit 1; }; git pull -q --rebase -X theirs origin main; done
+for I in 1 2 3 4 5; do git push -q origin HEAD:main 2> /dev/null && break; [ "$I" = 5 ] && { echo "No se pudo subir a GitHub"; exit 1; }; git pull -q --rebase --autostash -X theirs origin main; done
 REPO=$(git remote get-url origin | sed -E 's|.*[:/]([^/]+/[^/]+)$|\1|; s|\.git$||'); SHA=$(git rev-parse HEAD)
 [ "${ORACLE:-0}" = 0 ] || { git push -q origin "HEAD:refs/heads/oracle/$ETIQUETA"; echo "Las funciones de Oracle que esten de guardia ya lo ven. Para una sola: funcion.py $ETIQUETA $SHA"; }
 for _ in $(seq 15); do

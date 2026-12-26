@@ -71,18 +71,28 @@ La orden corre dentro de la carpeta del trabajo y tiene que dejar `c_0000.png`, 
 
 `granja/MEDIR.json` prende una máquina de cada clase y mide unos cuadros (`.github/workflows/medir.yml`). La cuenta para saber cuánto tardará un trabajo: cuadros × segundos por cuadro ÷ máquinas, más unos 3 minutos de prender y juntar.
 
-Referencia, el go-kart del 25 de diciembre de 2026: 854 cuadros de 1080x1920 en 9 escenas, 32 muestras y limpieza de ruido. En una sola máquina de GitHub, unas 21 horas. Con 38 máquinas de GitHub (561 cuadros) y 20 hilos de Claude (293), 36 minutos en total. Segundos por cuadro: GitHub 91 en promedio (de 65 a 139 según la máquina que toque), un hilo 85 en las escenas más pesadas.
+Referencia, el go-kart de diciembre de 2026: cuadros de 1080x1920, 32 muestras y limpieza de ruido.
+
+| Qué | Con qué | Tiempo | En una sola máquina |
+|---|---|---|---|
+| Primera vuelta, 854 cuadros | 38 máquinas de GitHub y 20 hilos de Claude | 36 minutos | 21 horas |
+| Segunda vuelta, 721 cuadros | GitHub (12 minutos tarde, había otro video en la fila), 13 hilos, 56 funciones y 15 puestos de Data Flow | 32 minutos | 23 horas |
+| Dos escenas, 176 cuadros | solo Oracle: 7 máquinas de Batch y 15 puestos de Data Flow | 6 minutos | 5 horas |
+
+Segundos por cuadro: una máquina de GitHub, 91 en promedio (de 65 a 139 según la que toque); un hilo, 85 en las escenas más pesadas. Lo que rinde Oracle está en [oracle/LEEME.md](oracle/LEEME.md).
 
 ## Con Oracle además (hasta el 2 de enero de 2027)
 
 Las computadoras de Oracle toman pedazos chicos de una cola y GitHub los junta con los suyos en el mismo video. Cómo encenderlas: [oracle/LEEME.md](oracle/LEEME.md). Con ellas encendidas solo cambia el lanzamiento:
 
 ```bash
-ORACLE=12 granja/lanzar.sh gokart gokart-v1           # Oracle y GitHub se reparten el trabajo
-ORACLE=12 granja/lanzar.sh gokart gokart-v1 "" 0      # todo para Oracle: útil cuando GitHub está ocupado
+ORACLE=50 granja/lanzar.sh gokart gokart-v1           # Oracle y GitHub se reparten el trabajo
+ORACLE=50 granja/lanzar.sh gokart gokart-v1 "" 0      # todo para Oracle: útil cuando GitHub está ocupado
 ```
 
-El número es a cuántas máquinas de GitHub equivalen las de Oracle: 50 funciones a la vez, unas 12; una máquina E5 de 12 núcleos, 6. Si Oracle falla, GitHub reparte entre sus máquinas lo que falte.
+El número es a cuántas máquinas de GitHub equivale lo que haya encendido en Oracle: cada máquina de Batch, 7; los 15 puestos de Data Flow, 11; 50 funciones, 13. Si Oracle falla, GitHub reparte entre sus máquinas lo que falte. Batch y Data Flow también hacen animaciones de código; las funciones, solo Blender.
+
+Da igual quién haga cada cuadro: los mismos 176 hechos dos veces, en máquinas de Oracle distintas, salieron 44 idénticos y los demás con una diferencia media de 0,00014 niveles de 255.
 
 ## Con hilos de Claude además
 
