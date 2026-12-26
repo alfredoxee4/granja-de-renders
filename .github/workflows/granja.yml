@@ -59,6 +59,7 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
+      max-parallel: 38      # de las 40 de la cuenta: deja lugar para que otro lanzamiento arranque o se junte, y luego se van turnando
       matrix:
         parte: ${{ fromJson(needs.plan.outputs.partes) }}
     env:
@@ -95,6 +96,7 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
+      max-parallel: 38
       matrix:
         cuadros: ${{ fromJson(needs.oracle.outputs.faltan) }}
     env:
