@@ -25,7 +25,7 @@ Todo se corre en Cloud Shell, desde la carpeta principal, donde ya están estos 
 4. `. ~/granja.env; T=$T python3 gasto.py`: lo gastado, con los precios de Oracle.
 5. `bash apaga.sh`: apaga solo lo de la granja, nunca lo de otros proyectos.
 
-`cambia.sh` y `flotas.json` son para cambiar el tipo de máquinas de Batch. Toma más de 10 minutos, porque Oracle tiene que borrar las viejas primero.
+`cambia.sh` y `flotas.json` son para cambiar el tipo de máquinas de Batch. **No hacerlo si hay trabajo cerca**: mientras dura no hay Batch, y va para largo. El 26 de diciembre borrar las viejas tomó 32 minutos, Oracle no soltó el cupo enseguida, y crear las primeras había tomado 63.
 
 ## El programa de los puestos
 

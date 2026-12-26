@@ -14,6 +14,8 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
 
    Si algo vuela o se posa sobre una toma real y la escena tiene piezas que **solo recogen sombra** («shadow catcher»), antes de limpiar: `v/bin/python granja/sombras_limpias.py escena.blend salida.blend`. Sin eso salen puntitos negros que cambian de sitio en cada cuadro, sobre todo en plástico oscuro o brillante, y subir las muestras no los quita.
 
+   Si una pieza con muchos triángulos lleva un modificador **«Subdivision»** encendido, aplicarlo antes de limpiar. En los globos de «2027» subía cada cuadro de 0,9 a 4,4 GB de memoria, y la preparación de 2 a 18 segundos: así no cabe en los puestos chicos de Oracle (3 GB) y todas las máquinas pierden ese rato en cada cuadro.
+
 1. **Deja la escena** en `granja/trabajos/NOMBRE/`: el `.blend` con todo empacado (`bpy.ops.file.pack_all()`, menos de 100 MB) y su `trabajo.json`:
 
    ```json
