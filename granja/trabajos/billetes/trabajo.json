@@ -1,0 +1,3 @@
+{"nombre": "billetes", "tipo": "comando", "formato": "PNG", "fps": 60, "paquetes": ["bpy==5.3.1"], "librerias": [],
+ "comando": ["{python}", "dibuja.py", "{escena}", "{cuadros}", "{salida}"],
+ "escenas": [{"escena": "nube", "cuadros": "0-179"}, {"escena": "rayo", "cuadros": "0-179"}, {"escena": "acerca", "cuadros": "0-119"}, {"escena": "franja", "cuadros": "54-119"}, {"escena": "sala", "cuadros": "0-219"}, {"escena": "final1", "cuadros": "0-123"}, {"escena": "final2", "cuadros": "0-123"}, {"escena": "final3", "cuadros": "0-0"}]}
