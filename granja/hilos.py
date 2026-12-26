@@ -8,7 +8,7 @@ Los hilos hacen escenas completas y GitHub (con Oracle) las demas, asi cada equi
     python granja/hilos.py ver gokart-v1                                          que ha llegado
     python granja/hilos.py juntar gokart-v1 SALIDA                                une y revisa lo de los hilos
 """
-import argparse, itertools, json, os, shutil, subprocess, sys
+import argparse, itertools, json, os, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -24,8 +24,9 @@ N=$1; RAIZ=$(cd "$(dirname "$0")" && pwd); E=$(cat "$RAIZ/actual.txt"); AQUI="$R
 PAQ=$(python3 -c "import json; print(json.load(open('$AQUI/hilos.json'))['paquetes'])"); V=/tmp/granja_v_$(echo "$PAQ" | md5sum | cut -c1-8)
 [ -f "$V/listo" ] || { { command -v uv > /dev/null || python3 -m pip install -q --break-system-packages uv; } && uv venv -q --allow-existing --python 3.13 "$V" && uv pip install -q --python "$V" $PAQ && touch "$V/listo"; } || { echo "No se pudo preparar Python. REPITE una vez; si vuelve a salir, para aqui y cuentalo."; exit 1; }
 # viene.txt avisa que se prepara otra animacion: espera aqui, con todo ya instalado, en vez de irse
-for i in $(seq 95); do [ "$(cat "$RAIZ/viene.txt" 2>/dev/null)" = "$E" ] || break; [ "$i" = 95 ] && { echo "La siguiente animacion esta por llegar. REPITE"; exit 0; }; sleep 5; done
-[ "$(cat "$RAIZ/actual.txt")" = "$E" ] || { echo "Llego la siguiente animacion. REPITE"; exit 0; }
+for i in $(seq 95); do [ "$(cat "$RAIZ/viene.txt" 2>/dev/null)" = "$E" ] && [ "$(cat "$RAIZ/actual.txt")" = "$E" ] || break; sleep 5; done
+# La carpeta compartida tarda en refrescarse: quien haya esperado nunca da por terminada la anterior, vuelve a mirar
+[ "$i" -gt 1 ] && sleep 10; [ "$i" -gt 1 ] || [ "$(cat "$RAIZ/actual.txt")" != "$E" ] && { echo "Viene la siguiente animacion. REPITE"; exit 0; }
 [ -f "$L/listo" ] || { find "$AQUI" -maxdepth 1 -type f -exec cp {} "$L/" \\; && touch "$L/listo"; } || { echo "No se pudo copiar el trabajo. REPITE una vez; si vuelve a salir, para aqui y cuentalo."; exit 1; }
 exec "$V/bin/python" "$L/hilo.py" "$N" "$AQUI" "$L"
 '''
@@ -46,10 +47,11 @@ def preparar(a):
         if f.is_file() and f.name != 'trabajo.json': shutil.copy(f, d / f.name)
     shutil.copy(AQUI / 'obrero.py', d); shutil.copy(AQUI / 'hilo.py', d); (d / 'trabajo.json').write_text(json.dumps(mio, ensure_ascii=False)); n = min(a.hilos, len(tareas(mio)))
     paquetes = ' '.join(([f'bpy=={T["blender"]}'] if T.get('tipo') != 'comando' else []) + T.get('paquetes', []) + ['numpy', 'OpenEXR'])
-    (d / 'hilos.json').write_text(json.dumps(dict(hilos=n, paquetes=paquetes))); (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'actual.txt').write_text(a.etiqueta); (COMPARTIDA / 'viene.txt').unlink(missing_ok=True)
+    (d / 'hilos.json').write_text(json.dumps(dict(hilos=n, paquetes=paquetes))); (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'actual.txt').write_text(a.etiqueta)
     print(f'Hilos ({n}): {", ".join(por_escena(mios))}: {len(mios)} cuadros, {len(mios) / n:.1f} cada uno (meta {meta:.0f})')
     print('GitHub y Oracle:\n  ' + f'ORACLE={a.oracle:g} granja/lanzar.sh {a.nombre} {a.etiqueta} "' + ';'.join(f'{e}:{c}' for e, c in resto.items()) + f'" {a.maquinas}')
-    print(f'Cada hilo, con su numero del 0 al {n - 1}:\n  bash {COMPARTIDA}/obrar.sh NUMERO')
+    print(f'Cada hilo, con su numero del 0 al {n - 1}:\n  bash {COMPARTIDA}/obrar.sh NUMERO', flush=True)
+    if (COMPARTIDA / 'viene.txt').exists(): time.sleep(20); (COMPARTIDA / 'viene.txt').unlink()      # despues de que todos vean la nueva
 
 
 def avisar(a): (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'viene.txt').write_text((COMPARTIDA / 'actual.txt').read_text()); print('Los hilos que se abran ahora esperan a la siguiente animacion (borrar viene.txt para que se vayan)')
