@@ -41,14 +41,14 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
    - `solo`: para repetir cuadros sueltos, `"01_chasis:12-20,33;02_ruedas:7"`. Vacío hace el trabajo entero.
    - `entrega`: `ffv1` (un video por escena, con transparencia y sin pérdida), `prores` (ProRes 4444), `cuadros` (los PNG tal cual) o varios con coma. `nada` es solo para medir velocidades: deja `resumen.json` con lo que se alcanzó a hacer.
 
-3. **Recoge el resultado**, que queda en la rama `resultados/ETIQUETA`: un `.mkv` por escena, `muestra.mp4`, `hoja.jpg` y `resumen.json` (qué hizo cada máquina, y avisos de posibles parpadeos):
+3. **Recoge el resultado**, que queda en la rama `resultados/ETIQUETA`: un `.mov` por escena, `muestra.mp4`, `hoja.jpg` y `resumen.json` (qué hizo cada máquina, y avisos de posibles parpadeos):
 
    ```bash
    granja/recoger.sh gokart-v1 carpeta                          # baja y une los archivos que vinieron en pedazos
-   python granja/juntar.py sacar carpeta/01_chasis.mkv cuadros  # si hacen falta los PNG de 16 bits con transparencia
+   python granja/juntar.py sacar carpeta/01_chasis.mov cuadros  # si hacen falta los PNG de 16 bits con transparencia
    ```
 
-   **Al montarlo con ffmpeg, pon `-r 60` justo antes de cada `-i escena.mkv`** (los cuadros por segundo del trabajo). El `.mkv` guarda el tiempo redondeado a milésimas, y encima de una toma a 60 cuadros `overlay` repetiría uno de cada tres: el movimiento va a tirones sin que nada avise (medido: de 79 cuadros quedan 53 distintos; con `-r 60`, los 79).
+   El `.mov` guarda el tiempo exacto de cada cuadro y se monta tal cual. **No lo pases a `.mkv`**, que redondea el tiempo a milésimas: encima de una toma a 60 cuadros, `overlay` de ffmpeg repetiría uno de cada tres y el movimiento iría a tirones sin que nada avise (medido: de 79 cuadros quedan 53 distintos). Las entregas de antes del 26 de diciembre de 2026 vinieron en `.mkv`: con esas, pon `-r 60` (los cuadros por segundo del trabajo) justo antes de cada `-i escena.mkv`.
 
 Primero lanza una prueba con `solo` y 3 o 4 cuadros: tarda unos minutos y evita gastar 40 máquinas en una escena con un error.
 

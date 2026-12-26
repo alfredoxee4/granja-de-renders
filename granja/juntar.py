@@ -4,9 +4,9 @@
     python juntar.py faltan trabajo.json --cuadros fuera                 (escribe los que faltan o vienen rotos, listos para «obrero.py --solo»)
     python juntar.py unir trabajo.json --cuadros fuera --salida entrega --entrega ffv1,prores,cuadros
     python juntar.py comparar carpetaA carpetaB                          (los mismos cuadros hechos en dos maquinas: cuanto se diferencian)
-    python juntar.py sacar escena.mkv carpeta (vuelve a sacar los PNG de 16 bits con transparencia)
+    python juntar.py sacar escena.mov carpeta (vuelve a sacar los PNG de 16 bits con transparencia)
 
-La entrega trae, por escena, <escena>.mkv (FFV1 de 10 bits con transparencia, sin perdida) o <escena>.mov (ProRes 4444),
+La entrega trae, por escena, <escena>.mov (FFV1 de 10 bits con transparencia, sin perdida) o <escena>_prores.mov (ProRes 4444),
 mas muestra.mp4, hoja.jpg y resumen.json (que hizo cada maquina y los avisos).
 """
 import argparse, collections, json, os, re, shutil, statistics, subprocess, sys
@@ -149,7 +149,7 @@ def unir(T, carpeta, pedidos, salida, entrega, fps):
     if EXT[T.get('formato', 'PNG').upper()] == 'exr' and set(entrega.split(',')) & {'ffv1', 'prores'}: entrega = 'cuadros'; print('Los EXR guardan mas luz de la que cabe en un video: se entregan los cuadros tal cual.\n')
     res['escenas'] = {e: comprimir(f for _, f in ts) for e, ts in escenas.items()}
     for que in [q for q in entrega.split(',') if q in ('ffv1', 'prores')]:
-        for e, ts in escenas.items(): video([rutas[t] for t in ts], salida / f'{e}.{"mkv" if que == "ffv1" else "mov"}', fps, que)
+        for e, ts in escenas.items(): video([rutas[t] for t in ts], salida / f'{e}{"_prores" if que == "prores" else ""}.mov', fps, que)
     if 'cuadros' in entrega:
         for t in pedidos: (salida / t[0]).mkdir(exist_ok=True); shutil.copy2(rutas[t], salida / t[0] / rutas[t].name)
     if len(pedidos) > 1: video([rutas[t] for t in pedidos], salida / 'muestra.mp4', fps, 'muestra')
