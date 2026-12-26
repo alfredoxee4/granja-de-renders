@@ -15,6 +15,7 @@ jobs:
       trabajo: ${{ steps.p.outputs.trabajo }}
       carpeta: ${{ steps.p.outputs.carpeta }}
       partes: ${{ steps.p.outputs.partes }}
+      oracle: ${{ steps.p.outputs.oracle }}
       de: ${{ steps.p.outputs.de }}
       pesos: ${{ steps.p.outputs.pesos }}
       solo: ${{ steps.p.outputs.solo }}
@@ -31,6 +32,7 @@ jobs:
 
   render:
     needs: plan
+    if: needs.plan.outputs.partes != '[]'
     name: maquina ${{ matrix.parte }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
@@ -76,6 +78,7 @@ jobs:
       ENTREGA: ${{ needs.plan.outputs.entrega }}
       ETIQUETA: ${{ needs.plan.outputs.etiqueta }}
       APARTE: ${{ needs.plan.outputs.aparte }}
+      ORACLE: ${{ needs.plan.outputs.oracle }}
       RAMA: ${{ github.ref_name }}
       GRANJA_FRENO: https://github.com/${{ github.repository }} refs/heads/parar/${{ needs.plan.outputs.etiqueta }}
     steps:
@@ -83,12 +86,15 @@ jobs:
         run: if git ls-remote --exit-code $GRANJA_FRENO > /dev/null; then echo "Este lanzamiento se freno"; echo "parado=si" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.freno.outputs.parado != 'si'
-        with: { sparse-checkout: "granja/*.py\ngranja/*.sh\ngranja/LANZAR.json\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
+        with: { sparse-checkout: "granja/*.py\ngranja/*.sh\ngranja/oracle\ngranja/LANZAR.json\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
       - run: bash granja/preparar.sh "$PAQUETES" "$LIBRERIAS"
         if: steps.freno.outputs.parado != 'si'
       - uses: actions/download-artifact@v4
-        if: steps.freno.outputs.parado != 'si'
+        if: steps.freno.outputs.parado != 'si' && needs.plan.outputs.partes != '[]'
         with: { pattern: 'parte-*', path: fuera, merge-multiple: true }
+      - name: Traer lo que hicieron las maquinas de Oracle
+        if: steps.freno.outputs.parado != 'si' && needs.plan.outputs.oracle != '[]'
+        run: /tmp/v/bin/python granja/oracle/recoger.py "$ETIQUETA" "$ORACLE" --salida fuera
       - name: Terminar los cuadros que falten
         if: steps.freno.outputs.parado != 'si'
         run: |

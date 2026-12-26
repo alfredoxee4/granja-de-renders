@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Lanza un trabajo que ya esta en granja/trabajos/NOMBRE/ y dice que corrida es
-#   lanzar.sh NOMBRE ETIQUETA ["01_chasis:1-3;02_ruedas:7"] [MAQUINAS] [ENTREGA]
+#   [ORACLE=20] lanzar.sh NOMBRE ETIQUETA ["01_chasis:1-3;02_ruedas:7"] [MAQUINAS] [ENTREGA]
+# ORACLE es a cuantas maquinas de GitHub equivalen las de Oracle que esten encendidas; con MAQUINAS en 0 lo hace todo Oracle
 set -euo pipefail
 cd "$(dirname "$0")/.."
 NOMBRE=$1; ETIQUETA=$2; SOLO=${3:-}; MAQUINAS=${4:-40}; ENTREGA=${5:-ffv1}
-python3 - "granja/trabajos/$NOMBRE/trabajo.json" "$ETIQUETA" "$SOLO" "$MAQUINAS" "$ENTREGA" <<'PY'
+python3 - "granja/trabajos/$NOMBRE/trabajo.json" "$ETIQUETA" "$SOLO" "$MAQUINAS" "$ENTREGA" "${ORACLE:-0}" <<'PY'
 import json, sys, time
-trabajo, etiqueta, solo, maquinas, entrega = sys.argv[1:]
+trabajo, etiqueta, solo, maquinas, entrega, oracle = sys.argv[1:]
 json.load(open(trabajo))
 # La hora hace que cada lanzamiento sea un cambio, aunque se repita igual
-open('granja/LANZAR.json', 'w').write(json.dumps(dict(trabajo=trabajo, maquinas=int(maquinas), etiqueta=etiqueta, solo=solo, entrega=entrega, rama_aparte=True, hora=int(time.time())), ensure_ascii=False) + '\n')
+open('granja/LANZAR.json', 'w').write(json.dumps(dict(trabajo=trabajo, maquinas=int(maquinas), oracle=float(oracle), etiqueta=etiqueta, solo=solo, entrega=entrega, rama_aparte=True, hora=int(time.time())), ensure_ascii=False) + '\n')
 PY
 python3 granja/plan.py > /dev/null
 if git ls-remote --exit-code origin "refs/heads/parar/$ETIQUETA" > /dev/null; then echo "La etiqueta $ETIQUETA esta frenada: usa otra"; exit 1; fi
