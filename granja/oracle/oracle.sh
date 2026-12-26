@@ -33,12 +33,17 @@ una() {   # una NOMBRE ZONA FORMA NUCLEOS       devuelve 1 si la cuenta ya no de
   local IMG DATOS="$G/$1.sh" r FLEX=(); IMG=$(o compute image list -c "$C" --operating-system 'Canonical Ubuntu' --operating-system-version 24.04 --shape "$3" --sort-by TIMECREATED --sort-order DESC --query 'data[0].id')
   [ -n "$IMG" ] || { echo "$1: $3 no tiene Ubuntu 24.04"; return 0; }
   case $3 in *Flex) FLEX=(--shape-config "{\"ocpus\":$4,\"memoryInGBs\":$(($4 * 2 + 4))}") ;; esac
+  # El arranque solo deja el programa y lo suelta aparte: instalar paquetes reinicia servicios, y uno de ellos es el propio arranque
   (umask 077; cat > "$DATOS" <<X
 #!/bin/bash
 (umask 077; printf 'GRANJA_SUBIR=%s\nGRANJA_LEER=%s\nGRANJA_NOMBRE=%s\n' '$(cat "$G/subir")' '$(cat "$G/leer")' '$1' > /etc/granja.env)
-for i in 1 2 3 4 5 6; do apt-get -o DPkg::Lock::Timeout=300 update -qq && apt-get -o DPkg::Lock::Timeout=300 install -y -qq git curl python3-pip && break; sleep 10; done
+cat > /root/arranque.sh <<'Y'
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 HOME=/root; exec > /dev/ttyS0 2>&1; echo "granja: empieza"
+for i in 1 2 3 4 5 6; do apt-get -o DPkg::Lock::Timeout=300 update -qq && apt-get -o DPkg::Lock::Timeout=300 install -y -qq git curl python3-pip > /dev/null && break; sleep 10; done
 mkdir -p /opt/granja; for i in 1 2 3 4 5 6; do git clone -q $REPO /opt/granja/repo && break; sleep 10; done
-bash /opt/granja/repo/granja/oracle/instalar.sh > /var/log/granja.log 2>&1
+bash /opt/granja/repo/granja/oracle/instalar.sh && echo "granja: lista" || echo "granja: FALLO al instalar"
+Y
+systemd-run --no-block --unit=granja-arranque bash /root/arranque.sh
 X
   )
   r=$(oci compute instance launch -c "$C" --availability-domain "$2" --shape "$3" "${FLEX[@]}" --image-id "$IMG" --subnet-id "$S" --assign-public-ip true --display-name "$1" --user-data-file "$DATOS" \
@@ -61,10 +66,10 @@ encender() {
 ver() { maquinas | sort | awk '{print $1, $2, $3, $4; if($2=="RUNNING") {n++; t+=$4}} END{print n+0, "encendidas,", t+0, "nucleos"}'; echo "Reportadas en el deposito:"; curl -fsS "$(cat "$G/leer")?prefix=vivas/" | jq -r '.objects[].name' | sed 's|vivas/||' | tr '\n' ' '; echo; }
 a_todas() { maquinas | awk -v e="$2" '$2==e {print $5}' | xargs -r -P 8 -I{} oci compute instance action --action "$1" --instance-id {} --query 'data.["display-name","lifecycle-state"]' --output json | jq -r '.? // empty' 2> /dev/null | tr -d '[]\n,"' ; echo; }
 borrar() {
-  maquinas | awk '{print $5}' | xargs -r -P 8 -I{} oci compute instance terminate --instance-id {} --preserve-boot-volume false --force --wait-for-state TERMINATED > /dev/null
+  maquinas | awk '{print $5}' | xargs -r -P 8 -I{} oci compute instance terminate --instance-id {} --preserve-boot-volume false --force --wait-for-state SUCCEEDED > /dev/null
   oci os object bulk-delete -bn granja --force > /dev/null; for p in $(oci os preauth-request list -bn granja --all --query 'data[].id' --output json | jq -r '.[]?'); do oci os preauth-request delete -bn granja --par-id "$p" --force; done; oci os bucket delete -bn granja --force
   red; oci network subnet delete --subnet-id "$S" --force --wait-for-state TERMINATED > /dev/null; o network route-table update --rt-id "$(o network vcn get --vcn-id "$V" --query 'data."default-route-table-id"')" --route-rules '[]' --force > /dev/null
-  oci network internet-gateway delete --ig-id "$(o network internet-gateway list -c "$C" --vcn-id "$V" --query 'data[0].id')" --force --wait-for-state TERMINATED > /dev/null; oci network vcn delete --vcn-id "$V" --force; rm -rf "$G"; echo "Borrado todo lo de la granja"
+  oci network internet-gateway delete --ig-id "$(o network internet-gateway list -c "$C" --vcn-id "$V" --query 'data[0].id')" --force --wait-for-state TERMINATED > /dev/null; oci network vcn delete --vcn-id "$V" --force; local Q; Q=$(maquinas); [ -z "$Q" ] && { rm -rf "$G"; echo "Borrado todo lo de la granja"; } || { echo "OJO, siguen vivas (y gastando):"; echo "$Q"; }
 }
 orden=${1:-ver}; shift || true
 case $orden in preparar|ver|borrar) $orden ;; encender) encender "$@" ;; apagar) a_todas STOP RUNNING ;; prender) a_todas START STOPPED ;; *) sed -n '2,10p' "$0" ;; esac

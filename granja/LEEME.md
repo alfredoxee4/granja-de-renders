@@ -67,13 +67,28 @@ La orden corre dentro de la carpeta del trabajo y tiene que dejar `c_0000.png`, 
 
 `granja/MEDIR.json` prende una máquina de cada clase y mide unos cuadros (`.github/workflows/medir.yml`). La cuenta para saber cuánto tardará un trabajo: cuadros × segundos por cuadro ÷ máquinas, más unos 3 minutos de prender y juntar.
 
-## En la nube de Claude
+## Con Oracle además (hasta el 2 de enero de 2027)
 
-Cada hilo tiene su propia computadora (4 núcleos) y cada orden puede durar 10 minutos como mucho. Se repite la misma orden hasta que diga «me faltan 0»:
+Las máquinas de Oracle toman pedazos chicos de una cola y GitHub los junta con los suyos en el mismo video. Cómo encenderlas: [oracle/LEEME.md](oracle/LEEME.md). Con ellas encendidas solo cambia el lanzamiento:
 
 ```bash
-bash granja/nube.sh granja/trabajos/gokart/trabajo.json 0 40 /mnt/project-files/granja/gokart/fuera
+ORACLE=20 granja/lanzar.sh gokart gokart-v1
 ```
+
+El número es a cuántas máquinas de GitHub equivalen las de Oracle: hilos encendidos ÷ 4 × (segundos por cuadro de la media de GitHub ÷ los de un puesto de 4 hilos de Oracle). Los dos datos salen en `resumen.json`. Si Oracle falla, GitHub termina solo.
+
+## Con hilos de Claude además
+
+Cada hilo tiene su propia computadora de 4 núcleos, que rinde como 2 de GitHub. Los hilos hacen escenas completas y GitHub (con Oracle) las demás, para que terminen a la vez:
+
+```bash
+python granja/hilos.py preparar gokart gokart-v1 --hilos 20 --oracle 20 --segundos 76    # reparte y dice qué lanzar en GitHub
+bash /mnt/project-files/granja/hilos/gokart-v1/obrar.sh NUMERO                           # lo corre cada hilo, con su número
+python granja/hilos.py ver gokart-v1                                                     # cómo van
+python granja/hilos.py juntar gokart-v1 SALIDA                                           # une y revisa lo de los hilos
+```
+
+Cada hilo repite la misma orden mientras diga REPITE (ninguna dura más de 10 minutos). `--segundos` es lo que tarda un cuadro de esa animación en la media de GitHub.
 
 ## En cualquier otra máquina
 

@@ -4,7 +4,7 @@
 set -euo pipefail
 V=${3:-/tmp/v}
 LIBS="libxi6 libxkbcommon0 libxfixes3 libxxf86vm1 libgl1 libegl1 libsm6 libxrender1 ${2:-}"
-export DEBIAN_FRONTEND=noninteractive; APT="sudo -E apt-get -o DPkg::Lock::Timeout=300 -y -qq"
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1; APT="sudo -E apt-get -o DPkg::Lock::Timeout=300 -y -qq"
 $APT install $LIBS > /dev/null 2>&1 || { $APT update; $APT install $LIBS > /dev/null; }
 command -v uv > /dev/null || python3 -m pip install -q --break-system-packages uv 2> /dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sudo -E env UV_INSTALL_DIR=/usr/local/bin INSTALLER_NO_MODIFY_PATH=1 sh > /dev/null 2>&1; }
 uv venv -q --allow-existing --python 3.13 "$V"
