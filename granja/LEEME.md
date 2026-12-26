@@ -12,6 +12,8 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
 
    Quita las fotos de referencia, los textos y lo que no se usa, empaca lo demás, avisa si ve correos, llaves o carpetas personales, y deja `limpio.imagenes.jpg` con todas las imágenes que se quedan dentro. **Hay que mirar esa hoja antes de subir nada.**
 
+   Si algo vuela o se posa sobre una toma real y la escena tiene piezas que **solo recogen sombra** («shadow catcher»), antes de limpiar: `v/bin/python granja/sombras_limpias.py escena.blend salida.blend`. Sin eso salen puntitos negros que cambian de sitio en cada cuadro, sobre todo en plástico oscuro o brillante, y subir las muestras no los quita.
+
 1. **Deja la escena** en `granja/trabajos/NOMBRE/`: el `.blend` con todo empacado (`bpy.ops.file.pack_all()`, menos de 100 MB) y su `trabajo.json`:
 
    ```json
