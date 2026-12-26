@@ -16,4 +16,5 @@ def lluvias():
     b=Q.estallido(r,74,(738,790),3.74,0,g).evitar([ZONA1,ZONA2],0,2.2,40,34)
     c=Q.en_arbol(r,np.sort(r.uniform(.12,3.0,34))); d=Q.del_techo(r,r.uniform(.2,2.6,10),Q.FONDO); e=Q.cerca(r,[.26,.46,.80,1.12,1.50,1.95,2.35,2.80],[-1,1,-1,1,1,-1,1,-1])
     f=chorro(r,np.concatenate([[-1.40,-1.36,-1.31],np.linspace(-1.24,-.16,17)])).evitar([ZONA1],-1.5,1.6,20,14).evitar([ZONA2],-1.5,1.6,6,6)
-    return [a,b,c,d,e,f,h,j,k]
+    l=Q.del_techo(r,r.uniform(3.8,6.0,5),[(548,1650),(628,1650),(628,1722),(548,1722)]); m=Q.del_techo(r,r.uniform(3.8,6.0,4),[(585,1785),(660,1785),(660,1850),(585,1850)])   # tapa los dos huecos oscuros de la montana
+    return [a,b,c,d,e,f,h,j,k,l,m]
