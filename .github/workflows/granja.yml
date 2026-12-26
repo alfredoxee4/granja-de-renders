@@ -60,7 +60,8 @@ jobs:
       fail-fast: false
       matrix:
         parte: ${{ fromJson(needs.plan.outputs.partes) }}
-    env: &entorno
+    env:
+      NOMBRE: github_${{ matrix.parte }}
       TRABAJO: ${{ needs.plan.outputs.trabajo }}
       DE: ${{ needs.plan.outputs.de }}
       PESOS: ${{ needs.plan.outputs.pesos }}
@@ -78,24 +79,33 @@ jobs:
       - run: bash granja/preparar.sh "$PAQUETES" "$LIBRERIAS"
         if: steps.freno.outputs.parado != 'si'
       - if: steps.freno.outputs.parado != 'si'
-        run: /tmp/v/bin/python granja/obrero.py "$TRABAJO" --parte "$PARTE" --de "$DE" --pesos "$PESOS" --solo "$SOLO" --maquina "github_$PARTE" --minutos 320 --salida fuera
+        run: /tmp/v/bin/python granja/obrero.py "$TRABAJO" --parte "$PARTE" --de "$DE" --pesos "$PESOS" --solo "$SOLO" --maquina "$NOMBRE" --minutos 320 --salida fuera
       - uses: actions/upload-artifact@v4
         if: always() && steps.freno.outputs.parado != 'si'
-        with: { name: 'parte-${{ matrix.parte }}', path: fuera, compression-level: 0, retention-days: 7 }
+        with: { name: 'parte-${{ env.NOMBRE }}', path: fuera, compression-level: 0, retention-days: 7 }
 
-  # Los pedazos que Oracle no alcanzo a hacer, si los hay
+  # Los cuadros que Oracle no alcanzo a hacer, si los hay, ya repartidos en 39 partes o menos («escena:cuadros;otra:cuadros»)
   refuerzo:
     needs: [plan, oracle]
     # Con entrega «nada» el lanzamiento es solo para medir: lo que Oracle no haga, no se hace
     if: needs.oracle.outputs.faltan != '' && needs.oracle.outputs.faltan != '[]' && needs.plan.outputs.entrega != 'nada'
-    name: refuerzo ${{ matrix.parte }}
+    name: refuerzo ${{ strategy.job-index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJson(needs.oracle.outputs.faltan) }}
-    env: *entorno
+        cuadros: ${{ fromJson(needs.oracle.outputs.faltan) }}
+    env:
+      NOMBRE: refuerzo_${{ strategy.job-index }}
+      TRABAJO: ${{ needs.plan.outputs.trabajo }}
+      DE: 1
+      PESOS: ''
+      SOLO: ${{ matrix.cuadros }}
+      PAQUETES: ${{ needs.plan.outputs.paquetes }}
+      LIBRERIAS: ${{ needs.plan.outputs.librerias }}
+      PARTE: 0
+      GRANJA_FRENO: https://github.com/${{ github.repository }} refs/heads/parar/${{ needs.plan.outputs.etiqueta }}
     steps: *obrero
 
   juntar:

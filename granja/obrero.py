@@ -56,6 +56,11 @@ def solo(texto):
     return [(e.strip(), f) for g in texto.split(';') if g.strip() for e, r in [g.rsplit(':', 1)] for f in rango(r)]
 
 
+def escribir(lista):
+    """Lo contrario de solo: [('a', 1), ('a', 2), ('b', 7)] -> 'a:1-2;b:7'"""
+    return ';'.join(f'{e}:{comprimir(f for s, f in lista if s == e)}' for e in dict.fromkeys(e for e, _ in lista))
+
+
 def tarjeta(cual):
     """Enciende la tarjeta grafica si hay. Devuelve el nombre de lo que se usa."""
     import bpy

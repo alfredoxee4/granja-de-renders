@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Lanza un trabajo que ya esta en granja/trabajos/NOMBRE/ y dice que corrida es
 #   [ORACLE=6] lanzar.sh NOMBRE ETIQUETA ["01_chasis:1-3;02_ruedas:7"] [MAQUINAS] [ENTREGA]
-# ORACLE es a cuantas maquinas de GitHub equivalen las de Oracle que esten encendidas; con MAQUINAS en 0 lo hace todo Oracle
+# ORACLE es a cuantas maquinas de GitHub equivale lo que haya en Oracle; con MAQUINAS en 0 lo hace todo Oracle. Al final dice la ETIQUETA y el SHA
+# que necesitan las funciones de Oracle (granja/oracle/funcion.py)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 NOMBRE=$1; ETIQUETA=$2; SOLO=${3:-}; MAQUINAS=${4:-40}; ENTREGA=${5:-ffv1}
@@ -19,6 +20,7 @@ git commit -q -m "Render: $NOMBRE ($ETIQUETA)" ${COAUTOR:+-m "$COAUTOR"}
 # Si otro hilo lanzo algo en este momento, este lanzamiento queda encima del suyo: los dos se hacen
 for I in 1 2 3 4 5; do git push -q origin HEAD:main 2> /dev/null && break; [ "$I" = 5 ] && { echo "No se pudo subir a GitHub"; exit 1; }; git pull -q --rebase -X theirs origin main; done
 REPO=$(git remote get-url origin | sed -E 's|.*[:/]([^/]+/[^/]+)$|\1|; s|\.git$||'); SHA=$(git rev-parse HEAD)
+[ "${ORACLE:-0}" = 0 ] || echo "Funciones de Oracle: funcion.py $ETIQUETA $SHA"
 for _ in $(seq 15); do
   ID=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA" --jq '[.workflow_runs[] | select(.path | endswith("granja.yml"))][0].id // empty')
   [ -n "$ID" ] && { echo "Corrida $ID: https://github.com/$REPO/actions/runs/$ID"; exit 0; }; sleep 2

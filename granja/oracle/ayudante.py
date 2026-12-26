@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Ayudante de la granja en una maquina de Oracle. Mira el proyecto publico, toma pedazos de la cola, los renderiza y los sube al deposito.
 Lo deja corriendo granja/oracle/instalar.sh (servicio «granja»). Una maquina grande hace varios pedazos a la vez, de 4 hilos cada uno.
+Las funciones de Oracle usan la misma cola con funcion.py, que toma de aqui como se piden, se apartan y se listan las cosas.
 
 En el deposito:  ETIQUETA/tomado/0012  (quien lo tiene)   ETIQUETA/hecho/0012.tar  (los cuadros)   ETIQUETA/error/0012.txt
 Cuando ya no quedan pedazos libres, las que terminaron repiten los que otras tienen a medias (tomado/0012-2): asi una maquina lenta, o una que se
 apago, no hace esperar a todas. Gana la que lo suba primero y la otra lo suelta.
 """
-import hashlib, io, json, os, re, shutil, socket, subprocess, sys, tarfile, threading, time, urllib.error, urllib.parse, urllib.request
+import hashlib, io, json, os, random, re, shutil, socket, subprocess, sys, tarfile, threading, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 RAIZ = Path(os.environ.get('GRANJA_RAIZ', '/opt/granja')); REPO = RAIZ / 'repo'; YO = re.sub(r'[^\w-]', '-', os.environ.get('GRANJA_NOMBRE') or socket.gethostname()); HILOS = int(os.environ.get('GRANJA_HILOS', 4))
@@ -49,6 +50,22 @@ def tomar(etiqueta, pedazo, quien):
     time.sleep(.6); return pedir(LEER + donde) == quien.encode()
 
 
+def disponibles(etiqueta, cuantos):
+    """Los pedazos que se pueden apartar ahora, y cuantos faltan por hacer. Los que alguien intento y no pudo (error/) son para GitHub."""
+    hay = nombres(etiqueta + '/'); de = lambda c: {n.rsplit('/', 1)[1].split('.')[0] for n in hay if f'/{c}/' in n}
+    tomados, cerrados = de('tomado'), de('hecho') | de('error'); quedan = [k for k in range(cuantos) if f'{k:04d}' not in cerrados]
+    libres = [(k, '') for k in quedan if f'{k:04d}' not in tomados] or [(k, '-2') for k in quedan if f'{k:04d}-2' not in tomados]
+    # Cada una empieza por un sitio distinto de la cola, para no pelearse por el mismo pedazo
+    random.shuffle(libres); return libres, len(quedan)
+
+
+def empacar(carpeta):
+    """Los cuadros de una carpeta (y quien hizo cada uno) en un solo archivo, listo para subir."""
+    b = io.BytesIO()
+    with tarfile.open(fileobj=b, mode='w') as t: [t.add(x, x.relative_to(carpeta)) for x in sorted(carpeta.rglob('*')) if x.is_file()]
+    return b.getvalue()
+
+
 def entorno(T):
     """El Python con el Blender (o los paquetes) que pide el trabajo. El primero que lo necesita lo instala y los demas esperan."""
     paquetes = sorted(([f'bpy=={T["blender"]}'] if T.get('tipo') != 'comando' else []) + T.get('paquetes', [])); libs = ' '.join(T.get('librerias', []))
@@ -85,19 +102,16 @@ class Cola:
             # La misma cuenta que hace GitHub, con el programa de ese dia: asi nadie repite ni se salta un cuadro
             d = carpeta(etiqueta, sha); r = subprocess.run([sys.executable, 'granja/plan.py'], cwd=d, capture_output=True, text=True)
             if r.returncode: decir(etiqueta, 'no se pudo leer:', r.stderr[-200:]); continue
-            c = dict(x.split('=', 1) for x in r.stdout.splitlines()); T = json.loads((d / c['trabajo']).read_text()); lista.append(dict(etiqueta=etiqueta, carpeta=d, trabajo=c['trabajo'], python=entorno(T), pesos=c['pesos'], de=c['de'], pedazos=json.loads(c['oracle']), solo=c['solo']))
+            c = dict(x.split('=', 1) for x in r.stdout.splitlines()); T = json.loads((d / c['trabajo']).read_text()); lista.append(dict(etiqueta=etiqueta, carpeta=d, trabajo=c['trabajo'], python=entorno(T), pedazos=json.loads(c['oracle'])))
         self.lanzamientos = lista; self.sha = ramas['refs/heads/main']
 
     def siguiente(self, quien):
         """Un pedazo ya apartado, o None si no hay nada que hacer."""
         for l in self.lanzamientos:
             if l['etiqueta'] in self.acabados: continue
-            hay = nombres(l['etiqueta'] + '/'); tomados = {n.rsplit('/', 1)[1] for n in hay if '/tomado/' in n}; hechos = {int(n.rsplit('/', 1)[1][:4]) for n in hay if '/hecho/' in n}
-            if hechos >= set(l['pedazos']): self.acabados.add(l['etiqueta']); continue
-            libres = [(k, '') for k in l['pedazos'] if f'{k:04d}' not in tomados] or [(k, '-2') for k in l['pedazos'] if k not in hechos and f'{k:04d}-2' not in tomados]
-            # Cada una empieza por un sitio distinto de la cola, para no pelearse por el mismo pedazo
-            n = int(hashlib.sha256(quien.encode()).hexdigest(), 16) % max(1, len(libres))
-            for k, vuelta in libres[n:] + libres[:n]:
+            libres, quedan = disponibles(l['etiqueta'], len(l['pedazos']))
+            if not quedan: self.acabados.add(l['etiqueta']); continue
+            for k, vuelta in libres:
                 if tomar(l['etiqueta'], f'{k:04d}{vuelta}', quien): return l, k
         return None
 
@@ -106,7 +120,7 @@ def hacer(l, k, quien):
     """Renderiza un pedazo y lo sube en un solo archivo."""
     donde = f'{l["etiqueta"]}/hecho/{k:04d}.tar'; fuera = RAIZ / 'fuera' / f'{l["etiqueta"]}-{k:04d}-{quien}'; fuera.mkdir(parents=True, exist_ok=True); t0 = time.time()
     env = dict(os.environ, GRANJA_FRENO=git('remote', 'get-url', 'origin') + f' refs/heads/parar/{l["etiqueta"]}'); [env.pop(x) for x in ('GRANJA_SUBIR', 'GRANJA_LEER')]
-    orden = [str(l['python']), 'granja/obrero.py', l['trabajo'], '--parte', str(k), '--de', l['de'], '--pesos', l['pesos'], '--solo', l['solo'], '--hilos', str(HILOS), '--equipo', 'cpu', '--maquina', f'oracle_{quien}_{k}', '--salida', str(fuera / 'f')]
+    orden = [str(l['python']), 'granja/obrero.py', l['trabajo'], '--solo', l['pedazos'][k], '--hilos', str(HILOS), '--equipo', 'cpu', '--maquina', f'oracle_{quien}_{k}', '--salida', str(fuera / 'f')]
     try:
         with open(fuera / 'log.txt', 'w+', errors='replace') as log:
             p = subprocess.Popen(orden, cwd=l['carpeta'], env=env, stdout=log, stderr=subprocess.STDOUT); vuelta = 0
@@ -116,9 +130,7 @@ def hacer(l, k, quien):
             log.seek(0); texto = log.read()
         if p.returncode: pedir(SUBIR + f'{l["etiqueta"]}/error/{k:04d}.txt', texto[-6000:].encode()); return decir(l['etiqueta'], k, 'FALLO', texto[-300:])
         if 'Frenado' in texto: return decir(l['etiqueta'], 'frenado')
-        b = io.BytesIO()
-        with tarfile.open(fileobj=b, mode='w') as t: [t.add(x, x.relative_to(fuera / 'f')) for x in sorted((fuera / 'f').rglob('*')) if x.is_file()]
-        r = pedir(SUBIR + donde, b.getvalue()); decir(l['etiqueta'], k, f'listo en {time.time() - t0:.0f} s', f'pero no se pudo subir ({r})' if isinstance(r, int) else '')
+        r = pedir(SUBIR + donde, empacar(fuera / 'f')); decir(l['etiqueta'], k, f'listo en {time.time() - t0:.0f} s', f'pero no se pudo subir ({r})' if isinstance(r, int) else '')
     finally: shutil.rmtree(fuera, ignore_errors=True)
 
 

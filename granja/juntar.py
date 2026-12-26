@@ -9,7 +9,7 @@
 La entrega trae, por escena, <escena>.mkv (FFV1 de 10 bits con transparencia, sin perdida) o <escena>.mov (ProRes 4444),
 mas muestra.mp4, hoja.jpg y resumen.json (que hizo cada maquina y los avisos).
 """
-import argparse, collections, json, os, shutil, statistics, subprocess, sys
+import argparse, collections, json, os, re, shutil, statistics, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
@@ -17,7 +17,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from obrero import comprimir, huella, rango, solo, tareas
+from obrero import comprimir, escribir, huella, rango, solo, tareas
 
 EXT = {'PNG': 'png', 'EXR': 'exr'}
 
@@ -139,7 +139,7 @@ def unir(T, carpeta, pedidos, salida, entrega, fps):
     if not pedidos: return print('No hay ningun cuadro')
     raros, equipos = saltos(visto, reg); iguales = quietos(visto); largo = collections.Counter(e for e, _ in pedidos); congeladas = [e for e, fs in iguales.items() if len(fs) > .8 * (largo[e] - 1)]; maq = collections.defaultdict(list)
     for t in pedidos:
-        if t in reg: maq[reg[t]['maquina']].append(reg[t])
+        if t in reg: maq[re.sub(r'^(oracle_.+)_\d+$', r'\1', reg[t]['maquina'])].append(reg[t])      # las de Oracle firman tambien con el numero del pedazo
     tabla = [dict(maquina=m, equipo=v[0]['equipo'], nucleos=v[0]['nucleos'], cuadros=len(v), segundos_por_cuadro=round(statistics.median(d['segundos'] for d in v), 1), total_min=round(sum(d['segundos'] for d in v) / 60, 1)) for m, v in sorted(maq.items(), key=lambda x: (len(x[0]), x[0]))]
     horas = [d['hora'] for d in reg.values()]; ini = min((d['hora'] - d['segundos'] for d in reg.values()), default=0)
     res = dict(trabajo=T['nombre'], cuadros=len(pedidos), maquinas=len(tabla), minutos_de_reloj=round((max(horas, default=0) - ini) / 60, 1), minutos_en_una_sola=round(sum(d['segundos'] for d in reg.values()) / 60, 1),
@@ -158,12 +158,6 @@ def unir(T, carpeta, pedidos, salida, entrega, fps):
     print('| Maquina | Procesador | Nucleos | Cuadros | Segundos por cuadro | Minutos |\n|---|---|---|---|---|---|'); [print(f'| {m["maquina"]} | {m["equipo"]} | {m["nucleos"]} | {m["cuadros"]} | {m["segundos_por_cuadro"]} | {m["total_min"]} |') for m in tabla]
     if congeladas: print(f'\nOJO: {", ".join(congeladas)} casi no se mueve: revisar si la animacion salio congelada')
     print(f'\nArchivos cambiados en el camino: {len(distintos)}. Posibles parpadeos: {len(raros)} {raros[:12]}\n\nDesvio de luz por procesador (en %): {equipos}')
-
-
-def escribir(lista):
-    g = collections.OrderedDict()
-    for e, f in lista: g.setdefault(e, []).append(f)
-    return ';'.join(f'{e}:{comprimir(fs)}' for e, fs in g.items())
 
 
 def comparar(A, B):
