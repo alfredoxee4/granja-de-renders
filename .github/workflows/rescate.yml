@@ -32,8 +32,12 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "granja/*.py\ngranja/*.sh\ngranja/trabajos/billetes", sparse-checkout-cone-mode: false }
       - run: bash granja/preparar.sh "" ""
-      - uses: actions/download-artifact@v4
-        with: { pattern: 'parte-*', path: fuera, merge-multiple: true, run-id: '${{ matrix.corrida }}', github-token: '${{ github.token }}' }
+      # download-artifact solo trae los primeros 100 pedazos de otra corrida: aqui se piden todos, pagina por pagina
+      - name: Bajar todos los pedazos
+        env: { GH_TOKEN: '${{ github.token }}', R: '${{ github.repository }}', CORRIDA: '${{ matrix.corrida }}' }
+        run: |
+          mkdir -p z fuera; for p in 1 2 3 4; do gh api "repos/$R/actions/runs/$CORRIDA/artifacts?per_page=100&page=$p" --jq '.artifacts[]|select(.name|startswith("parte-"))|.id'; done | sort -u > ids; wc -l ids
+          xargs -a ids -P 12 -I{} sh -c 'for i in 1 2 3; do gh api "repos/$R/actions/artifacts/{}/zip" > z/{}.zip && unzip -q -o z/{}.zip -d fuera && rm z/{}.zip && exit 0; sleep 2; done; exit 1'
       - run: /tmp/v/bin/python granja/juntar.py unir "$TRABAJO" --cuadros fuera --solo "$SOLO" --entrega ffv1 --salida entrega | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
       - run: bash granja/guardar.sh entrega "$ETIQUETA" "$GITHUB_REF_NAME" si
