@@ -8,4 +8,4 @@ Refuerzan a las de GitHub hasta que venza el crédito de regalo (2 de enero de 2
 4. **Apagarlas** cuando no haya trabajo: `bash oracle.sh apagar`. Apagadas dejan de gastar el crédito; `prender` las devuelve en un minuto.
 5. **Al final**: `bash oracle.sh borrar`.
 
-GitHub espera los pedazos de Oracle en el paso de juntar. Si pasan 12 minutos sin que llegue ninguno, termina él los que falten. Todo lo que entra al depósito es de animaciones públicas.
+Una máquina de GitHub recibe los pedazos de Oracle mientras las demás trabajan. Si ninguna de Oracle da señales de vida, o pasan 12 minutos sin que llegue nada, lo que falte se reparte entre las de GitHub (los trabajos «refuerzo»): un problema en Oracle nunca detiene un video. Todo lo que entra al depósito es de animaciones públicas.

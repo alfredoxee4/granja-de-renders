@@ -30,6 +30,26 @@ jobs:
       - id: p
         run: python3 granja/plan.py >> "$GITHUB_OUTPUT"
 
+  oracle:
+    name: pedazos de Oracle
+    needs: plan
+    if: needs.plan.outputs.oracle != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      faltan: ${{ steps.r.outputs.faltan }}
+    env:
+      ORACLE: ${{ needs.plan.outputs.oracle }}
+      ETIQUETA: ${{ needs.plan.outputs.etiqueta }}
+      GRANJA_FRENO: https://github.com/${{ github.repository }} refs/heads/parar/${{ needs.plan.outputs.etiqueta }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "granja/*.py\ngranja/oracle", sparse-checkout-cone-mode: false }
+      - id: r
+        run: python3 granja/oracle/recoger.py "$ETIQUETA" "$ORACLE" --salida fuera
+      - uses: actions/upload-artifact@v4
+        with: { name: parte-oracle, path: fuera, compression-level: 0, retention-days: 7, if-no-files-found: ignore }
+
   render:
     needs: plan
     if: needs.plan.outputs.partes != '[]'
@@ -40,7 +60,7 @@ jobs:
       fail-fast: false
       matrix:
         parte: ${{ fromJson(needs.plan.outputs.partes) }}
-    env:
+    env: &entorno
       TRABAJO: ${{ needs.plan.outputs.trabajo }}
       DE: ${{ needs.plan.outputs.de }}
       PESOS: ${{ needs.plan.outputs.pesos }}
@@ -49,7 +69,7 @@ jobs:
       LIBRERIAS: ${{ needs.plan.outputs.librerias }}
       PARTE: ${{ matrix.parte }}
       GRANJA_FRENO: https://github.com/${{ github.repository }} refs/heads/parar/${{ needs.plan.outputs.etiqueta }}
-    steps:
+    steps: &obrero
       - id: freno
         run: if git ls-remote --exit-code $GRANJA_FRENO > /dev/null; then echo "Este lanzamiento se freno"; echo "parado=si" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
@@ -63,8 +83,22 @@ jobs:
         if: always() && steps.freno.outputs.parado != 'si'
         with: { name: 'parte-${{ matrix.parte }}', path: fuera, compression-level: 0, retention-days: 7 }
 
+  # Los pedazos que Oracle no alcanzo a hacer, si los hay
+  refuerzo:
+    needs: [plan, oracle]
+    if: needs.oracle.outputs.faltan != '' && needs.oracle.outputs.faltan != '[]'
+    name: refuerzo ${{ matrix.parte }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJson(needs.oracle.outputs.faltan) }}
+    env: *entorno
+    steps: *obrero
+
   juntar:
-    needs: [plan, render]
+    needs: [plan, render, oracle, refuerzo]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 340
@@ -78,7 +112,6 @@ jobs:
       ENTREGA: ${{ needs.plan.outputs.entrega }}
       ETIQUETA: ${{ needs.plan.outputs.etiqueta }}
       APARTE: ${{ needs.plan.outputs.aparte }}
-      ORACLE: ${{ needs.plan.outputs.oracle }}
       RAMA: ${{ github.ref_name }}
       GRANJA_FRENO: https://github.com/${{ github.repository }} refs/heads/parar/${{ needs.plan.outputs.etiqueta }}
     steps:
@@ -86,15 +119,12 @@ jobs:
         run: if git ls-remote --exit-code $GRANJA_FRENO > /dev/null; then echo "Este lanzamiento se freno"; echo "parado=si" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.freno.outputs.parado != 'si'
-        with: { sparse-checkout: "granja/*.py\ngranja/*.sh\ngranja/oracle\ngranja/LANZAR.json\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
+        with: { sparse-checkout: "granja/*.py\ngranja/*.sh\ngranja/LANZAR.json\n${{ needs.plan.outputs.carpeta }}", sparse-checkout-cone-mode: false }
       - run: bash granja/preparar.sh "$PAQUETES" "$LIBRERIAS"
         if: steps.freno.outputs.parado != 'si'
       - uses: actions/download-artifact@v4
-        if: steps.freno.outputs.parado != 'si' && needs.plan.outputs.partes != '[]'
+        if: steps.freno.outputs.parado != 'si'
         with: { pattern: 'parte-*', path: fuera, merge-multiple: true }
-      - name: Traer lo que hicieron las maquinas de Oracle
-        if: steps.freno.outputs.parado != 'si' && needs.plan.outputs.oracle != '[]'
-        run: /tmp/v/bin/python granja/oracle/recoger.py "$ETIQUETA" "$ORACLE" --salida fuera
       - name: Terminar los cuadros que falten
         if: steps.freno.outputs.parado != 'si'
         run: |

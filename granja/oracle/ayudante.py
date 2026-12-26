@@ -68,17 +68,18 @@ def carpeta(etiqueta, sha):
 
 
 class Cola:
-    """Los lanzamientos recientes que piden Oracle, del mas viejo al mas nuevo."""
+    """Los lanzamientos recientes que piden Oracle, el mas nuevo primero."""
     def __init__(self): self.sha = ''; self.lanzamientos = []; self.acabados = set(); self.programa = Path(__file__).read_bytes(); self.cambio = False
 
     def refrescar(self):
-        ramas = dict(reversed(l.split('\t')) for l in git('ls-remote', 'origin', 'refs/heads/main', 'refs/heads/parar/*').splitlines())
-        self.acabados |= {r.rsplit('/', 1)[1] for r in ramas if r.startswith('refs/heads/parar/')}
+        ramas = dict(reversed(l.split('\t')) for l in git('ls-remote', 'origin', 'refs/heads/main', 'refs/heads/parar/*', 'refs/heads/resultados/*').splitlines())
+        # Los frenados y los que ya se entregaron no se tocan
+        self.acabados |= {r.rsplit('/', 1)[1] for r in ramas if r != 'refs/heads/main'}
         if ramas['refs/heads/main'] == self.sha: return
         git('fetch', '-q', 'origin', 'main'); git('reset', '-q', '--hard', 'origin/main'); lista = []
         # Si cambio este programa, se termina lo que hay en las manos y el servicio arranca con el nuevo
         self.cambio = Path(__file__).read_bytes() != self.programa
-        for sha in reversed(git('log', '-15', '--since=8.hours', '--format=%H', 'origin/main', '--', 'granja/LANZAR.json').split()):
+        for sha in git('log', '-15', '--since=8.hours', '--format=%H', 'origin/main', '--', 'granja/LANZAR.json').split():
             L = json.loads(git('show', f'{sha}:granja/LANZAR.json')); etiqueta = re.sub(r'[^\w-]', '', L['etiqueta'])
             if not L.get('oracle') or etiqueta in self.acabados: continue
             # La misma cuenta que hace GitHub, con el programa de ese dia: asi nadie repite ni se salta un cuadro
@@ -127,8 +128,8 @@ def main():
     decir(f'{YO}: {os.cpu_count()} hilos, {puestos} pedazos a la vez')
 
     def vida():
-        while True: pedir(SUBIR + 'vivas/' + YO, json.dumps(dict(maquina=YO, procesador=procesador(), hilos=os.cpu_count(), pedazos_a_la_vez=puestos, hora=time.strftime('%F %T'))).encode()); time.sleep(240)
-    if not una_vez: threading.Thread(target=vida, daemon=True).start()
+        while True: pedir(SUBIR + 'vivas/' + YO, json.dumps(dict(maquina=YO, procesador=procesador(), hilos=os.cpu_count(), pedazos_a_la_vez=puestos, t=time.time())).encode()); time.sleep(120)
+    threading.Thread(target=vida, daemon=True).start()
 
     def puesto(i):
         quien = f'{YO}-{i}'

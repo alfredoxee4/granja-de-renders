@@ -18,6 +18,7 @@ def reparto(L, T):
     """Devuelve (peso de cada pedazo, pedazos de GitHub, pedazos de Oracle, cuadros sueltos, total de cuadros)."""
     sueltos = re.sub(r'[^\w.,:; -]', '', L.get('solo', '')); total = len(solo(sueltos)) if sueltos else len(tareas(T))
     oracle = max(0.0, min(float(L.get('oracle', 0)), 200)); n = max(0 if oracle else 1, min(int(L.get('maquinas', 40)), total, 80))
+    if oracle: n = min(n, 39)    # el lugar 40 es para la que recibe lo de Oracle
     # GitHub presta maquinas muy distintas (visto en 40: unas hacen un cuadro en 103 s, otras en 160 y otras en 212). Por eso los trabajos grandes
     # van en tres tandas, de pedazos grandes, medianos y chicos: segun se van liberando, las rapidas toman mas pedazos y ayudan a las lentas
     # (termina una cuarta parte antes que con un solo reparto parejo).

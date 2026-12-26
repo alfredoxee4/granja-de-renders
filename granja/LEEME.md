@@ -75,7 +75,7 @@ Las máquinas de Oracle toman pedazos chicos de una cola y GitHub los junta con 
 ORACLE=20 granja/lanzar.sh gokart gokart-v1
 ```
 
-El número es a cuántas máquinas de GitHub equivalen las de Oracle: hilos encendidos ÷ 4 × (segundos por cuadro de la media de GitHub ÷ los de un puesto de 4 hilos de Oracle). Los dos datos salen en `resumen.json`. Si Oracle falla, GitHub termina solo.
+El número es a cuántas máquinas de GitHub equivalen las de Oracle: hilos encendidos ÷ 4 × (segundos por cuadro de la media de GitHub ÷ los de un puesto de 4 hilos de Oracle). Los dos datos salen en `resumen.json`. Si Oracle falla, GitHub reparte entre sus máquinas lo que falte.
 
 ## Con hilos de Claude además
 
