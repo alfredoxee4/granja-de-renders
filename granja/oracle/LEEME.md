@@ -9,7 +9,7 @@ La cuenta de regalo solo deja gastar unos 42 centavos de dólar por hora en máq
 | Qué | Puestos a la vez | Un cuadro del go-kart | Vale por (`ORACLE=`) | Cuesta por cuadro | Hace |
 |---|---|---|---|---|---|
 | Batch, por máquina de 16 núcleos | 8 de 4 hilos | 74 s (procesador 9J45) o 110 s (9J14) | 7 | 0,3 centavos | Blender y código |
-| Data Flow | 15 de 4 hilos | 119 s (de 73 a 200 según la familia) | 11 | parecido | Blender y código |
+| Data Flow | 15 de 4 hilos | 119 s (de 73 a 200 según la familia) | 11 | sin medir aparte | Blender y código |
 | Funciones | 56 de 2 hilos | 350 s | 15 | 1,5 centavos | solo Blender |
 | Una máquina E5 de 12 núcleos | 6 de 4 hilos | 108 s | 6 | el tope de la cuenta | Blender y código |
 
