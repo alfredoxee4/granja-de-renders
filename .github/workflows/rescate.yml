@@ -1,0 +1,39 @@
+# Arma la entrega de un lanzamiento que ya tiene todos sus cuadros hechos, una escena por maquina.
+# Hace falta cuando las escenas de un trabajo miden distinto: juntar.py las compara a todas con una sola medida y cree que faltan las demas.
+# Solo corre en ramas «rescate/...»; no toca main ni los lanzamientos de otros.
+name: Rescate de entregas
+run-name: 'Rescate #${{ github.run_number }}'
+on:
+  push:
+    branches: ['rescate/**']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  rescate:
+    name: ${{ matrix.etiqueta }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { corrida: '51878691878', etiqueta: billetes-r-nube, solo: 'nube:0-179' }
+          - { corrida: '51878691878', etiqueta: billetes-r-rayo, solo: 'rayo:0-179' }
+          - { corrida: '51879313970', etiqueta: billetes-r-acerca, solo: 'acerca:0-119' }
+          - { corrida: '51879313970', etiqueta: billetes-r-sala, solo: 'sala:0-219' }
+          - { corrida: '51879313970', etiqueta: billetes-r-final1, solo: 'final1:0-123' }
+          - { corrida: '51879313970', etiqueta: billetes-r-final2, solo: 'final2:0-123' }
+    env:
+      TRABAJO: granja/trabajos/billetes/trabajo.json
+      SOLO: ${{ matrix.solo }}
+      ETIQUETA: ${{ matrix.etiqueta }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "granja/*.py\ngranja/*.sh\ngranja/trabajos/billetes", sparse-checkout-cone-mode: false }
+      - run: bash granja/preparar.sh "" ""
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'parte-*', path: fuera, merge-multiple: true, run-id: '${{ matrix.corrida }}', github-token: '${{ github.token }}' }
+      - run: /tmp/v/bin/python granja/juntar.py unir "$TRABAJO" --cuadros fuera --solo "$SOLO" --entrega ffv1 --salida entrega | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - run: bash granja/guardar.sh entrega "$ETIQUETA" "$GITHUB_REF_NAME" si
