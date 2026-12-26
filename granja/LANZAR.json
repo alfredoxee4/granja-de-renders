@@ -1,1 +1,1 @@
-{"trabajo": "granja/trabajos/gokart/trabajo.json", "maquinas": 19, "oracle": 0.0, "etiqueta": "gokart-p1", "solo": "01_abre:24,60;01b_trompa:24,60;02_dibujo:126,150,181;03_rueda:0,132;04_trompa:24,78;05_volante:12,80;06_aleron:22,78;07_asiento:44,86;08_banderin:14,96", "entrega": "ffv1", "rama_aparte": true, "hora": 1798244942}
+{"trabajo": "granja/trabajos/prueba-larga/trabajo.json", "maquinas": 0, "oracle": 75.0, "etiqueta": "oracle-1", "solo": "", "entrega": "nada", "rama_aparte": true, "hora": 1798245066}
