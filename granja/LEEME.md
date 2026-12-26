@@ -83,12 +83,12 @@ Cada hilo tiene su propia computadora de 4 núcleos, que rinde como 2 de GitHub.
 
 ```bash
 python granja/hilos.py preparar gokart gokart-v1 --hilos 20 --oracle 20 --segundos 76    # reparte y dice qué lanzar en GitHub
-bash /mnt/project-files/granja/hilos/gokart-v1/obrar.sh NUMERO                           # lo corre cada hilo, con su número
+bash /mnt/project-files/granja/hilos/obrar.sh NUMERO                                     # lo corre cada hilo, con su número
 python granja/hilos.py ver gokart-v1                                                     # cómo van
 python granja/hilos.py juntar gokart-v1 SALIDA                                           # une y revisa lo de los hilos
 ```
 
-Cada hilo repite la misma orden mientras diga REPITE (ninguna dura más de 10 minutos). `--segundos` es lo que tarda un cuadro de esa animación en la media de GitHub.
+Cada hilo repite la misma orden mientras diga REPITE (ninguna dura más de 10 minutos). La orden sirve para todas las animaciones: siempre trabaja en la última que se preparó. `--segundos` es lo que tarda un cuadro de esa animación en la media de GitHub.
 
 ## En cualquier otra máquina
 

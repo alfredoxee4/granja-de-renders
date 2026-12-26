@@ -2,8 +2,9 @@
 # Las computadoras de Oracle de la granja. Se corre en Cloud Shell (la terminal de la consola de Oracle), con la red en «Public Network»:
 #   curl -fsSL https://raw.githubusercontent.com/alfredoxee4/granja-de-renders/main/granja/oracle/oracle.sh -o oracle.sh
 #   bash oracle.sh preparar            la red, el deposito y sus dos enlaces (una sola vez). Ensena el de LEER, que va en granja/oracle/deposito.txt
-#   bash oracle.sh encender [E5:13:1 E3:16:2 ...]   crea las que falten, familia:nucleos:zona, en ese orden (sin nada, de la mas rapida a la mas
-#                                      lenta). Se detiene cuando la cuenta dice que ya no deja mas
+#   bash oracle.sh encender [E5:12:1 E5b:16:2 E5p:12:3 ...]   crea las que falten, familia:nucleos:zona[:cual], en ese orden, y se detiene cuando la
+#                                      cuenta dice que ya no deja mas. Con «b» es de rafaga (cobra 1/8 de los nucleos y los usa todos hasta 1 hora
+#                                      seguida); con «p», interrumpible (mitad de precio, Oracle puede quitarla)
 #   bash oracle.sh ver                 cuales hay, y cuales ya se reportaron en el deposito
 #   bash oracle.sh apagar | prender    las apaga (dejan de gastar) o las vuelve a encender
 #   bash oracle.sh borrar              quita las maquinas, la red y el deposito; solo toca lo que se llama «granja»
@@ -29,19 +30,24 @@ preparar() {
   echo hola | curl -fsS -X PUT --data-binary @- "$(cat "$G/subir")prueba/hola" && curl -fsS "$(cat "$G/leer")?prefix=prueba/" && echo && echo "Red: ${S:+lista}  Enlace de LEER (va en granja/oracle/deposito.txt):" && cat "$G/leer"
 }
 
-una() {   # una NOMBRE ZONA FORMA NUCLEOS       devuelve 1 si la cuenta ya no deja crear mas
+una() {   # una NOMBRE ZONA FORMA NUCLEOS CLASE       devuelve 1 si la cuenta ya no deja crear mas
   local IMG DATOS="$G/$1.sh" r FLEX=(); IMG=$(o compute image list -c "$C" --operating-system 'Canonical Ubuntu' --operating-system-version 24.04 --shape "$3" --sort-by TIMECREATED --sort-order DESC --query 'data[0].id')
   [ -n "$IMG" ] || { echo "$1: $3 no tiene Ubuntu 24.04"; return 0; }
-  case $3 in *Flex) FLEX=(--shape-config "{\"ocpus\":$4,\"memoryInGBs\":$(($4 * 2 + 4))}") ;; esac
+  case $3 in *Flex) FLEX=(--shape-config "{\"ocpus\":$4,\"memoryInGBs\":$(($4 * 3 / 2 + 4))$([ "$5" = b ] && echo ',"baselineOcpuUtilization":"BASELINE_1_8"')}") ;; esac
+  [ "$5" = p ] && FLEX+=(--preemptible-instance-config '{"preemptionAction":{"type":"TERMINATE","preserveBootVolume":false}}')
   # El arranque solo deja el programa y lo suelta aparte: instalar paquetes reinicia servicios, y uno de ellos es el propio arranque
   (umask 077; cat > "$DATOS" <<X
 #!/bin/bash
 (umask 077; printf 'GRANJA_SUBIR=%s\nGRANJA_LEER=%s\nGRANJA_NOMBRE=%s\n' '$(cat "$G/subir")' '$(cat "$G/leer")' '$1' > /etc/granja.env)
 cat > /root/arranque.sh <<'Y'
-export DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 HOME=/root; exec > /dev/ttyS0 2>&1; echo "granja: empieza"
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 HOME=/root; exec >> /var/log/granja.log 2>&1
+aviso() { echo "granja: \$*"; echo "granja: \$*" > /dev/ttyS0 2> /dev/null || true; }
+aviso empieza
+# Las actualizaciones automaticas se quedan varios minutos con el candado de apt al nacer la maquina
+systemctl stop unattended-upgrades apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service
 for i in 1 2 3 4 5 6; do apt-get -o DPkg::Lock::Timeout=300 update -qq && apt-get -o DPkg::Lock::Timeout=300 install -y -qq git curl python3-pip > /dev/null && break; sleep 10; done
 mkdir -p /opt/granja; for i in 1 2 3 4 5 6; do git clone -q $REPO /opt/granja/repo && break; sleep 10; done
-bash /opt/granja/repo/granja/oracle/instalar.sh && echo "granja: lista" || echo "granja: FALLO al instalar"
+if bash /opt/granja/repo/granja/oracle/instalar.sh; then aviso lista; else aviso "FALLO al instalar"; tail -n 15 /var/log/granja.log > /dev/ttyS0 2> /dev/null || true; fi
 Y
 systemd-run --no-block --unit=granja-arranque bash /root/arranque.sh
 X
@@ -54,12 +60,13 @@ X
 
 encender() {
   red; [ -n "${S:-}" ] && [ -s "$G/subir" ] || { echo "Primero: bash oracle.sh preparar"; return 1; }
-  local HAY ZONAS x f n z forma; HAY=" $(maquinas | cut -d' ' -f1 | tr '\n' ' ')"; mapfile -t ZONAS < <(oci iam availability-domain list --query 'data[].name' --output json | jq -r '.[]')
-  for x in ${@:-E5:13:1 E5:13:2 E5:13:3 S3:10:1 S3:10:2 S3:10:3 E3:16:1 E3:16:2 E3:16:3 S2:4:1 S2:4:2 S2:4:3 E2:8:1 E2:8:2 E2:8:3}; do
-    IFS=: read -r f n z <<< "$x"
-    case $f in E5) forma=VM.Standard.E5.Flex ;; E3) forma=VM.Standard.E3.Flex ;; S3) forma=VM.Standard3.Flex ;; E2) forma=VM.Standard.E2.$n ;; S2) forma=VM.Standard2.$n ;; *) echo "No conozco la familia $f"; continue ;; esac
-    case "$HAY" in *" granja-z$z-${f,,} "*) echo "granja-z$z-${f,,}: ya estaba"; continue ;; esac
-    una "granja-z$z-${f,,}" "${ZONAS[$((z - 1))]}" "$forma" "$n" || { echo "Hasta aqui deja la cuenta"; break; }
+  local HAY ZONAS x f n z k c forma nombre; HAY=" $(maquinas | cut -d' ' -f1 | tr '\n' ' ')"; mapfile -t ZONAS < <(oci iam availability-domain list --query 'data[].name' --output json | jq -r '.[]')
+  for x in ${@:-E5:12:1}; do
+    IFS=: read -r f n z k <<< "$x"; c=; case $f in *b) c=b ;; *p) c=p ;; esac
+    case ${f%[bp]} in E5) forma=VM.Standard.E5.Flex ;; E3) forma=VM.Standard.E3.Flex ;; S3) forma=VM.Standard3.Flex ;; *) echo "No conozco la familia $f"; continue ;; esac
+    nombre="granja-z$z-${f,,}${k:+-$k}"
+    case "$HAY" in *" $nombre "*) echo "$nombre: ya estaba"; continue ;; esac
+    una "$nombre" "${ZONAS[$((z - 1))]}" "$forma" "$n" "$c" || { echo "Hasta aqui deja la cuenta"; break; }
   done
 }
 

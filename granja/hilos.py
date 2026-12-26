@@ -15,14 +15,19 @@ from obrero import comprimir, rango, tareas
 COMPARTIDA = Path(os.environ.get('GRANJA_COMPARTIDA', '/mnt/project-files/granja/hilos'))
 OBRAR = '''#!/usr/bin/env bash
 # Un obrero en la computadora de un hilo de Claude.   bash obrar.sh NUMERO     (se repite igual mientras diga REPITE)
+# Siempre trabaja en la animacion que diga actual.txt: si cambia, en la siguiente vuelta sigue con la nueva
 set -uo pipefail
-N=$1; DE=@DE@; AQUI=$(cd "$(dirname "$0")" && pwd); L=/tmp/granja_@ETIQUETA@; mkdir -p $L
-[ -f $L/listo ] || { cp "$AQUI"/obrero.py "$AQUI"/trabajo.json $L/ && find "$AQUI" -maxdepth 1 -type f ! -name '*.sh' ! -name '*.py' ! -name trabajo.json -exec cp {} $L/ \\; && { command -v uv > /dev/null || python3 -m pip install -q --break-system-packages uv; } && uv venv -q --allow-existing --python 3.13 $L/v && uv pip install -q --python $L/v @PAQUETES@ && touch $L/listo; } || { echo "No se pudo preparar. REPITE"; exit 1; }
-$L/v/bin/python $L/obrero.py $L/trabajo.json --parte $N --de $DE --equipo cpu --maquina nube_$N --minutos 8 --salida $L/fuera_$N > $L/log.txt 2>&1; R=$?
-tail -n 2 $L/log.txt | cut -c1-300
-if [ -d $L/fuera_$N ]; then tar -C $L/fuera_$N -cf $L/$N.tar --exclude='_nube*' . && mkdir -p "$AQUI/piezas" && cp $L/$N.tar "$AQUI/piezas/$N.tar.nuevo" && mv "$AQUI/piezas/$N.tar.nuevo" "$AQUI/piezas/$N.tar"; fi
-F=$($L/v/bin/python -c "import sys, json; sys.path.insert(0, '$L'); import obrero, pathlib; T = json.load(open('$L/trabajo.json')); e = 'exr' if T.get('formato') == 'EXR' else 'png'; print(sum(not pathlib.Path(f'$L/fuera_$N/{s}/c_{f:04d}.{e}').exists() for s, f in obrero.repartir(obrero.tareas(T), $N, $DE)))")
-if [ "$F" = 0 ]; then echo TERMINE; elif [ $R -ne 0 ]; then echo "Hubo un error y faltan $F cuadros. REPITE una vez; si vuelve a salir, para aqui."; else echo "Faltan $F cuadros. REPITE"; fi
+N=$1; RAIZ=$(cd "$(dirname "$0")" && pwd); E=$(cat "$RAIZ/actual.txt"); AQUI="$RAIZ/$E"; L=/tmp/granja_$E; mkdir -p "$L"
+dato() { python3 -c "import json; print(json.load(open('$AQUI/hilos.json'))['$1'])"; }
+DE=$(dato hilos); PAQ=$(dato paquetes); V=/tmp/granja_v_$(echo "$PAQ" | md5sum | cut -c1-8)
+if [ "$N" -ge "$DE" ]; then echo "En esta animacion no hay parte para el numero $N. TERMINE"; exit 0; fi
+[ -f "$V/listo" ] || { { command -v uv > /dev/null || python3 -m pip install -q --break-system-packages uv; } && uv venv -q --allow-existing --python 3.13 "$V" && uv pip install -q --python "$V" $PAQ && touch "$V/listo"; } || { echo "No se pudo preparar Python. REPITE una vez; si vuelve a salir, para aqui."; exit 1; }
+[ -f "$L/listo" ] || { find "$AQUI" -maxdepth 1 -type f -exec cp {} "$L/" \\; && touch "$L/listo"; } || { echo "No se pudo copiar el trabajo. REPITE una vez; si vuelve a salir, para aqui."; exit 1; }
+"$V/bin/python" "$L/obrero.py" "$L/trabajo.json" --parte $N --de $DE --equipo cpu --maquina hilo_$N --minutos 8 --salida "$L/fuera_$N" > "$L/log_$N.txt" 2>&1; R=$?
+tail -n 2 "$L/log_$N.txt" | cut -c1-300
+if [ -d "$L/fuera_$N" ]; then mkdir -p "$AQUI/piezas" && tar -C "$L/fuera_$N" -cf "$L/$N.tar" --exclude='_nube*' . && cp "$L/$N.tar" "$AQUI/piezas/$N.tar.nuevo" && mv "$AQUI/piezas/$N.tar.nuevo" "$AQUI/piezas/$N.tar" || { echo "No se pudo entregar. REPITE"; exit 1; }; fi
+F=$("$V/bin/python" -c "import sys, json, pathlib; sys.path.insert(0, '$L'); import obrero; T = json.load(open('$L/trabajo.json')); e = 'exr' if T.get('formato') == 'EXR' else 'png'; print(sum(not pathlib.Path(f'$L/fuera_$N/{s}/c_{f:04d}.{e}').exists() for s, f in obrero.repartir(obrero.tareas(T), $N, $DE)))")
+if [ "$F" = 0 ]; then echo "$E, parte $N: TERMINE"; elif [ $R -ne 0 ]; then echo "$E, parte $N: hubo un error y faltan $F cuadros. REPITE una vez; si vuelve a salir, para aqui."; else echo "$E, parte $N: faltan $F cuadros. REPITE"; fi
 '''
 
 
@@ -36,11 +41,11 @@ def preparar(a):
     for f in (AQUI / 'trabajos' / a.nombre).iterdir():
         if f.is_file() and f.name != 'trabajo.json': shutil.copy(f, d / f.name)
     shutil.copy(AQUI / 'obrero.py', d); (d / 'trabajo.json').write_text(json.dumps(mio, ensure_ascii=False)); n = min(a.hilos, len(tareas(mio)))
-    paquetes = ' '.join(f"'{p}'" for p in ([f'bpy=={T["blender"]}'] if T.get('tipo') != 'comando' else []) + T.get('paquetes', []) + ['numpy'])
-    (d / 'obrar.sh').write_text(OBRAR.replace('@DE@', str(n)).replace('@ETIQUETA@', a.etiqueta).replace('@PAQUETES@', paquetes)); (d / 'hilos.json').write_text(json.dumps(dict(hilos=n)))
+    paquetes = ' '.join(([f'bpy=={T["blender"]}'] if T.get('tipo') != 'comando' else []) + T.get('paquetes', []) + ['numpy', 'OpenEXR'])
+    (d / 'hilos.json').write_text(json.dumps(dict(hilos=n, paquetes=paquetes))); (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'actual.txt').write_text(a.etiqueta)
     print(f'Hilos ({n}): {", ".join(mias)}: {len(tareas(mio))} cuadros, {len(tareas(mio)) / n:.1f} cada uno (meta {meta:.0f})')
     print('GitHub y Oracle:\n  ' + f'ORACLE={a.oracle:g} granja/lanzar.sh {a.nombre} {a.etiqueta} "' + ';'.join(f'{e["escena"]}:{e["cuadros"]}' for e in T['escenas'] if e['escena'] not in mias) + f'" {a.maquinas}')
-    print(f'Cada hilo, con su numero del 0 al {n - 1}:\n  bash {d}/obrar.sh NUMERO')
+    print(f'Cada hilo, con su numero del 0 al {n - 1}:\n  bash {COMPARTIDA}/obrar.sh NUMERO')
 
 
 def ver(a):
