@@ -54,6 +54,8 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
 
    El `.mov` guarda el tiempo exacto de cada cuadro y se monta tal cual. **No lo pases a `.mkv`**, que redondea el tiempo a milésimas: encima de una toma a 60 cuadros, `overlay` de ffmpeg repetiría uno de cada tres y el movimiento iría a tirones sin que nada avise (medido: de 79 cuadros quedan 53 distintos). Las entregas de antes del 26 de diciembre de 2026 vinieron en `.mkv`: con esas, pon `-r 60` (los cuadros por segundo del trabajo) justo antes de cada `-i escena.mkv`.
 
+   La carpeta compartida del proyecto (`/mnt/project-files`) no acepta archivos de más de 500 MB. Si un video pesa más, `recoger.sh` lo deja ahí en partes (`escena_parte1.mov`, `escena_parte2.mov`…), cortado entre dos cuadros y sin volver a comprimirlo. Pasa con lo que lleva mucho brillo y confeti: los 7 segundos de globos de «2027» pesan 830 MB.
+
 Primero lanza una prueba con `solo` y 3 o 4 cuadros: tarda unos minutos y evita gastar 40 máquinas en una escena con un error.
 
 Los registros de cada máquina se leen cuando termina: `gh api repos/OWNER/REPO/actions/jobs/ID/logs`. Los «artifacts» no se pueden bajar desde la nube de Claude; por eso la entrega va en una rama.
