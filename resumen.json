@@ -1,0 +1,53 @@
+{
+ "trabajo": "ejemplo-codigo",
+ "cuadros": 120,
+ "maquinas": 3,
+ "minutos_de_reloj": 0.3,
+ "minutos_en_una_sola": 0.3,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [
+  {
+   "escena": "pelota",
+   "cuadro": 60,
+   "salto_de_luz": -0.15,
+   "zona_que_parpadea": 1.94
+  }
+ ],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {
+  "AMD EPYC 9J45 128-Core Processor": {
+   "cuadros": 118,
+   "desvio_medio": 0.0002
+  }
+ },
+ "tabla": [
+  {
+   "maquina": "oracle_dataflow-520e2d1c",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 40,
+   "segundos_por_cuadro": 0.1,
+   "total_min": 0.1
+  },
+  {
+   "maquina": "oracle_dataflow-605e0c6c",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 35,
+   "segundos_por_cuadro": 0.1,
+   "total_min": 0.1
+  },
+  {
+   "maquina": "oracle_dataflow-898dc16e",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 45,
+   "segundos_por_cuadro": 0.1,
+   "total_min": 0.1
+  }
+ ],
+ "escenas": {
+  "pelota": "0-119"
+ }
+}
