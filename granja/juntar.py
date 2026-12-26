@@ -80,6 +80,15 @@ def saltos(visto, reg):
             {k: dict(cuadros=len(v), desvio_medio=round(100 * statistics.fmean(v), 4)) for k, v in grupo.items()})
 
 
+def quietos(visto):
+    """Cuadros identicos al anterior, por escena. Es normal si en ese momento no se mueve nada; si son casi todos, la animacion salio congelada."""
+    r = collections.defaultdict(list)
+    for (e, f), v in visto.items():
+        a = visto.get((e, f - 1))
+        if v and a and v['luz'] == a['luz'] and np.array_equal(v['mini'], a['mini']): r[e].append(f)
+    return r
+
+
 def ffmpeg():
     if shutil.which('ffmpeg'): return 'ffmpeg'
     import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
@@ -126,13 +135,13 @@ def hoja(rutas, salida, n=12):
 def unir(T, carpeta, pedidos, salida, entrega, fps):
     salida.mkdir(parents=True, exist_ok=True); rutas, visto = repaso(T, carpeta, pedidos); reg, distintos = registros(carpeta, rutas); faltan = [t for t in pedidos if not visto[t]]
     if faltan: sys.exit('Faltan cuadros: ' + escribir(faltan))
-    raros, equipos = saltos(visto, reg); maq = collections.defaultdict(list)
+    raros, equipos = saltos(visto, reg); iguales = quietos(visto); largo = collections.Counter(e for e, _ in pedidos); congeladas = [e for e, fs in iguales.items() if len(fs) > .8 * (largo[e] - 1)]; maq = collections.defaultdict(list)
     for t in pedidos:
         if t in reg: maq[reg[t]['maquina']].append(reg[t])
     tabla = [dict(maquina=m, equipo=v[0]['equipo'], nucleos=v[0]['nucleos'], cuadros=len(v), segundos_por_cuadro=round(statistics.median(d['segundos'] for d in v), 1), total_min=round(sum(d['segundos'] for d in v) / 60, 1)) for m, v in sorted(maq.items(), key=lambda x: (len(x[0]), x[0]))]
     horas = [d['hora'] for d in reg.values()]; ini = min((d['hora'] - d['segundos'] for d in reg.values()), default=0)
     res = dict(trabajo=T['nombre'], cuadros=len(pedidos), maquinas=len(tabla), minutos_de_reloj=round((max(horas, default=0) - ini) / 60, 1), minutos_en_una_sola=round(sum(d['segundos'] for d in reg.values()) / 60, 1),
-               cambiados_en_el_camino=[f'{e}:{f}' for e, f in distintos], posibles_parpadeos=raros, por_procesador=equipos, tabla=tabla)
+               cambiados_en_el_camino=[f'{e}:{f}' for e, f in distintos], posibles_parpadeos=raros, iguales_al_anterior={e: comprimir(fs) for e, fs in iguales.items()}, congeladas=congeladas, por_procesador=equipos, tabla=tabla)
     escenas = collections.OrderedDict()
     for t in pedidos: escenas.setdefault(t[0], []).append(t)
     if EXT[T.get('formato', 'PNG').upper()] == 'exr' and set(entrega.split(',')) & {'ffv1', 'prores'}: entrega = 'cuadros'; print('Los EXR guardan mas luz de la que cabe en un video: se entregan los cuadros tal cual.\n')
@@ -145,6 +154,7 @@ def unir(T, carpeta, pedidos, salida, entrega, fps):
     hoja([rutas[t] for t in pedidos], salida / 'hoja.jpg'); (salida / 'resumen.json').write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print(f'## {T["nombre"]}: {len(pedidos)} cuadros con {len(tabla)} maquinas\n\n{res["minutos_de_reloj"]} minutos de reloj; en una sola habrian sido {res["minutos_en_una_sola"]} minutos.\n')
     print('| Maquina | Procesador | Nucleos | Cuadros | Segundos por cuadro | Minutos |\n|---|---|---|---|---|---|'); [print(f'| {m["maquina"]} | {m["equipo"]} | {m["nucleos"]} | {m["cuadros"]} | {m["segundos_por_cuadro"]} | {m["total_min"]} |') for m in tabla]
+    if congeladas: print(f'\nOJO: {", ".join(congeladas)} casi no se mueve: revisar si la animacion salio congelada')
     print(f'\nArchivos cambiados en el camino: {len(distintos)}. Posibles parpadeos: {len(raros)} {raros[:12]}\n\nDesvio de luz por procesador (en %): {equipos}')
 
 

@@ -58,13 +58,15 @@ def ver(a):
 
 
 def juntar(a):
-    d = ver(a); t = Path('/tmp') / f'hilos_{a.etiqueta}'; shutil.rmtree(t, ignore_errors=True)
-    with ThreadPoolExecutor(16) as h:      # la carpeta compartida va por red: de a uno seria lento
-        for f in [x for x in (d / 'piezas').rglob('*') if x.is_file() and not x.name.startswith('_')]: (t / f.relative_to(d / 'piezas')).parent.mkdir(parents=True, exist_ok=True); h.submit(shutil.copy, f, t / f.relative_to(d / 'piezas'))
-    subprocess.run([sys.executable, AQUI / 'juntar.py', 'unir', d / 'trabajo.json', '--cuadros', t, '--salida', a.salida, '--entrega', a.entrega], check=True)
+    d = ver(a); t = Path('/tmp') / f'hilos_{a.etiqueta}'; T = json.loads((d / 'trabajo.json').read_text()); quiero = a.escenas.split(',') if a.escenas else [e['escena'] for e in T['escenas']]; lista = [x for x in tareas(T) if x[0] in quiero]
+    def traer(f):
+        x = t / f.relative_to(d / 'piezas')
+        if not x.exists() or f.parent.name == '_registro': x.parent.mkdir(parents=True, exist_ok=True); shutil.copy(f, x)
+    with ThreadPoolExecutor(16) as h: list(h.map(traer, [x for c in [*quiero, '_registro'] if (d / 'piezas' / c).is_dir() for x in (d / 'piezas' / c).iterdir() if not x.name.startswith('_')]))      # la carpeta compartida va por red: de a uno seria lento
+    subprocess.run([sys.executable, AQUI / 'juntar.py', 'unir', d / 'trabajo.json', '--solo', ';'.join(f'{e}:{comprimir(f for s, f in lista if s == e)}' for e in quiero), '--cuadros', t, '--salida', a.salida, '--entrega', a.entrega], check=True)
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='orden', required=True)
 p = s.add_parser('preparar'); p.add_argument('nombre'); p.add_argument('etiqueta'); p.add_argument('--hilos', type=int, default=20); p.add_argument('--maquinas', type=int, default=40); p.add_argument('--oracle', type=float, default=0); p.add_argument('--segundos', type=float, default=76, help='segundos por cuadro en la media de GitHub'); p.add_argument('--escenas', default='', help='que hacen los hilos, por ejemplo "01_chasis:1-90;04_ruedas:7" (vacio = lo decide la cuenta)')
-p = s.add_parser('ver'); p.add_argument('etiqueta'); p = s.add_parser('juntar'); p.add_argument('etiqueta'); p.add_argument('salida'); p.add_argument('--entrega', default='ffv1')
+p = s.add_parser('ver'); p.add_argument('etiqueta'); p = s.add_parser('juntar'); p.add_argument('etiqueta'); p.add_argument('salida'); p.add_argument('--escenas', default='', help='solo estas, separadas por comas: para entregar cada una apenas este completa'); p.add_argument('--entrega', default='ffv1')
 a = ap.parse_args(); globals()[a.orden](a)
