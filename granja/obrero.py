@@ -92,7 +92,18 @@ def procesador():
     except (OSError, StopIteration): return platform.processor() or platform.machine()
 
 
-def huella(ruta): return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()
+def huella(ruta):
+    """Huella digital del archivo. La carpeta compartida de Claude le agrega a cada PNG un sello de procedencia (el trozo caBX, de C2PA) sin
+    tocar la imagen: ese trozo no cuenta, asi la huella solo cambia si cambio el cuadro."""
+    b = Path(ruta).read_bytes()
+    if b[:8] == b'\x89PNG\r\n\x1a\n' and b'caBX' in b[:65536]:
+        i, limpio = 8, [b[:8]]
+        while i + 8 <= len(b):
+            fin = i + 12 + int.from_bytes(b[i:i + 4], 'big')
+            if b[i + 4:i + 8] != b'caBX': limpio.append(b[i:fin])
+            i = fin
+        b = b''.join(limpio)
+    return hashlib.sha256(b).hexdigest()
 
 
 def vigilar_freno():
