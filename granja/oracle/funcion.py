@@ -39,13 +39,13 @@ def turno(cosa):
     with open(COMUN / f'{cosa}.turno', 'w') as f: fcntl.flock(f, fcntl.LOCK_EX); yield
 
 
-def bajar(ruta):
+def bajar(ruta, sha=SHA, donde=AQUI):
     """Un archivo del proyecto, tal como estaba al lanzar."""
-    f = AQUI / ruta; g = COMUN / SHA / ruta if COMUN else f; parte = g.with_name(g.name + '.parte'); [x.parent.mkdir(parents=True, exist_ok=True) for x in (f, g)]
-    with turno(SHA):
+    f = donde / ruta; g = COMUN / sha / ruta if COMUN else f; parte = g.with_name(g.name + '.parte'); [x.parent.mkdir(parents=True, exist_ok=True) for x in (f, g)]
+    with turno(sha):
         for _ in range(5):
             if COMUN and g.exists(): break
-            with abrir(f'{os.environ.get("GRANJA_ORIGEN") or f"https://raw.githubusercontent.com/{REPO}"}/{SHA}/{ruta}') as r, open(parte, 'wb') as s: shutil.copyfileobj(r, s)
+            with abrir(f'{os.environ.get("GRANJA_ORIGEN") or f"https://raw.githubusercontent.com/{REPO}"}/{sha}/{ruta}') as r, open(parte, 'wb') as s: shutil.copyfileobj(r, s)
             if not getattr(r, 'length', 0): parte.replace(g); break      # si la red se corta a mitad, faltan bytes y se baja otra vez
         else: raise OSError(f'{ruta} llega cortado')
     if COMUN: f.unlink(missing_ok=True); f.symlink_to(g) if g.stat().st_size > 2 ** 20 else shutil.copyfile(g, f)
@@ -171,7 +171,8 @@ def main():
 
 def guardia():
     """Mira cada medio minuto que lanzamientos hay abiertos y ayuda en ellos. Cada uno va en un proceso y una carpeta aparte, con los programas de ese
-    lanzamiento. No empieza en otro con menos de 7 minutos por delante: es lo que le puede tomar un cuadro pesado."""
+    lanzamiento, este incluido: GitHub puede entregar el de main con 5 minutos de atraso. No empieza en otro con menos de 7 minutos por delante: es lo que
+    le puede tomar un cuadro pesado."""
     ocio = 60 * float(os.environ.get('GRANJA_OCIO', 10)); ultimo = time.time(); luego = {}; print(f'{YO}: de guardia', flush=True)
     while time.time() - ultimo < ocio and FIN - time.time() > 420:
         try: r = ramas()
@@ -179,7 +180,10 @@ def guardia():
         for rama in sorted(b for b in r if b.startswith('oracle/')):
             e = rama[7:]; antes = time.time()
             if {f'parar/{e}', f'resultados/{e}'} & set(r) or antes < luego.get(rama, 0) or FIN - antes < 420: continue
-            uno = AQUI / e; dijo = subprocess.run([sys.executable, __file__, e, r[rama]], env={**os.environ, 'GRANJA_RAIZ': str(uno), 'GRANJA_MINUTOS': f'{(FIN - antes) / 60:.1f}'}).returncode; shutil.rmtree(uno, ignore_errors=True)
+            uno = AQUI / e
+            try: programa = bajar('granja/oracle/funcion.py', r[rama], uno)
+            except OSError as x: print(f'{e}: no se pudo bajar el programa:', x, flush=True); continue
+            dijo = subprocess.run([sys.executable, str(programa), e, r[rama]], env={**os.environ, 'GRANJA_RAIZ': str(uno), 'GRANJA_MINUTOS': f'{(FIN - antes) / 60:.1f}'}).returncode; shutil.rmtree(uno, ignore_errors=True)
             # Si ya no habia nada libre se asoma otra vez al minuto, por si alguien se cayo; si algo fallo, a los 5; si no es para el, nunca
             luego[rama] = time.time() + {0: 60, NADA: 60, AJENO: 1e6}.get(dijo, 300); ultimo = time.time() if dijo == 0 else ultimo
         time.sleep(random.uniform(20, 40))
