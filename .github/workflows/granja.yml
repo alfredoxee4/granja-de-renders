@@ -86,7 +86,8 @@ jobs:
   # Los pedazos que Oracle no alcanzo a hacer, si los hay
   refuerzo:
     needs: [plan, oracle]
-    if: needs.oracle.outputs.faltan != '' && needs.oracle.outputs.faltan != '[]'
+    # Con entrega «nada» el lanzamiento es solo para medir: lo que Oracle no haga, no se hace
+    if: needs.oracle.outputs.faltan != '' && needs.oracle.outputs.faltan != '[]' && needs.plan.outputs.entrega != 'nada'
     name: refuerzo ${{ matrix.parte }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
@@ -126,7 +127,7 @@ jobs:
         if: steps.freno.outputs.parado != 'si'
         with: { pattern: 'parte-*', path: fuera, merge-multiple: true }
       - name: Terminar los cuadros que falten
-        if: steps.freno.outputs.parado != 'si'
+        if: steps.freno.outputs.parado != 'si' && env.ENTREGA != 'nada'
         run: |
           FALTAN=$(/tmp/v/bin/python granja/juntar.py faltan "$TRABAJO" --cuadros fuera --solo "$SOLO")
           if [ -n "$FALTAN" ]; then echo "Faltan: $FALTAN"; /tmp/v/bin/python granja/obrero.py "$TRABAJO" --solo "$FALTAN" --rehacer --maquina github_juntar --minutos 300 --salida fuera; else echo "No falta ninguno"; fi

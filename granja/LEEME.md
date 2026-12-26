@@ -39,7 +39,7 @@ Reparte los cuadros de una animación entre muchas máquinas y los vuelve a junt
 
    - `maquinas`: cuántas abrir a la vez. La cuenta permite 40 sumando todos sus repositorios; lo que pase de ahí espera su turno. Las hay el doble de rápidas que otras, así que en trabajos de 5 cuadros o más por máquina el reparto va en tres tandas (pedazos grandes, medianos y chicos): las rápidas toman más pedazos y ayudan a las lentas.
    - `solo`: para repetir cuadros sueltos, `"01_chasis:12-20,33;02_ruedas:7"`. Vacío hace el trabajo entero.
-   - `entrega`: `ffv1` (un video por escena, con transparencia y sin pérdida), `prores` (ProRes 4444), `cuadros` (los PNG tal cual) o varios con coma.
+   - `entrega`: `ffv1` (un video por escena, con transparencia y sin pérdida), `prores` (ProRes 4444), `cuadros` (los PNG tal cual) o varios con coma. `nada` es solo para medir velocidades: deja `resumen.json` con lo que se alcanzó a hacer.
 
 3. **Recoge el resultado**, que queda en la rama `resultados/ETIQUETA`: un `.mkv` por escena, `muestra.mp4`, `hoja.jpg` y `resumen.json` (qué hizo cada máquina, y avisos de posibles parpadeos):
 

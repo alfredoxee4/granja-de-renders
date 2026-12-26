@@ -134,7 +134,9 @@ def hoja(rutas, salida, n=12):
 
 def unir(T, carpeta, pedidos, salida, entrega, fps):
     salida.mkdir(parents=True, exist_ok=True); rutas, visto = repaso(T, carpeta, pedidos); reg, distintos = registros(carpeta, rutas); faltan = [t for t in pedidos if not visto[t]]
-    if faltan: sys.exit('Faltan cuadros: ' + escribir(faltan))
+    if faltan and entrega == 'nada': print('Sin hacer: ' + escribir(faltan) + '\n'); pedidos = [t for t in pedidos if visto[t]]; rutas, visto = [{t: d[t] for t in pedidos} for d in (rutas, visto)]
+    elif faltan: sys.exit('Faltan cuadros: ' + escribir(faltan))
+    if not pedidos: return print('No hay ningun cuadro')
     raros, equipos = saltos(visto, reg); iguales = quietos(visto); largo = collections.Counter(e for e, _ in pedidos); congeladas = [e for e, fs in iguales.items() if len(fs) > .8 * (largo[e] - 1)]; maq = collections.defaultdict(list)
     for t in pedidos:
         if t in reg: maq[reg[t]['maquina']].append(reg[t])
