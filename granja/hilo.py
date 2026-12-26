@@ -48,20 +48,28 @@ def tarda():
     return s[len(s) // 2] if s else 0
 
 
+def elegir(faltan):
+    """Escena por escena, para poder entregar cada una apenas este: primero lo suyo de esa escena y despues los ultimos de la cola de los demas, sin
+    repetir lo que alguien ya tiene en las manos: el primero que le falta a cada uno, y lo que otro ayudante anoto en ayuda/. Solo cuando todo esta en
+    manos de alguien lo repite, por si ese se corto."""
+    falta = set(faltan); ocupado = {next((t for t in repartir(pedidos, k, DE) if t in falta), None) for k in range(DE) if k != PUESTO}; mia = set(repartir(pedidos, PUESTO, DE)) if PUESTO is not None else set()
+    for x in (AQUI / 'ayuda').glob('*.json'):
+        try: d = json.loads(x.read_text())
+        except (OSError, ValueError): continue
+        if x.stem != str(N) and time.time() - d['hora'] < 600: ocupado.add(tuple(d['cuadro']))
+    for e in dict.fromkeys(e for e, _ in faltan):
+        de = [t for t in faltan if t[0] == e]; mios = [t for t in de if t in mia and t not in ocupado]; libres = [t for t in de if t not in ocupado]
+        if mios: return mios
+        if libres: break
+    cola = sorted(libres or faltan, key=lambda t: -lugar[t]); mios = random.sample(cola[:max(1, len(cola) // 2)], 1)
+    (AQUI / 'ayuda').mkdir(exist_ok=True); (AQUI / 'ayuda' / f'{N}.json').write_text(json.dumps(dict(cuadro=mios[0], hora=time.time()))); return mios
+
+
 threading.Thread(target=cada_rato, daemon=True).start(); entregar(); fallos = 0
 while not frenado() and time.time() + max(5, 1.3 * tarda()) < fin and fallos < 2:      # no empieza un cuadro que no alcanza a terminar en esta vuelta
-    faltan = [t for t in pedidos if t not in hechos()]; mios = [t for t in repartir(pedidos, PUESTO, DE) if t in set(faltan)] if PUESTO is not None else []
+    faltan = [t for t in pedidos if t not in hechos()]
     if not faltan: break
-    # Lo suyo primero. Despues ayuda con los ultimos de la cola de los demas, sin repetir lo que alguien ya tiene en las manos: el primero que
-    # le falta a cada uno, y lo que otro ayudante anoto en ayuda/. Solo cuando todo esta en manos de alguien lo repite, por si ese se corto
-    if not mios:
-        falta = set(faltan); ocupado = {next((t for t in repartir(pedidos, k, DE) if t in falta), None) for k in range(DE)}
-        for x in (AQUI / 'ayuda').glob('*.json'):
-            try: d = json.loads(x.read_text())
-            except (OSError, ValueError): continue
-            if x.stem != str(N) and time.time() - d['hora'] < 600: ocupado.add(tuple(d['cuadro']))
-        cola = sorted([t for t in faltan if t not in ocupado] or faltan, key=lambda t: -lugar[t]); mios = random.sample(cola[:max(1, len(cola) // 2)], 1)
-        (AQUI / 'ayuda').mkdir(exist_ok=True); (AQUI / 'ayuda' / f'{N}.json').write_text(json.dumps(dict(cuadro=mios[0], hora=time.time())))
+    mios = elegir(faltan)
     antes = time.time(); fallos = fallos + 1 if renderizar(mios) else 0; entregar()
     if time.time() - antes < 5: time.sleep(5)
 faltan = [t for t in pedidos if t not in hechos()]; texto = f'{AQUI.name}: van {len(pedidos) - len(faltan)} de {len(pedidos)} cuadros entre todos; el hilo {N} entrego {len(ya)}.'

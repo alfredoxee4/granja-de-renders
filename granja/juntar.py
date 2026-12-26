@@ -48,8 +48,10 @@ def repaso(T, carpeta, pedidos):
     """Mira todos los cuadros a la vez con todos los nucleos. Devuelve {(escena, cuadro): datos o None}"""
     ext = EXT[T.get('formato', 'PNG').upper()]; rutas = {t: carpeta / t[0] / f'c_{t[1]:04d}.{ext}' for t in pedidos}; hay = [t for t in pedidos if rutas[t].exists()]
     with ProcessPoolExecutor() as p: visto = dict(zip(hay, p.map(mirar, [rutas[t] for t in hay], chunksize=4)))
-    medidas = collections.Counter((v['ancho'], v['alto']) for v in visto.values() if v); bien = medidas.most_common(1)[0][0] if medidas else None
-    return rutas, {t: v if (v := visto.get(t)) and (v['ancho'], v['alto']) == bien else None for t in pedidos}
+    medidas = collections.defaultdict(collections.Counter)      # cada escena puede tener su propio tamaño; dentro de una, todos los cuadros miden igual
+    for t, v in visto.items():
+        if v: medidas[t[0]][v['ancho'], v['alto']] += 1
+    return rutas, {t: v if (v := visto.get(t)) and (v['ancho'], v['alto']) == medidas[t[0]].most_common(1)[0][0] else None for t in pedidos}
 
 
 def registros(carpeta, rutas):
@@ -104,6 +106,13 @@ def rellenar(im):
     return np.dstack([c, a])
 
 
+def encajar(im, h, w):
+    """Un cuadro (sobre gris) dentro de otro tamaño, sin estirarlo: para la muestra y la hoja cuando las escenas miden distinto."""
+    if im.shape[:2] == (h, w): return im
+    k = min(h / im.shape[0], w / im.shape[1]); m = cv2.resize(im, (round(im.shape[1] * k), round(im.shape[0] * k)), interpolation=cv2.INTER_AREA); r = np.full((h, w, 3), .42, 'f4'); y, x = (h - m.shape[0]) // 2, (w - m.shape[1]) // 2
+    r[y:y + m.shape[0], x:x + m.shape[1]] = m; return r
+
+
 def video(rutas, salida, fps, tipo):
     """Cuadros seguidos -> un video. ffv1 y prores guardan la transparencia; la muestra va sobre gris."""
     h, w = leer(rutas[0]).shape[:2]; alfa = 'a' if tipo != 'muestra' and cv2.imread(str(rutas[0]), cv2.IMREAD_UNCHANGED).shape[2] == 4 else ''; bt = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv']
@@ -114,7 +123,7 @@ def video(rutas, salida, fps, tipo):
 
     def uno(r):
         im = leer(r)
-        if tipo == 'muestra': return np.uint8(np.clip(im[..., :3] * im[..., 3:] + .42 * (1 - im[..., 3:]), 0, 1) * 255 + .5).tobytes()
+        if tipo == 'muestra': return np.uint8(np.clip(encajar(im[..., :3] * im[..., 3:] + .42 * (1 - im[..., 3:]), h, w), 0, 1) * 255 + .5).tobytes()
         return np.uint16(np.clip(rellenar(im), 0, 1) * 65535 + .5).tobytes()
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         for i in range(0, len(rutas), 32):
@@ -124,9 +133,9 @@ def video(rutas, salida, fps, tipo):
 
 
 def hoja(rutas, salida, n=12):
-    ims = []
+    ims = []; h, w = leer(rutas[0]).shape[:2]; h = round(360 * h / w)
     for r in [rutas[int((i + .5) * len(rutas) / min(n, len(rutas)))] for i in range(min(n, len(rutas)))]:
-        im = leer(r); im = cv2.resize(im[..., :3] * im[..., 3:] + .42 * (1 - im[..., 3:]), (360, round(360 * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA)
+        im = leer(r); im = encajar(im[..., :3] * im[..., 3:] + .42 * (1 - im[..., 3:]), h, 360)
         im = np.uint8(np.clip(im, 0, 1) * 255); cv2.putText(im, f'{r.parent.name} {r.stem[2:]}', (8, 22), 0, .55, (255, 255, 255), 1, cv2.LINE_AA); ims.append(im)
     while len(ims) % 6 and len(ims) > 6: ims.append(np.zeros_like(ims[0]))
     filas = [np.hstack(ims[i:i + 6]) for i in range(0, len(ims), 6)]; cv2.imwrite(str(salida), np.vstack(filas), [cv2.IMWRITE_JPEG_QUALITY, 88])
