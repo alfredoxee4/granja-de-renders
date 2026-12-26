@@ -45,6 +45,8 @@ aviso() { echo "granja: \$*"; echo "granja: \$*" > /dev/ttyS0 2> /dev/null || tr
 aviso empieza
 # Las actualizaciones automaticas se quedan varios minutos con el candado de apt al nacer la maquina
 systemctl stop unattended-upgrades apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service
+# Y needrestart reinicia todo servicio que use una libreria recien actualizada: tambien el de la granja, a mitad de un cuadro
+mkdir -p /etc/needrestart/conf.d; echo '\$nrconf{restart} = "l";' > /etc/needrestart/conf.d/granja.conf
 for i in 1 2 3 4 5 6; do apt-get -o DPkg::Lock::Timeout=300 update -qq && apt-get -o DPkg::Lock::Timeout=300 install -y -qq git curl python3-pip > /dev/null && break; sleep 10; done
 mkdir -p /opt/granja; for i in 1 2 3 4 5 6; do git clone -q $REPO /opt/granja/repo && break; sleep 10; done
 if bash /opt/granja/repo/granja/oracle/instalar.sh; then aviso lista; else aviso "FALLO al instalar"; tail -n 15 /var/log/granja.log > /dev/ttyS0 2> /dev/null || true; fi

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Reparte parte de un trabajo entre hilos de Claude: cada hilo tiene su propia computadora (4 nucleos), el doble de rapida que la media de GitHub.
+"""Reparte parte de un trabajo entre hilos de Claude: cada hilo tiene su propia computadora de 4 nucleos,
+entre 1,3 y 2,1 veces la media de GitHub.
 Los hilos hacen escenas completas y GitHub (con Oracle) las demas, asi cada equipo entrega sus videos y no hay que volver a mezclar cuadros.
 
     python granja/hilos.py preparar gokart gokart-v1 --hilos 20 [--oracle 28]     copia lo necesario a la carpeta compartida y dice que lanzar
     python granja/hilos.py ver gokart-v1                                          que ha llegado
     python granja/hilos.py juntar gokart-v1 SALIDA                                une y revisa lo de los hilos
 """
-import argparse, itertools, json, os, shutil, subprocess, sys, tarfile
+import argparse, itertools, json, os, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent; sys.path.insert(0, str(AQUI))
-from obrero import comprimir, rango, solo, tareas
+from obrero import comprimir, rango, repartir, solo, tareas
 
 COMPARTIDA = Path(os.environ.get('GRANJA_COMPARTIDA', '/mnt/project-files/granja/hilos'))
 OBRAR = '''#!/usr/bin/env bash
@@ -18,23 +20,17 @@ OBRAR = '''#!/usr/bin/env bash
 # Siempre trabaja en la animacion que diga actual.txt: si cambia, en la siguiente vuelta sigue con la nueva
 set -uo pipefail
 N=$1; RAIZ=$(cd "$(dirname "$0")" && pwd); E=$(cat "$RAIZ/actual.txt"); AQUI="$RAIZ/$E"; L=/tmp/granja_$E; mkdir -p "$L"
-dato() { python3 -c "import json; print(json.load(open('$AQUI/hilos.json'))['$1'])"; }
-DE=$(dato hilos); PAQ=$(dato paquetes); V=/tmp/granja_v_$(echo "$PAQ" | md5sum | cut -c1-8)
-if [ "$N" -ge "$DE" ]; then echo "En esta animacion no hay parte para el numero $N. TERMINE"; exit 0; fi
-[ -f "$V/listo" ] || { { command -v uv > /dev/null || python3 -m pip install -q --break-system-packages uv; } && uv venv -q --allow-existing --python 3.13 "$V" && uv pip install -q --python "$V" $PAQ && touch "$V/listo"; } || { echo "No se pudo preparar Python. REPITE una vez; si vuelve a salir, para aqui."; exit 1; }
-[ -f "$L/listo" ] || { find "$AQUI" -maxdepth 1 -type f -exec cp {} "$L/" \\; && touch "$L/listo"; } || { echo "No se pudo copiar el trabajo. REPITE una vez; si vuelve a salir, para aqui."; exit 1; }
-"$V/bin/python" "$L/obrero.py" "$L/trabajo.json" --parte $N --de $DE --equipo cpu --maquina hilo_$N --minutos 8 --salida "$L/fuera_$N" > "$L/log_$N.txt" 2>&1; R=$?
-tail -n 2 "$L/log_$N.txt" | cut -c1-300
-if [ -d "$L/fuera_$N" ]; then mkdir -p "$AQUI/piezas" && tar -C "$L/fuera_$N" -cf "$L/$N.tar" --exclude='_nube*' . && cp "$L/$N.tar" "$AQUI/piezas/$N.tar.nuevo" && mv "$AQUI/piezas/$N.tar.nuevo" "$AQUI/piezas/$N.tar" || { echo "No se pudo entregar. REPITE"; exit 1; }; fi
-F=$("$V/bin/python" -c "import sys, json, pathlib; sys.path.insert(0, '$L'); import obrero; T = json.load(open('$L/trabajo.json')); e = 'exr' if T.get('formato') == 'EXR' else 'png'; print(sum(not pathlib.Path(f'$L/fuera_$N/{s}/c_{f:04d}.{e}').exists() for s, f in obrero.repartir(obrero.tareas(T), $N, $DE)))")
-if [ "$F" = 0 ]; then echo "$E, parte $N: TERMINE"; elif [ $R -ne 0 ]; then echo "$E, parte $N: hubo un error y faltan $F cuadros. REPITE una vez; si vuelve a salir, para aqui."; else echo "$E, parte $N: faltan $F cuadros. REPITE"; fi
+PAQ=$(python3 -c "import json; print(json.load(open('$AQUI/hilos.json'))['paquetes'])"); V=/tmp/granja_v_$(echo "$PAQ" | md5sum | cut -c1-8)
+[ -f "$V/listo" ] || { { command -v uv > /dev/null || python3 -m pip install -q --break-system-packages uv; } && uv venv -q --allow-existing --python 3.13 "$V" && uv pip install -q --python "$V" $PAQ && touch "$V/listo"; } || { echo "No se pudo preparar Python. REPITE una vez; si vuelve a salir, para aqui y cuentalo."; exit 1; }
+[ -f "$L/listo" ] || { find "$AQUI" -maxdepth 1 -type f -exec cp {} "$L/" \\; && touch "$L/listo"; } || { echo "No se pudo copiar el trabajo. REPITE una vez; si vuelve a salir, para aqui y cuentalo."; exit 1; }
+exec "$V/bin/python" "$L/hilo.py" "$N" "$AQUI" "$L"
 '''
 
 
 def preparar(a):
     T = json.loads((AQUI / 'trabajos' / a.nombre / 'trabajo.json').read_text()); largo = {e['escena']: len(rango(e['cuadros'])) for e in T['escenas']}; total = sum(largo.values())
-    # Cuadros que hace cada equipo hasta que terminan a la vez: la media de GitHub vale 1, un hilo 2,1 y arranca 2 minutos despues
-    github, nube = a.maquinas * .88 + a.oracle, a.hilos * 2.1; meta = total * nube / (github + nube) - 2 * 60 / a.segundos * nube * github / (github + nube)
+    # Cuadros que hace cada equipo hasta que terminan a la vez: la media de GitHub vale 1, un hilo 1,6 y arranca 2 minutos despues
+    github, nube = a.maquinas * .88 + a.oracle, a.hilos * 1.6; meta = total * nube / (github + nube) - 2 * 60 / a.segundos * nube * github / (github + nube)
     if a.escenas: mios = solo(a.escenas)
     else:
         grupos = (g for n in range(1, len(largo)) for g in itertools.combinations(largo, n)); mias = min(grupos, key=lambda g: abs(sum(largo[e] for e in g) - meta), default=())
@@ -44,7 +40,7 @@ def preparar(a):
     d = COMPARTIDA / a.etiqueta; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); mio = dict(T, escenas=[dict(escena=e, cuadros=c) for e, c in por_escena(mios).items()]); resto = por_escena([t for t in tareas(T) if t not in set(mios)])
     for f in (AQUI / 'trabajos' / a.nombre).iterdir():
         if f.is_file() and f.name != 'trabajo.json': shutil.copy(f, d / f.name)
-    shutil.copy(AQUI / 'obrero.py', d); (d / 'trabajo.json').write_text(json.dumps(mio, ensure_ascii=False)); n = min(a.hilos, len(tareas(mio)))
+    shutil.copy(AQUI / 'obrero.py', d); shutil.copy(AQUI / 'hilo.py', d); (d / 'trabajo.json').write_text(json.dumps(mio, ensure_ascii=False)); n = min(a.hilos, len(tareas(mio)))
     paquetes = ' '.join(([f'bpy=={T["blender"]}'] if T.get('tipo') != 'comando' else []) + T.get('paquetes', []) + ['numpy', 'OpenEXR'])
     (d / 'hilos.json').write_text(json.dumps(dict(hilos=n, paquetes=paquetes))); (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'actual.txt').write_text(a.etiqueta)
     print(f'Hilos ({n}): {", ".join(por_escena(mios))}: {len(mios)} cuadros, {len(mios) / n:.1f} cada uno (meta {meta:.0f})')
@@ -53,18 +49,18 @@ def preparar(a):
 
 
 def ver(a):
-    d = COMPARTIDA / a.etiqueta; n = json.loads((d / 'hilos.json').read_text())['hilos']; T = json.loads((d / 'trabajo.json').read_text()); hechos = {}
-    for k in range(n):
-        try: hechos[k] = sum(m.name.endswith(('.png', '.exr')) for m in tarfile.open(d / 'piezas' / f'{k}.tar'))
-        except (OSError, tarfile.TarError): hechos[k] = 0
-    print(f'{sum(hechos.values())} de {len(tareas(T))} cuadros. Por hilo: {hechos}'); return d, T, n
+    d = COMPARTIDA / a.etiqueta; T = json.loads((d / 'trabajo.json').read_text()); n = json.loads((d / 'hilos.json').read_text())['hilos']; pedidos = tareas(T); p = d / 'piezas'
+    hay = {(e, x.name) for e in dict.fromkeys(e for e, _ in pedidos) if (p / e).is_dir() for x in (p / e).iterdir() }; ext = 'exr' if T.get('formato') == 'EXR' else 'png'; tiene = lambda t: (t[0], f'c_{t[1]:04d}.{ext}') in hay
+    por = {k: f'{sum(map(tiene, mios))}/{len(mios)}' for k in range(n) for mios in [repartir(pedidos, k, n)]}; faltan = [t for t in pedidos if not tiene(t)]
+    print(f'{len(pedidos) - len(faltan)} de {len(pedidos)} cuadros. Por hilo: {por}')
+    if faltan: print('Faltan: ' + ';'.join(f'{e}:{comprimir(f for s, f in faltan if s == e)}' for e in dict.fromkeys(e for e, _ in faltan)))
+    return d
 
 
 def juntar(a):
-    d, _, n = ver(a); t = Path('/tmp') / f'hilos_{a.etiqueta}'; shutil.rmtree(t, ignore_errors=True); t.mkdir()
-    for k in range(n):
-        if (d / 'piezas' / f'{k}.tar').exists():
-            with tarfile.open(d / 'piezas' / f'{k}.tar') as x: x.extractall(t, filter='data')
+    d = ver(a); t = Path('/tmp') / f'hilos_{a.etiqueta}'; shutil.rmtree(t, ignore_errors=True)
+    with ThreadPoolExecutor(16) as h:      # la carpeta compartida va por red: de a uno seria lento
+        for f in [x for x in (d / 'piezas').rglob('*') if x.is_file() and not x.name.startswith('_')]: (t / f.relative_to(d / 'piezas')).parent.mkdir(parents=True, exist_ok=True); h.submit(shutil.copy, f, t / f.relative_to(d / 'piezas'))
     subprocess.run([sys.executable, AQUI / 'juntar.py', 'unir', d / 'trabajo.json', '--cuadros', t, '--salida', a.salida, '--entrega', a.entrega], check=True)
 
 

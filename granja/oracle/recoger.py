@@ -7,7 +7,7 @@ import argparse, io, json, os, sys, tarfile, time
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent; sys.path[:0] = [str(AQUI), str(AQUI.parent)]
-ap = argparse.ArgumentParser(); ap.add_argument('etiqueta'); ap.add_argument('pedazos'); ap.add_argument('--salida', default='fuera'); ap.add_argument('--espera', type=float, default=12, help='minutos sin nada nuevo'); ap.add_argument('--arranque', type=float, default=4, help='minutos para que alguna se reporte'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('etiqueta'); ap.add_argument('pedazos'); ap.add_argument('--salida', default='fuera'); ap.add_argument('--espera', type=float, default=12, help='minutos sin nada nuevo'); ap.add_argument('--arranque', type=float, default=8, help='minutos para que alguna se reporte'); a = ap.parse_args()
 faltan = set(json.loads(a.pedazos)); total = len(faltan); salida = Path(a.salida); salida.mkdir(exist_ok=True); empece = ultimo = time.time(); enlace = AQUI / 'deposito.txt'
 
 

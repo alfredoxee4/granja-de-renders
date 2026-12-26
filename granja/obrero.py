@@ -130,7 +130,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A = ap.add_argument
     A('trabajo'); A('--salida', required=True); A('--parte', type=int, default=0); A('--de', type=int, default=1); A('--pesos', default='', help='velocidad de cada maquina, por ejemplo 4,1,1')
     A('--solo', default='', help='cuadros sueltos: "escena:1-5,9;otra:3"'); A('--medir', type=int, default=0, help='renderiza solo N cuadros repartidos por el trabajo y dice cuanto tarda')
-    A('--equipo', choices=('auto', 'cpu', 'gpu'), default='auto'); A('--hilos', type=int, default=0); A('--minutos', type=float, default=0, help='se detiene solo antes de este tiempo'); A('--maquina', default=''); A('--rehacer', action='store_true')
+    A('--equipo', choices=('auto', 'cpu', 'gpu'), default='auto'); A('--hilos', type=int, default=0); A('--minutos', type=float, default=0, help='se detiene solo antes de este tiempo'); A('--maquina', default=''); A('--rehacer', action='store_true'); A('--vistos', default='', help='carpeta compartida: se salta los cuadros que otra maquina ya dejo ahi')
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else None)
     ini = time.time(); tj = Path(a.trabajo).resolve(); T = json.loads(tj.read_text()); sal = Path(a.salida).resolve(); sal.mkdir(parents=True, exist_ok=True)
     yo = re.sub(r'[^\w.-]', '_', a.maquina or f'{socket.gethostname()}_{a.parte}'); ext = {'PNG': 'png', 'EXR': 'exr'}[T.get('formato', 'PNG').upper()]
@@ -165,6 +165,7 @@ def main():
             if hasattr(i, 'media_type'): i.media_type = 'IMAGE'
             if ext == 'png': i.file_format, i.color_mode, i.color_depth, i.compression = 'PNG', 'RGBA', str(T.get('bits', 16)), 15
             else: i.file_format, i.color_mode, i.color_depth, i.exr_codec, i.quality = "OPEN_EXR", "RGBA", "16", "DWAB", 97
+        if a.vistos and (Path(a.vistos) / esc / f'c_{f:04d}.{ext}').exists(): print(f'{esc} {f}: ya lo hizo otra maquina', flush=True); continue
         t0 = time.time(); fin = ruta((esc, f)); fin.parent.mkdir(exist_ok=True); tmp = fin.with_name(f'_{yo}_{fin.name}')
         sc.frame_set(f); r.filepath = str(tmp); bpy.ops.render.render(write_still=True, scene=esc); os.replace(tmp, fin); seg.append(time.time() - t0)
         diario.write(json.dumps(dict(ficha, escena=esc, cuadro=f, segundos=round(seg[-1], 2), sha256=huella(fin), hora=round(time.time()))) + '\n'); diario.flush()
