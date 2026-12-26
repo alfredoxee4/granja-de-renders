@@ -7,7 +7,7 @@ from pathlib import Path
 N, AQUI, L = int(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]); sys.path.insert(0, str(L)); fin = time.time() + 8.3 * 60     # cada orden puede durar 10 minutos
 from obrero import comprimir, repartir, tareas
 
-T = json.loads((L / 'trabajo.json').read_text()); DE = json.loads((AQUI / 'hilos.json').read_text())['hilos']; pedidos = tareas(T); lugar = {t: i // DE for i, t in enumerate(pedidos)}
+T = json.loads((L / 'trabajo.json').read_text()); H = json.loads((AQUI / 'hilos.json').read_text()); DE = H['hilos']; numeros = H.get('numeros') or list(range(DE)); PUESTO = numeros.index(N) if N in numeros else None; pedidos = tareas(T); lugar = {t: i // DE for i, t in enumerate(pedidos)}
 ext = 'exr' if T.get('formato') == 'EXR' else 'png'; piezas, fuera, log = AQUI / 'piezas', L / f'fuera_{N}', L / f'log_{N}.txt'; archivo = lambda t: Path(t[0]) / f'c_{t[1]:04d}.{ext}'; candado = threading.Lock(); ya = set()
 
 
@@ -48,7 +48,7 @@ def tarda():
 
 threading.Thread(target=cada_rato, daemon=True).start(); entregar(); fallos = 0
 while time.time() + max(5, 1.3 * tarda()) < fin and fallos < 2:      # no empieza un cuadro que no alcanza a terminar en esta vuelta
-    faltan = [t for t in pedidos if t not in hechos()]; mios = [t for t in repartir(pedidos, N, DE) if t in set(faltan)] if N < DE else []
+    faltan = [t for t in pedidos if t not in hechos()]; mios = [t for t in repartir(pedidos, PUESTO, DE) if t in set(faltan)] if PUESTO is not None else []
     if not faltan: break
     # Lo suyo primero. Despues ayuda con los ultimos de la cola de los demas, sin repetir lo que alguien ya tiene en las manos: el primero que
     # le falta a cada uno, y lo que otro ayudante anoto en ayuda/. Solo cuando todo esta en manos de alguien lo repite, por si ese se corto

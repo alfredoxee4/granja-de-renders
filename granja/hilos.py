@@ -45,12 +45,13 @@ def preparar(a):
     d = COMPARTIDA / a.etiqueta; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); mio = dict(T, escenas=[dict(escena=e, cuadros=c) for e, c in por_escena(mios).items()]); resto = por_escena([t for t in tareas(T) if t not in set(mios)])
     for f in (AQUI / 'trabajos' / a.nombre).iterdir():
         if f.is_file() and f.name != 'trabajo.json': shutil.copy(f, d / f.name)
-    shutil.copy(AQUI / 'obrero.py', d); shutil.copy(AQUI / 'hilo.py', d); (d / 'trabajo.json').write_text(json.dumps(mio, ensure_ascii=False)); n = min(a.hilos, len(tareas(mio)))
+    shutil.copy(AQUI / 'obrero.py', d); shutil.copy(AQUI / 'hilo.py', d); (d / 'trabajo.json').write_text(json.dumps(mio, ensure_ascii=False)); numeros = rango(a.numeros) if a.numeros else list(range(min(a.hilos, len(tareas(mio))))); n = len(numeros)
+    if a.sigue: shutil.copytree(COMPARTIDA / a.sigue / 'piezas', d / 'piezas', ignore=lambda c, x: [y for y in x if y.startswith('_') and y != '_registro'], dirs_exist_ok=True)
     paquetes = ' '.join(([f'bpy=={T["blender"]}'] if T.get('tipo') != 'comando' else []) + T.get('paquetes', []) + ['numpy', 'OpenEXR'])
-    (d / 'hilos.json').write_text(json.dumps(dict(hilos=n, paquetes=paquetes))); (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'actual.txt').write_text(a.etiqueta)
+    (d / 'hilos.json').write_text(json.dumps(dict(hilos=n, numeros=numeros, paquetes=paquetes))); (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'actual.txt').write_text(a.etiqueta)
     print(f'Hilos ({n}): {", ".join(por_escena(mios))}: {len(mios)} cuadros, {len(mios) / n:.1f} cada uno (meta {meta:.0f})')
     print('GitHub y Oracle:\n  ' + f'ORACLE={a.oracle:g} granja/lanzar.sh {a.nombre} {a.etiqueta} "' + ';'.join(f'{e}:{c}' for e, c in resto.items()) + f'" {a.maquinas}')
-    print(f'Cada hilo, con su numero del 0 al {n - 1}:\n  bash {COMPARTIDA}/obrar.sh NUMERO', flush=True)
+    print(f'Cada hilo, con su numero ({comprimir(numeros)}):\n  bash {COMPARTIDA}/obrar.sh NUMERO', flush=True)
     if (COMPARTIDA / 'viene.txt').exists(): time.sleep(20); (COMPARTIDA / 'viene.txt').unlink()      # despues de que todos vean la nueva
 
 
@@ -58,9 +59,9 @@ def avisar(a): (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'viene
 
 
 def ver(a):
-    d = COMPARTIDA / a.etiqueta; T = json.loads((d / 'trabajo.json').read_text()); n = json.loads((d / 'hilos.json').read_text())['hilos']; pedidos = tareas(T); p = d / 'piezas'
+    d = COMPARTIDA / a.etiqueta; T = json.loads((d / 'trabajo.json').read_text()); H = json.loads((d / 'hilos.json').read_text()); n = H['hilos']; numeros = H.get('numeros') or list(range(n)); pedidos = tareas(T); p = d / 'piezas'
     hay = {(e, x.name) for e in dict.fromkeys(e for e, _ in pedidos) if (p / e).is_dir() for x in (p / e).iterdir() }; ext = 'exr' if T.get('formato') == 'EXR' else 'png'; tiene = lambda t: (t[0], f'c_{t[1]:04d}.{ext}') in hay
-    por = {k: f'{sum(map(tiene, mios))}/{len(mios)}' for k in range(n) for mios in [repartir(pedidos, k, n)]}; faltan = [t for t in pedidos if not tiene(t)]
+    por = {numeros[k]: f'{sum(map(tiene, mios))}/{len(mios)}' for k in range(n) for mios in [repartir(pedidos, k, n)]}; faltan = [t for t in pedidos if not tiene(t)]
     print(f'{len(pedidos) - len(faltan)} de {len(pedidos)} cuadros. Por hilo: {por}')
     if faltan: print('Faltan: ' + ';'.join(f'{e}:{comprimir(f for s, f in faltan if s == e)}' for e in dict.fromkeys(e for e, _ in faltan)))
     return d
@@ -76,6 +77,6 @@ def juntar(a):
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='orden', required=True)
-s.add_parser('avisar'); p = s.add_parser('preparar'); p.add_argument('nombre'); p.add_argument('etiqueta'); p.add_argument('--hilos', type=int, default=20); p.add_argument('--maquinas', type=int, default=40); p.add_argument('--oracle', type=float, default=0); p.add_argument('--segundos', type=float, default=91, help='segundos por cuadro en la media de GitHub'); p.add_argument('--escenas', default='', help='que hacen los hilos, por ejemplo "01_chasis:1-90;04_ruedas:7" (vacio = lo decide la cuenta)')
+s.add_parser('avisar'); p = s.add_parser('preparar'); p.add_argument('nombre'); p.add_argument('etiqueta'); p.add_argument('--hilos', type=int, default=20); p.add_argument('--maquinas', type=int, default=40); p.add_argument('--oracle', type=float, default=0); p.add_argument('--segundos', type=float, default=91, help='segundos por cuadro en la media de GitHub'); p.add_argument('--escenas', default='', help='que hacen los hilos, por ejemplo "01_chasis:1-90;04_ruedas:7" (vacio = lo decide la cuenta)'); p.add_argument('--numeros', default='', help='los hilos que de verdad estan trabajando, por ejemplo 0-11,17,20'); p.add_argument('--sigue', default='', help='etiqueta anterior de los hilos: aprovecha los cuadros que ya hicieron')
 p = s.add_parser('ver'); p.add_argument('etiqueta'); p = s.add_parser('juntar'); p.add_argument('etiqueta'); p.add_argument('salida'); p.add_argument('--escenas', default='', help='solo estas, separadas por comas: para entregar cada una apenas este completa'); p.add_argument('--entrega', default='ffv1')
 a = ap.parse_args(); globals()[a.orden](a)
