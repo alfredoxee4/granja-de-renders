@@ -8,16 +8,16 @@ La cuenta de regalo solo deja gastar unos 42 centavos de dólar por hora en máq
 
 ## Funciones: muchas a la vez
 
-Cada una tiene 2 hilos, 3 GB de memoria y una hora como máximo. Solo hacen trabajos de Blender, con la imagen que ya trae Blender 5.3.1 (no trae curl ni git, y no se le puede instalar nada).
+Cada una tiene 2 hilos, 3 GB de memoria y una hora como máximo. Solo hacen trabajos de Blender, con la imagen que ya trae Blender 5.3.1 (no trae curl ni git, y no se le puede instalar nada). Entre todas se reparten los procesadores: con más de 50 a la vez, un cuadro pesado les toma 6 o 7 minutos.
 
-1. Lanzar el trabajo: `ORACLE=número granja/lanzar.sh gokart gokart-v1`. Al final dice la ETIQUETA y el SHA que necesitan las funciones.
-2. Desde Cloud Shell, llamar a las que se quieran (corrieron 49 a la vez), todas con este mismo bash y los dos enlaces en su entorno:
+1. Desde Cloud Shell, llamar a las que se quieran (corrieron 56 a la vez), todas con este mismo bash y los dos enlaces en su entorno. Quedan **de guardia**:
 
    ```bash
-   python3 -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/alfredoxee4/granja-de-renders/SHA/granja/oracle/funcion.py', '/tmp/funcion.py')" && python3 /tmp/funcion.py ETIQUETA SHA
+   python3 -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/alfredoxee4/granja-de-renders/main/granja/oracle/funcion.py', '/tmp/funcion.py')" && python3 /tmp/funcion.py
    ```
 
-3. No hay que apagarlas: terminan solas cuando la cola se vacía, si se frena el lanzamiento con `granja/parar.sh`, o antes de que se les acabe la hora. Un cuadro que no les cabe en la memoria lo anotan en `ETIQUETA/error/` y lo hace GitHub.
+2. Lanzar los videos como siempre, con `ORACLE=número` delante: `ORACLE=12 granja/lanzar.sh gokart gokart-v1`. Las que estén de guardia lo ven en medio minuto, ayudan en todos los lanzamientos abiertos, uno tras otro, y se van solas después de 10 minutos sin nada que hacer (`GRANJA_OCIO` cambia ese tiempo). Para que ayuden en uno solo: `funcion.py ETIQUETA SHA`, los dos datos que dice `lanzar.sh` al final.
+3. No hay que apagarlas: también terminan si se frena el lanzamiento con `granja/parar.sh`, o antes de que se les acabe la hora. Un cuadro que no les cabe en la memoria lo anotan en `ETIQUETA/error/` y lo hace GitHub.
 
 ## Una máquina
 

@@ -163,7 +163,8 @@ def main():
     completa(); gpu = tarjeta(a.equipo)
     ficha = dict(maquina=yo, equipo=gpu or procesador(), nucleos=nucleos, blender=bpy.app.version_string, archivo=huella(archivo)[:16])
     print(json.dumps(ficha, ensure_ascii=False), flush=True); listas, seg = set(), []
-    # Primero todos los cuadros de una escena y luego los de la siguiente: asi Blender guarda en memoria lo que no cambia
+    # Primero todos los cuadros de una escena y luego los de la siguiente: asi Blender guarda en memoria lo que no cambia. Si es un solo
+    # cuadro no la guarda: sale igual y gasta menos memoria, que en una funcion de Oracle son 3 GB para todo
     orden = {e['escena']: i for i, e in enumerate(T['escenas'])}
     for k, (esc, f) in enumerate(sorted(faltan, key=lambda t: (orden.get(t[0], 99), t[1]))):
         media = sorted(seg)[len(seg) // 2] if seg else 0
@@ -173,7 +174,7 @@ def main():
         # Al renderizar, Blender le pone a la escena el cuadro de la escena ACTIVA: si no es la misma, todos los cuadros salen iguales
         if bpy.context.window and bpy.context.window.scene != sc: bpy.context.window.scene = sc
         if esc not in listas:
-            listas.add(esc); r.engine = 'CYCLES'; r.use_persistent_data = True; r.use_file_extension = False; r.use_overwrite = True; r.use_compositing = bool(T.get('compositor', False)); r.use_sequencer = False
+            listas.add(esc); r.engine = 'CYCLES'; r.use_persistent_data = len(faltan) > 1; r.use_file_extension = False; r.use_overwrite = True; r.use_compositing = bool(T.get('compositor', False)); r.use_sequencer = False
             if T.get('ancho'): r.resolution_x, r.resolution_y, r.resolution_percentage = T['ancho'], T['alto'], 100
             c = sc.cycles; c.device = 'GPU' if gpu else 'CPU'; c.seed = T.get('semilla', c.seed); c.use_animated_seed = False
             if T.get('muestras'): c.samples = T['muestras']

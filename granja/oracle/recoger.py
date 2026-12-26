@@ -10,7 +10,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent; sys.path[:0] = [str(AQUI), str(AQUI.parent)]
 from obrero import escribir, solo, vigilar_freno
-ap = argparse.ArgumentParser(); ap.add_argument('etiqueta'); ap.add_argument('pedazos'); ap.add_argument('--salida', default='fuera'); ap.add_argument('--espera', type=float, default=15, help='minutos sin nada nuevo'); ap.add_argument('--arranque', type=float, default=6, help='minutos para que alguna se reporte'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('etiqueta'); ap.add_argument('pedazos'); ap.add_argument('--salida', default='fuera'); ap.add_argument('--espera', type=float, default=15, help='minutos sin nada nuevo'); ap.add_argument('--arranque', type=float, default=8, help='minutos para que alguna se reporte'); a = ap.parse_args()
 pedazos = json.loads(a.pedazos); faltan = set(range(len(pedazos))); total = len(faltan); perdidos = set(); salida = Path(a.salida); salida.mkdir(exist_ok=True); empece = ultimo = visto = time.time(); enlace = AQUI / 'deposito.txt'
 
 

@@ -8,7 +8,7 @@ N, AQUI, L = int(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]); sys.path.in
 from obrero import comprimir, repartir, tareas
 
 T = json.loads((L / 'trabajo.json').read_text()); H = json.loads((AQUI / 'hilos.json').read_text()); DE = H['hilos']; numeros = H.get('numeros') or list(range(DE)); PUESTO = numeros.index(N) if N in numeros else None; pedidos = tareas(T); lugar = {t: i // DE for i, t in enumerate(pedidos)}
-ext = 'exr' if T.get('formato') == 'EXR' else 'png'; piezas, fuera, log = AQUI / 'piezas', L / f'fuera_{N}', L / f'log_{N}.txt'; archivo = lambda t: Path(t[0]) / f'c_{t[1]:04d}.{ext}'; candado = threading.Lock(); ya = set()
+ext = 'exr' if T.get('formato') == 'EXR' else 'png'; piezas, fuera, log = AQUI / 'piezas', L / f'fuera_{N}', L / f'log_{N}.txt'; archivo = lambda t: Path(t[0]) / f'c_{t[1]:04d}.{ext}'; candado = threading.Lock(); ya = set(); proceso = None; frenado = (AQUI / 'parar.txt').exists
 
 
 def hechos():
@@ -29,8 +29,9 @@ def entregar():
 
 
 def renderizar(lista):
-    orden = ';'.join(f'{e}:{comprimir(f for s, f in lista if s == e)}' for e in dict.fromkeys(e for e, _ in lista))
-    with open(log, 'a') as f: return subprocess.run([sys.executable, L / 'obrero.py', L / 'trabajo.json', '--solo', orden, '--equipo', 'cpu', '--maquina', f'hilo_{N}', '--minutos', f'{(fin - time.time()) / 60:.2f}', '--salida', fuera, '--vistos', piezas], stdout=f, stderr=subprocess.STDOUT).returncode
+    global proceso; orden = ';'.join(f'{e}:{comprimir(f for s, f in lista if s == e)}' for e in dict.fromkeys(e for e, _ in lista))
+    with open(log, 'a') as f: proceso = subprocess.Popen([sys.executable, L / 'obrero.py', L / 'trabajo.json', '--solo', orden, '--equipo', 'cpu', '--maquina', f'hilo_{N}', '--minutos', f'{(fin - time.time()) / 60:.2f}', '--salida', fuera, '--vistos', piezas], stdout=f, stderr=subprocess.STDOUT)
+    return proceso.wait()
 
 
 def cada_rato():
@@ -38,6 +39,7 @@ def cada_rato():
         time.sleep(15)
         try: entregar()
         except OSError as e: print('No se pudo entregar, lo intento otra vez:', e)
+        if proceso and frenado(): proceso.kill()
 
 
 def tarda():
@@ -47,7 +49,7 @@ def tarda():
 
 
 threading.Thread(target=cada_rato, daemon=True).start(); entregar(); fallos = 0
-while time.time() + max(5, 1.3 * tarda()) < fin and fallos < 2:      # no empieza un cuadro que no alcanza a terminar en esta vuelta
+while not frenado() and time.time() + max(5, 1.3 * tarda()) < fin and fallos < 2:      # no empieza un cuadro que no alcanza a terminar en esta vuelta
     faltan = [t for t in pedidos if t not in hechos()]; mios = [t for t in repartir(pedidos, PUESTO, DE) if t in set(faltan)] if PUESTO is not None else []
     if not faltan: break
     # Lo suyo primero. Despues ayuda con los ultimos de la cola de los demas, sin repetir lo que alguien ya tiene en las manos: el primero que
@@ -64,5 +66,6 @@ while time.time() + max(5, 1.3 * tarda()) < fin and fallos < 2:      # no empiez
     if time.time() - antes < 5: time.sleep(5)
 faltan = [t for t in pedidos if t not in hechos()]; texto = f'{AQUI.name}: van {len(pedidos) - len(faltan)} de {len(pedidos)} cuadros entre todos; el hilo {N} entrego {len(ya)}.'
 if not faltan: print(texto, 'TERMINE')
+elif frenado(): print(texto, 'Los demas ya no hacen falta. TERMINE')
 elif fallos: print('\n'.join(log.read_text(errors='replace').splitlines()[-12:])[-1500:]); print(texto, 'Hubo un error. REPITE una vez; si vuelve a salir, para aqui y cuentalo.')
 else: print(texto, 'REPITE')

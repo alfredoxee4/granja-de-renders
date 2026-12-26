@@ -73,27 +73,32 @@ Referencia, el go-kart del 25 de diciembre de 2026: 854 cuadros de 1080x1920 en 
 
 ## Con Oracle además (hasta el 2 de enero de 2027)
 
-Las máquinas de Oracle toman pedazos chicos de una cola y GitHub los junta con los suyos en el mismo video. Cómo encenderlas: [oracle/LEEME.md](oracle/LEEME.md). Con ellas encendidas solo cambia el lanzamiento:
+Las computadoras de Oracle toman pedazos chicos de una cola y GitHub los junta con los suyos en el mismo video. Cómo encenderlas: [oracle/LEEME.md](oracle/LEEME.md). Con ellas encendidas solo cambia el lanzamiento:
 
 ```bash
-ORACLE=6 granja/lanzar.sh gokart gokart-v1
+ORACLE=12 granja/lanzar.sh gokart gokart-v1           # Oracle y GitHub se reparten el trabajo
+ORACLE=12 granja/lanzar.sh gokart gokart-v1 "" 0      # todo para Oracle: útil cuando GitHub está ocupado
 ```
 
-El número es a cuántas máquinas de GitHub equivalen las de Oracle. La cuenta de prueba solo deja encendida una E5 de 12 núcleos a la vez, que vale por 6: hace 6 pedazos juntos y entrega un cuadro cada 18 segundos. Si Oracle falla, GitHub reparte entre sus máquinas lo que falte.
+El número es a cuántas máquinas de GitHub equivalen las de Oracle: 50 funciones a la vez, unas 12; una máquina E5 de 12 núcleos, 6. Si Oracle falla, GitHub reparte entre sus máquinas lo que falte.
 
 ## Con hilos de Claude además
 
 Cada hilo tiene su propia computadora de 4 núcleos, que rinde como 1,3 de GitHub. Los hilos hacen escenas completas y GitHub (con Oracle) las demás, para que terminen a la vez:
 
 ```bash
-python granja/hilos.py preparar gokart gokart-v1 --hilos 20 --oracle 6 --segundos 91    # reparte y dice qué lanzar en GitHub
+python granja/hilos.py avisar                                                            # opcional: los hilos se abren ya y van instalando Blender mientras se termina la escena
+python granja/hilos.py preparar gokart gokart-v1 --hilos 15 --oracle 12 --segundos 91    # reparte y dice qué lanzar en GitHub
 bash /mnt/project-files/granja/hilos/obrar.sh NUMERO                                     # lo corre cada hilo, con su número
 python granja/hilos.py ver gokart-v1                                                     # cómo van
 python granja/hilos.py juntar gokart-v1 SALIDA                                           # une y revisa lo de los hilos
 python granja/hilos.py juntar gokart-v1 SALIDA --escenas 03_rueda                        # solo esa, para entregarla apenas esté
+python granja/hilos.py parar gokart-v1                                                   # ya no hacen falta: se van en medio minuto
 ```
 
-Los hilos los abre el coordinador del proyecto. A cada uno se le da exactamente este encargo, cambiando solo la N (20 hilos = del 0 al 19):
+**No más de 15 hilos, y menos si hay otros trabajos en marcha.** La cuenta deja unas 30 computadoras de hilos encendidas a la vez, sumando todos los proyectos: el 26 de diciembre de 2026 se abrieron 40, solo encendieron 21 y otro reel se quedó sin la suya. Si encienden menos de los que se abrieron, o se cierran algunos a mitad, se reparte otra vez con una etiqueta nueva, solo entre los que están y sin perder lo hecho: `preparar gokart gokart-v1b --numeros 0-11,17 --sigue gokart-v1`.
+
+Los hilos los abre el coordinador del proyecto. A cada uno se le da exactamente este encargo, cambiando solo la N (15 hilos = del 0 al 14):
 
 > Eres un obrero de render. Tu número es el N. Corre esto con Bash, con timeout de 600000 ms: `bash /mnt/project-files/granja/hilos/obrar.sh N`. Si la última línea dice REPITE, vuelve a correr exactamente la misma orden. Cuando diga TERMINE, marca este hilo como resuelto sin escribirle a nadie. No leas la memoria, no revises nada más y no publiques lista de avances: tu computadora es lo que hace falta.
 

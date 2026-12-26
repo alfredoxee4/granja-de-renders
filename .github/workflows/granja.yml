@@ -4,6 +4,7 @@ name: Granja de renders
 run-name: 'Granja #${{ github.run_number }}'
 on:
   push:
+    branches: [main]      # las ramas oracle/ETIQUETA apuntan al mismo cambio y no lanzan nada
     paths: [granja/LANZAR.json]
 permissions:
   contents: read

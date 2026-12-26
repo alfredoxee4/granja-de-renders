@@ -6,6 +6,7 @@ Los hilos hacen escenas completas y GitHub (con Oracle) las demas, asi cada equi
     python granja/hilos.py avisar                                                 viene otra animacion: los hilos que se abran van instalando Blender y la esperan
     python granja/hilos.py preparar gokart gokart-v1 --hilos 20 [--oracle 6]      copia lo necesario a la carpeta compartida y dice que lanzar
     python granja/hilos.py ver gokart-v1                                          que ha llegado
+    python granja/hilos.py parar gokart-v1                                        ya no hacen falta: en medio minuto se van todos
     python granja/hilos.py juntar gokart-v1 SALIDA                                une y revisa lo de los hilos
 """
 import argparse, itertools, json, os, shutil, subprocess, sys, time
@@ -58,6 +59,9 @@ def preparar(a):
 def avisar(a): (COMPARTIDA / 'obrar.sh').write_text(OBRAR); (COMPARTIDA / 'viene.txt').write_text((COMPARTIDA / 'actual.txt').read_text()); print('Los hilos que se abran ahora esperan a la siguiente animacion (borrar viene.txt para que se vayan)')
 
 
+def parar(a): (COMPARTIDA / a.etiqueta / 'parar.txt').write_text('frenado'); print(f'Frenados los hilos de {a.etiqueta}')
+
+
 def ver(a):
     d = COMPARTIDA / a.etiqueta; T = json.loads((d / 'trabajo.json').read_text()); H = json.loads((d / 'hilos.json').read_text()); n = H['hilos']; numeros = H.get('numeros') or list(range(n)); pedidos = tareas(T); p = d / 'piezas'
     hay = {(e, x.name) for e in dict.fromkeys(e for e, _ in pedidos) if (p / e).is_dir() for x in (p / e).iterdir() }; ext = 'exr' if T.get('formato') == 'EXR' else 'png'; tiene = lambda t: (t[0], f'c_{t[1]:04d}.{ext}') in hay
@@ -78,5 +82,5 @@ def juntar(a):
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest='orden', required=True)
 s.add_parser('avisar'); p = s.add_parser('preparar'); p.add_argument('nombre'); p.add_argument('etiqueta'); p.add_argument('--hilos', type=int, default=20); p.add_argument('--maquinas', type=int, default=40); p.add_argument('--oracle', type=float, default=0); p.add_argument('--segundos', type=float, default=91, help='segundos por cuadro en la media de GitHub'); p.add_argument('--escenas', default='', help='que hacen los hilos, por ejemplo "01_chasis:1-90;04_ruedas:7" (vacio = lo decide la cuenta)'); p.add_argument('--numeros', default='', help='los hilos que de verdad estan trabajando, por ejemplo 0-11,17,20'); p.add_argument('--sigue', default='', help='etiqueta anterior de los hilos: aprovecha los cuadros que ya hicieron')
-p = s.add_parser('ver'); p.add_argument('etiqueta'); p = s.add_parser('juntar'); p.add_argument('etiqueta'); p.add_argument('salida'); p.add_argument('--escenas', default='', help='solo estas, separadas por comas: para entregar cada una apenas este completa'); p.add_argument('--entrega', default='ffv1')
+p = s.add_parser('ver'); p.add_argument('etiqueta'); p = s.add_parser('parar'); p.add_argument('etiqueta'); p = s.add_parser('juntar'); p.add_argument('etiqueta'); p.add_argument('salida'); p.add_argument('--escenas', default='', help='solo estas, separadas por comas: para entregar cada una apenas este completa'); p.add_argument('--entrega', default='ffv1')
 a = ap.parse_args(); globals()[a.orden](a)
