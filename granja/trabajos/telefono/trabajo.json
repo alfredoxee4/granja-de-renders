@@ -1,3 +1,1 @@
-{"nombre": "telefono", "archivo": "telefono.blend", "blender": "5.3.1", "formato": "PNG", "bits": 8, "fps": 60,
- "ancho": 1080, "alto": 1920, "muestras": 48, "semilla": 7,
- "escenas": [{"escena": "chasis", "cuadros": "1-180"}, {"escena": "piezas", "cuadros": "1-180"}]}
+{"nombre": "telefono", "archivo": "telefono.blend", "blender": "5.3.1", "formato": "PNG", "bits": 8, "fps": 60, "ancho": 1080, "alto": 1920, "muestras": 48, "semilla": 7, "escenas": [{"escena": "chasis", "cuadros": "4-178"}, {"escena": "piezas", "cuadros": "4-178"}, {"escena": "chicas", "cuadros": "4-178"}]}
