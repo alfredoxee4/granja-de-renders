@@ -9,7 +9,8 @@ def red(sencilla=False):
     n.load_param(D + '.param'); n.load_model(D + '.bin'); return n
 n = red(); fallos = 0
 def losa(im):
-    m = ncnn.Mat(np.ascontiguousarray(im.transpose(2, 0, 1).astype(np.float32) / 255)).clone(); ex = n.create_extractor(); ex.input('data', m); _, o = ex.extract('output'); return np.array(o).copy()
+    v = np.ascontiguousarray(im.transpose(2, 0, 1).astype(np.float32) / 255)   # v tiene que seguir viva hasta el final: ncnn lee su memoria sin copiarla
+    m = ncnn.Mat(v).clone(); ex = n.create_extractor(); ex.input('data', m); _, o = ex.extract('output'); r = np.array(o).copy(); assert v.shape[0] == 3; return r
 def pasa(im, T=270, p=14):
     global n, fallos
     h, w = im.shape[:2]; o = np.zeros((h * 2, w * 2, 3), np.uint8); q = cv2.copyMakeBorder(im, p, p, p, p, cv2.BORDER_REFLECT_101)
