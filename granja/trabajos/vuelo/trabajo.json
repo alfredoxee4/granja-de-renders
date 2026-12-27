@@ -1,1 +1,1 @@
-{"nombre": "vuelo", "archivo": "vuelo.blend", "blender": "5.3.1", "formato": "PNG", "bits": 8, "fps": 60, "ancho": 540, "alto": 960, "muestras": 20, "semilla": 7, "escenas": [{"escena": "base", "cuadros": "5-176"}, {"escena": "alto", "cuadros": "5-176"}]}
+{"nombre": "vuelo", "archivo": "vuelo.blend", "blender": "5.3.1", "formato": "PNG", "bits": 8, "fps": 60, "ancho": 1080, "alto": 1920, "muestras": 44, "semilla": 7, "escenas": [{"escena": "base", "cuadros": "5-176"}, {"escena": "alto", "cuadros": "5-176"}]}
