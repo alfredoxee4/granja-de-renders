@@ -1,1 +1,1 @@
-{"nombre": "lente", "archivo": "lente.blend", "blender": "5.3.1", "formato": "PNG", "bits": 8, "fps": 60, "ancho": 1080, "alto": 1920, "muestras": 44, "semilla": 7, "escenas": [{"escena": "base", "cuadros": "9-120"}, {"escena": "alto", "cuadros": "9-120"}]}
+{"nombre": "lente", "archivo": "lente.blend", "blender": "5.3.1", "formato": "PNG", "bits": 8, "fps": 60, "ancho": 1080, "alto": 1920, "muestras": 44, "semilla": 7, "escenas": [{"escena": "base", "cuadros": "9-120"}, {"escena": "alto", "cuadros": "9-120"}, {"escena": "mapa", "cuadros": "9-120"}]}
