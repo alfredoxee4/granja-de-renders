@@ -28,7 +28,7 @@ jobs:
         with: { sparse-checkout: "nit/mod\nnit/obrero.py\nnit/ent/${{ matrix.p }}.mkv", sparse-checkout-cone-mode: false }
       - run: |
           python3 -m venv /tmp/v && /tmp/v/bin/pip -q install ncnn numpy opencv-python-headless imageio-ffmpeg
-          /tmp/v/bin/python nit/obrero.py "nit/ent/$P.mkv" "/tmp/sal/$P.mkv"
+          lscpu | grep "Model name"; /tmp/v/bin/python nit/obrero.py "nit/ent/$P.mkv" "/tmp/sal/$P.mkv"
       - run: |
           cd /tmp/sal && git init -q -b r && git config user.name granja && git config user.email granja@users.noreply.github.com && git add . && git commit -qm "nitidez $P"
           for i in 1 2 3 4 5; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "r:refs/heads/resultados/${GITHUB_REF_NAME#nitidez/}-$P" && break; sleep $((i*5)); done

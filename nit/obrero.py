@@ -1,13 +1,26 @@
 import sys, os, time, subprocess, re, numpy as np, cv2, ncnn, imageio_ffmpeg
 FF = imageio_ffmpeg.get_ffmpeg_exe(); ent, sal = sys.argv[1:]; os.makedirs(os.path.dirname(sal), exist_ok=True); D = os.path.dirname(os.path.abspath(__file__)) + '/mod/realesr-animevideov3-x2'
-n = ncnn.Net(); n.opt.use_vulkan_compute = False; n.opt.num_threads = os.cpu_count(); n.opt.use_fp16_arithmetic = False; n.load_param(D + '.param'); n.load_model(D + '.bin')
+def red(sencilla=False):
+    # Algunas maquinas dan valores rotos con los atajos de calculo: ahi se usa la red sin atajos.
+    n = ncnn.Net(); n.opt.use_vulkan_compute = False; n.opt.num_threads = os.cpu_count()
+    for o in ('use_fp16_arithmetic', 'use_fp16_packed', 'use_fp16_storage', 'use_bf16_storage'): setattr(n.opt, o, False)
+    if sencilla:
+        for o in ('use_winograd_convolution', 'use_sgemm_convolution'): setattr(n.opt, o, False)
+    n.load_param(D + '.param'); n.load_model(D + '.bin'); return n
+n = red(); fallos = 0
 def losa(im):
     m = ncnn.Mat(np.ascontiguousarray(im.transpose(2, 0, 1).astype(np.float32) / 255)).clone(); ex = n.create_extractor(); ex.input('data', m); _, o = ex.extract('output'); return np.array(o).copy()
 def pasa(im, T=270, p=14):
+    global n, fallos
     h, w = im.shape[:2]; o = np.zeros((h * 2, w * 2, 3), np.uint8); q = cv2.copyMakeBorder(im, p, p, p, p, cv2.BORDER_REFLECT_101)
     for y in range(0, h, T):
         for x in range(0, w, T):
-            a, b = min(T, h - y), min(T, w - x); r = losa(q[y:y + a + 2 * p, x:x + b + 2 * p])[:, p * 2:(p + a) * 2, p * 2:(p + b) * 2]
+            a, b = min(T, h - y), min(T, w - x)
+            for v in range(9):
+                r = losa(q[y:y + a + 2 * p, x:x + b + 2 * p])[:, p * 2:(p + a) * 2, p * 2:(p + b) * 2]
+                if np.isfinite(r).all(): break
+                fallos += 1; print('valor roto', fallos, float(np.isfinite(r).mean()), flush=True)
+                if v >= 2: n = red(True)
             assert np.isfinite(r).all(); o[y * 2:(y + a) * 2, x * 2:(x + b) * 2] = (r.transpose(1, 2, 0).clip(0, 1) * 255 + .5).astype(np.uint8)
     return o
 w, h = map(int, re.search(r'Video:.*? (\d{3,4})x(\d{3,4})', subprocess.run([FF, '-i', ent], capture_output=True, text=True).stderr).groups())
