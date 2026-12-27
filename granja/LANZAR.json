@@ -1,1 +1,1 @@
-{"trabajo": "granja/trabajos/telefono/trabajo.json", "maquinas": 80, "oracle": 0.0, "etiqueta": "telefono-v6", "solo": "piezas:4-178", "entrega": "ffv1", "rama_aparte": true, "hora": 1798349519}
+{"trabajo": "granja/trabajos/telefono/trabajo.json", "maquinas": 40, "oracle": 0.0, "etiqueta": "telefono-v7", "solo": "chasis:4-178", "entrega": "ffv1", "rama_aparte": true, "hora": 1798349537}
