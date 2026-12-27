@@ -1,0 +1,3 @@
+{"nombre": "monitor", "archivo": "monitor.blend", "blender": "5.3.1", "formato": "PNG", "bits": 8, "fps": 60,
+ "ancho": 1080, "alto": 1920, "muestras": 32, "semilla": 7,
+ "escenas": [{"escena": "monitor", "cuadros": "1-361"}]}
