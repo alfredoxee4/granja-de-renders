@@ -26,7 +26,7 @@ def pasa(im, T=270, p=14):
     return o
 w, h = map(int, re.search(r'Video:.*? (\d{3,4})x(\d{3,4})', subprocess.run([FF, '-i', ent], capture_output=True, text=True).stderr).groups())
 A = subprocess.Popen([FF, '-v', 'error', '-i', ent, '-vf', 'scale=in_color_matrix=bt709:in_range=pc:out_range=pc,format=rgb24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
-B = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w*2}x{h*2}', '-r', '60', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=pc,format=yuv444p', '-colorspace', 'bt709', '-color_range', 'pc', '-c:v', 'libx264', '-preset', 'fast', '-crf', '11', sal], stdin=subprocess.PIPE)
+B = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', '60', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=pc,format=yuv444p', '-colorspace', 'bt709', '-color_range', 'pc', '-c:v', 'libx264', '-preset', 'fast', '-crf', '11', sal], stdin=subprocess.PIPE)
 t = time.time(); k = 0; antes = None
 while True:
     b = A.stdout.read(w * h * 3)
@@ -35,5 +35,5 @@ while True:
     d = float(np.abs(u.astype(np.int16) - base).mean())
     if d > 14: u = pasa(im); d = float(np.abs(u.astype(np.int16) - base).mean())
     assert d < 14, (k, d)
-    B.stdin.write(cv2.addWeighted(u, .45, base, .55, 0).tobytes()); k += 1
+    B.stdin.write(cv2.resize(cv2.addWeighted(u, .5, base, .5, 0), (w, h), interpolation=cv2.INTER_AREA).tobytes()); k += 1
 B.stdin.close(); assert B.wait() == 0; print(ent, k, 'cuadros', round(time.time() - t), 's', os.path.getsize(sal))
