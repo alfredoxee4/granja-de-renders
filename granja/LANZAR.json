@@ -1,1 +1,1 @@
-{"trabajo": "granja/trabajos/vuelo/trabajo.json", "maquinas": 24, "oracle": 0.0, "etiqueta": "vuelo-f3", "solo": "base:97-134;alto:97-134", "entrega": "ffv1", "rama_aparte": true, "hora": 1798381647}
+{"trabajo": "granja/trabajos/vuelo/trabajo.json", "maquinas": 22, "oracle": 0.0, "etiqueta": "vuelo-f5", "solo": "base:134-176", "entrega": "ffv1", "rama_aparte": true, "hora": 1798383057}
