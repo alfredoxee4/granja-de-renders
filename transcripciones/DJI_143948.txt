@@ -1,0 +1,127 @@
+DJI_143948 (19.1 s). Segundos del clip original. (?) = frase dudosa.
+
+WHISPER, por frases
+0.88 a 4.62: Y bueno, ya que llegamos voy a preparar esta lasaña para probarla junto con los niños.
+4.66 a 8.82: La verdad es que esto resuelve el almuerzo bien rápido cuando estás apurado.
+11.04 a 14.40: Honestamente yo siempre soy un papá que estoy apurado, así que estas cosas me encantan.
+14.40 a 17.40: Y sobre todo si tiene un sabor rico como es el de Real Goods.
+
+WHISPER, palabra por palabra
+0.88-1.28 Y
+1.28-1.46 bueno,
+1.52-1.62 ya
+1.62-1.74 que
+1.74-2.10 llegamos
+2.10-2.26 voy
+2.26-2.38 a
+2.38-2.72 preparar
+2.72-2.84 esta
+2.84-3.36 lasaña
+3.36-3.52 para
+3.52-3.86 probarla
+3.86-4.04 junto
+4.04-4.26 con
+4.26-4.36 los
+4.36-4.62 niños.
+4.66-4.86 La
+4.86-5.10 verdad
+5.10-5.30 es
+5.30-5.48 que
+5.48-5.90 esto
+5.90-6.66 resuelve
+6.66-6.78 el
+6.78-7.24 almuerzo
+7.24-7.58 bien
+7.58-7.90 rápido
+7.90-8.16 cuando
+8.16-8.38 estás
+8.38-8.82 apurado.
+11.04-11.44 Honestamente
+11.44-11.66 yo
+11.66-11.92 siempre
+11.92-12.12 soy
+12.12-12.26 un
+12.26-12.46 papá
+12.46-12.52 que
+12.52-12.68 estoy
+12.68-13.06 apurado,
+13.10-13.22 así
+13.22-13.36 que
+13.36-13.50 estas
+13.50-13.72 cosas
+13.72-13.92 me
+13.92-14.40 encantan.
+14.40-14.56 Y
+14.56-14.76 sobre
+14.76-15.04 todo
+15.04-15.12 si
+15.12-15.28 tiene
+15.28-15.40 un
+15.40-15.58 sabor
+15.58-15.84 rico
+15.84-16.10 como
+16.10-16.22 es
+16.22-16.34 el
+16.34-16.54 de
+16.54-16.96 Real
+16.96-17.40 Goods.
+
+APPLE, palabra por palabra
+0.87-1.17 Y
+1.17-1.47 bueno,
+1.47-1.59 ya
+1.59-1.71 que
+1.71-2.13 llegamos,
+2.13-2.25 voy
+2.25-2.37 a
+2.37-2.61 preparar
+2.61-2.79 esta
+2.79-3.27 lasaña
+3.27-3.45 para
+3.45-3.87 probarla
+3.87-4.11 junto
+4.11-4.23 con
+4.23-4.35 los
+4.35-4.71 niños.
+4.71-4.89 La
+4.89-5.07 verdad
+5.07-5.31 es
+5.31-5.49 que
+5.49-5.91 esto
+5.91-6.57 resuelve
+6.57-6.75 el
+6.75-7.11 almuerzo
+7.11-7.53 bien
+7.53-7.77 rápido
+7.77-8.13 cuando
+8.13-8.31 estás
+8.31-8.97 apurado.
+10.59-11.07 Honestamente
+11.07-11.31 yo
+11.31-11.61 yo
+11.61-11.79 siempre
+11.79-12.03 soy
+12.03-12.21 un
+12.21-12.27 papá
+12.27-12.45 que
+12.45-12.63 estoy
+12.63-13.11 apurado,
+13.11-13.23 así
+13.23-13.35 que
+13.35-13.53 estas
+13.53-13.65 cosas
+13.65-13.95 me
+13.95-14.25 encantan
+14.25-14.49 y
+14.49-14.73 sobre
+14.73-14.91 todo
+14.91-15.09 si
+15.09-15.27 tiene
+15.27-15.39 un
+15.39-15.57 sabor
+15.57-15.81 rico
+15.81-16.05 como
+16.05-16.41 Hill
+16.41-16.53 de
+16.53-16.89 real
+16.89-17.61 good.

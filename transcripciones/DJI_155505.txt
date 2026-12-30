@@ -1,0 +1,96 @@
+DJI_155505 (33.5 s). Segundos del clip original. (?) = frase dudosa.
+
+WHISPER, por frases
+1.82 a 3.60: y listo ya la comida esta lista
+5.50 a 6.06: mira a ver
+7.20 a 8.38: a ver si te lo puedes llevar
+18.38 a 19.78: ajá te lo vas a llevar a ver
+19.78 a 23.08: no, no me voy a comer
+23.52 a 24.56: te lo vas a comer aquí?
+24.72 a 25.32: es pollo
+25.98 a 27.04: no es lasaña
+30.86 a 32.04: ¿No quieres entonces?
+
+WHISPER, palabra por palabra
+1.82-2.22 y
+2.22-2.60 listo
+2.60-2.70 ya
+2.70-2.84 la
+2.84-3.04 comida
+3.04-3.26 esta
+3.26-3.60 lista
+5.50-5.90 mira
+5.90-6.00 a
+6.00-6.06 ver
+7.20-7.60 a
+7.60-7.66 ver
+7.66-7.66 si
+7.66-7.80 te
+7.80-7.92 lo
+7.92-8.14 puedes
+8.14-8.38 llevar
+18.38-18.78 ajá
+18.78-19.18 te
+19.18-19.28 lo
+19.28-19.40 vas
+19.40-19.46 a
+19.46-19.62 llevar
+19.62-19.72 a
+19.72-19.78 ver
+19.78-20.26 no,
+21.60-22.20 no
+22.20-22.48 me
+22.48-22.74 voy
+22.74-22.88 a
+22.88-23.08 comer
+23.52-23.92 te
+23.92-24.02 lo
+24.02-24.12 vas
+24.12-24.16 a
+24.16-24.36 comer
+24.36-24.56 aquí?
+24.72-24.90 es
+24.90-25.32 pollo
+25.98-26.38 no
+26.38-26.50 es
+26.50-27.04 lasaña
+30.86-31.50 ¿No
+31.50-31.74 quieres
+31.74-32.04 entonces?
+
+APPLE, palabra por palabra
+1.89-2.19 Y
+2.19-2.55 listo,
+2.55-2.73 ya
+2.73-2.85 la
+2.85-2.97 comida
+2.97-3.27 está
+3.27-3.81 lista.
+3.81-5.97 Mira,
+5.97-6.51 pues.
+6.51-7.59 No
+7.59-7.83 te
+7.83-7.95 la
+7.95-8.07 puedes
+8.07-8.85 llevar.
+18.45-19.05 Ajá,
+19.05-19.17 te
+19.17-19.23 lo
+19.23-19.35 vas
+19.35-19.41 a
+19.41-19.53 llevar
+19.53-19.71 a
+23.43-23.91 ¿Te
+23.91-23.97 lo
+23.97-24.09 vas
+24.09-24.15 a
+24.15-24.27 comer
+24.27-24.69 aquí?
+24.69-24.99 Es
+24.99-25.59 pollo.
+25.59-26.31 No
+26.31-26.49 es
+26.49-27.21 lasaña.
+31.05-31.47 ¿No
+31.47-31.71 quieres
+31.71-32.43 entonces?

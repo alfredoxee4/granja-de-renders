@@ -1,0 +1,49 @@
+DJI_144019 (41.5 s). Segundos del clip original. (?) = frase dudosa.
+
+WHISPER, por frases
+0.72 a 3.16: Y bueno según la cajita son solo 6 minutos
+9.74 a 11.94: Así es como viene en este platito
+26.10 a 27.82: Así me trae su papel
+39.54 a 40.94 (?): ¡Gracias!
+
+WHISPER, palabra por palabra
+0.72-1.24 Y
+1.24-1.48 bueno
+1.48-1.72 según
+1.72-1.90 la
+1.90-2.18 cajita
+2.18-2.38 son
+2.38-2.60 solo
+2.60-2.82 6
+2.82-3.16 minutos
+9.74-10.26 Así
+10.26-10.78 es
+10.78-10.94 como
+10.94-11.22 viene
+11.22-11.38 en
+11.38-11.48 este
+11.48-11.94 platito
+26.10-26.62 Así
+26.62-26.92 me
+26.92-27.18 trae
+27.18-27.40 su
+27.40-27.82 papel
+39.54-40.94 ¡Gracias!
+
+APPLE, palabra por palabra
+0.87-1.17 Y
+1.17-1.53 bueno,
+1.53-1.65 según
+1.65-1.83 la
+1.83-2.13 cajita
+2.13-2.37 son
+2.37-2.61 solo
+2.61-2.85 seis
+2.85-3.57 minutos.
+10.23-10.53 Así
+10.53-10.71 es
+10.71-10.89 como
+10.89-11.01 viene
+11.01-11.13 en
+11.13-11.25 este
+11.25-12.21 platito.

@@ -1,0 +1,147 @@
+DJI_155332 (56.5 s). Segundos del clip original. (?) = frase dudosa.
+
+WHISPER, por frases
+2.16 a 5.34: bueno voy a preparar esto para que los niños vayan a la escuela
+5.92 a 9.72: es bien tempranito entonces no da tiempo mucho de cocinar
+9.72 a 12.54: así que esto es práctico porque simplemente
+14.74 a 17.92: lo destapo, lo abro, lo meto al microondas
+17.92 a 20.04: y ya se lo pueden llevar en su lonchera
+40.90 a 42.48: ahí está, puse los 6 minutos
+44.44 a 46.62: y da tiempo de ir haciendo otras cosas
+46.62 a 47.88: mientras eso se va preparando
+
+WHISPER, palabra por palabra
+2.16-2.68 bueno
+2.68-2.86 voy
+2.86-2.98 a
+2.98-3.32 preparar
+3.32-3.48 esto
+3.48-3.82 para
+3.82-4.10 que
+4.10-4.36 los
+4.36-4.54 niños
+4.54-4.82 vayan
+4.82-4.96 a
+4.96-5.02 la
+5.02-5.34 escuela
+5.92-6.44 es
+6.44-6.66 bien
+6.66-7.28 tempranito
+7.28-7.50 entonces
+7.50-8.48 no
+8.48-8.62 da
+8.62-8.84 tiempo
+8.84-9.16 mucho
+9.16-9.30 de
+9.30-9.72 cocinar
+9.72-10.36 así
+10.36-10.52 que
+10.52-10.64 esto
+10.64-10.74 es
+10.74-11.18 práctico
+11.18-11.52 porque
+11.52-12.54 simplemente
+14.74-15.26 lo
+15.26-15.78 destapo,
+15.90-16.08 lo
+16.08-16.64 abro,
+16.66-17.08 lo
+17.08-17.34 meto
+17.34-17.40 al
+17.40-17.92 microondas
+17.92-18.62 y
+18.62-18.88 ya
+18.88-18.98 se
+18.98-19.08 lo
+19.08-19.24 pueden
+19.24-19.44 llevar
+19.44-19.60 en
+19.60-19.68 su
+19.68-20.04 lonchera
+40.90-41.40 ahí
+41.40-41.56 está,
+41.60-41.80 puse
+41.80-41.96 los
+41.96-42.18 6
+42.18-42.48 minutos
+44.44-44.94 y
+44.94-45.20 da
+45.20-45.50 tiempo
+45.50-45.68 de
+45.68-45.76 ir
+45.76-46.00 haciendo
+46.00-46.26 otras
+46.26-46.62 cosas
+46.62-46.88 mientras
+46.88-47.16 eso
+47.16-47.34 se
+47.34-47.46 va
+47.46-47.88 preparando
+
+APPLE, palabra por palabra
+2.31-2.73 Bueno,
+2.73-2.85 voy
+2.85-2.97 a
+2.97-3.27 preparar
+3.27-3.51 esto
+3.51-3.81 para
+3.81-4.05 que
+4.05-4.29 los
+4.29-4.41 niños
+4.41-4.83 vayan
+4.83-5.01 a
+5.01-5.13 la
+5.13-5.25 escuela
+5.25-6.51 y
+6.51-6.69 bien
+6.69-7.35 tempranito,
+7.35-7.53 entonces
+7.53-8.49 nos
+8.49-8.67 da
+8.67-8.85 tiempo
+8.85-9.09 mucho
+9.09-9.27 de
+9.27-9.93 cocinar,
+9.93-10.29 así
+10.29-10.41 que
+10.41-10.65 esto
+10.65-10.77 es
+10.77-11.01 práctico
+11.01-11.13 porque
+11.13-12.69 simplemente
+14.73-15.27 Ajá,
+15.27-15.39 lo
+15.39-15.99 destapo,
+15.99-16.11 lo
+16.11-16.83 abro,
+16.83-17.01 lo
+17.01-17.25 meto
+17.25-17.43 al
+17.43-17.91 miconda
+17.91-18.63 y
+18.63-18.81 ya
+18.81-18.93 se
+18.93-19.05 lo
+19.05-19.17 pueden
+19.17-19.29 llevar
+19.29-19.53 en
+19.53-19.65 su
+19.65-20.31 lonchera.
+41.01-41.31 Ahí
+41.31-41.49 está
+41.49-41.91 cero
+41.91-42.21 seis
+42.21-42.45 minutos
+42.45-44.97 y
+44.97-45.21 da
+45.21-45.39 tiempo
+45.39-45.51 de
+45.51-45.57 ir
+45.57-45.75 haciendo
+45.75-46.29 otras
+46.29-46.41 cosas
+46.41-46.83 mientras
+46.83-47.19 eso
+47.19-47.31 se
+47.31-47.43 va
+47.43-48.21 preparando.
