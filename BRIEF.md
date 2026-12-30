@@ -36,7 +36,7 @@ Voz A empieza en el reel en −0,25 s respecto a su archivo (su primera palabra 
 | 27,00–29,10 | “Y ella, feliz. Me dijo que le encantó.” (C 0,26–2,30) | Los guantes presentando la lasaña con vapor (final de la escena 5): la mentira sigue viva |
 | 29,10–30,35 | “El problema es que ahora quiere…” (C 2,63–3,64) | Alfredo serio, boca cerrada (busca el mejor: DJI_143928 0,0–1,2; 143948 cerca de 7,0 o 10,4) |
 | 30,35–31,40 | “que le enseñe a amasar.” (C 4,19–4,86) | Escena 2: la masa y el rodillo cayendo de golpe, ¡PUM! |
-| 31,40–32,80 | Silencio incómodo, un grillo o nada | DJI_143928 8,4–9,6 s: mira a un lado y se va del cuadro. Corta directo al salto de la lasaña del inicio |
+| 31,40–32,80 | El GRITO REAL del clip (el que tú encontraste en DJI_143928, hacia 8,4–8,9 s), como si lo llamaran a amasar | DJI_143928 8,4–9,6 s: oye el grito, mira a un lado y se va del cuadro. Que no se le vea hablando antes. Corta directo al salto de la lasaña del inicio |
 Si dura menos de 30,5 s, alarga las pausas cómicas, nunca rellenes. La marca pide mínimo 30.
 
 ## Paso 4. Letras (estilo fijo de Alfredo)
