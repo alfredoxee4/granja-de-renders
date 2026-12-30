@@ -1,1 +1,1 @@
-{"trabajo": "granja/trabajos/pollo/trabajo.json", "maquinas": 40, "oracle": 0.0, "etiqueta": "pollo-prueba", "solo": "Scene:40;Scene:430", "entrega": "ffv1", "rama_aparte": true, "hora": 1798674119}
+{"trabajo": "granja/trabajos/tablero/trabajo.json", "maquinas": 40, "oracle": 18.0, "etiqueta": "tablero-v1", "solo": "", "entrega": "ffv1", "rama_aparte": true, "hora": 1798674545}
