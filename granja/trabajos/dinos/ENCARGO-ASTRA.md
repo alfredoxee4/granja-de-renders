@@ -19,6 +19,13 @@ Voz (carpeta `voz/`, palabras exactas; las horas son del reel):
 | 30,4 | 09 | Y por eso aquí nunca van a encontrar los huesos. Es que no tenían. |
 | 33,8 | 10 | Menos mal que todavía me quedan más en el congelador. |
 
+## CAMBIOS DE LA DIRECCIÓN (30 dic, tras la investigación de virales; mandan sobre lo de abajo)
+1. Que dé RISA, nunca lástima. Nada de llanto, ojos húmedos ni temblores largos: son dignos, tercos y un poco torpes. El susto es un brinquito seco y quedarse tiesos con cara de «yo no fui». Ninguno se mueve mientras lo agarran o lo muerden.
+2. El primer movimiento de E1 y de E5 es chiquito y parece accidental: una cola que empuja una miga, un ojo que se abre. Luego viene lo grande.
+3. E7 es la toma del chiste: «se hacen los nuggets». Caen tiesos de golpe, uno por uno, y el chiquito cae tarde, medio segundo después que todos.
+4. E8 cambia y dura 270 cuadros (4,5 s): el chiquito (4) SOLO entra corriendo al congelador, se esconde al lado de la bolsa de Real Good Foods, se acomoda, suspira y cierra los ojos, tranquilísimo: «el lugar más seguro de la casa». A los 215 cuadros se abre la puerta: luz cálida, sombra de la niña, él abre un solo ojo. Corte al rugido de E1.
+5. Deja huecos para oír el crujido y las patitas: actúa también en los silencios, no solo encima de la voz.
+
 ## Lo que ya está hecho (no lo rehagas)
 - `dinolib.py`: `dino(i, escena, frio=False)` crea cada nugget con su forma y textura REALES, esqueleto y ojos. 1 = T. rex, 2 y 6 = triceratops, 3 y 5 = estegosaurio, 4 = el chiquito. Los que mejor se leen: 5, 6 y 1 (protagonistas), luego 3 y 4. Mira `ref/elenco.png`.
   - Unidad: 1 = 1 cm. De pie: x = hacia donde mira, z = arriba, y = costado, origen en el suelo entre las patas. Miden unos 4 cm de alto, 6 a 7 de largo y 1,3 de grueso.
