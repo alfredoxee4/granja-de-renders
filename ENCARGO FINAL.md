@@ -29,3 +29,4 @@
 - Nada tapa caras, comida ni caja. Los niños no se ven, solo se oye el grito real del final.
 - Música: “Spicy”, de Giulio Cercato. La misma en todas las redes. La marca pide el enlace.
 - Pro con cuidado: una sola Astra en este hilo, más de 35 % de memoria libre antes de renderizar, `nice -n 15` y pocas tareas a la vez.
+- Tripo AI: Alfredo dio permiso (31 dic) para usar sus puntos en 3D si aportan algo. Aquí la imagen ya está bien: úsalo solo si tu revisión encuentra un objeto que haya que rehacer.
