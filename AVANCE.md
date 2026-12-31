@@ -101,3 +101,15 @@ Siguiente paso: Verificar suma, formato, bips y silencios. Oír de nuevo las pis
 Verificados 39 efectos, tres WAV de 1.603.200 muestras y silencios. Picos de los bips -14,73 dBFS, +7,00 dB redondeados. Oídas la candidata y la referencia de móvil en nueve ventanas cada una y la vuelta en bucle. Claras las dos frases en 27,55 s. El piano y el chisporroteo rozan el final de "dedo" y un metal tapa la salida de "pollo" en la prueba de teléfono.
 
 Siguiente paso: Ajustar la competencia en 0,03–0,15, 9,26–9,43, 23,75–24,05 y 25,40–25,72 s. Volver a escuchar y publicar únicamente si se distingue mejor cada término.
+
+## 19:08 MST
+
+Candidata pulida escuchada por efectos, en estéreo y en banda móvil de 350 a 7000 Hz, y con el final pegado al inicio. Los finales de "dedo" y "pollo" se distinguen mejor. La segunda mención de "pollo" tiene un acento musical muy cercano. Mantengo la versión pulida.
+
+Siguiente paso: Verificar y colocar definitivamente los WAV con entregar.py --guardar. Unir con copia directa de imagen en trabajo/sonido, escucharlo con el visor y redactar NOTAS.md e INFORME.md.
+
+## 19:10 MST
+
+Sustituidos los WAV definitivos después de validar la candidata y la copia en entrega. Nuevos bips a -14,7268 dBFS (+7,000 dB). Revisado el montaje completo con la nueva pista en trabajo/sonido/vision_final.mp4, con copia de imagen y audio de control AAC. Comprobados los cortes, el rebobinado, el giro, la pausa y la reacción. Sin defectos sonoros pendientes.
+
+Siguiente paso: Escribir NOTAS.md con los 39 efectos y las mediciones, e INFORME.md con las marcas visuales para Claude. Verificar todos los archivos y cerrar con REVISION_1_LISTA y SONIDO_LISTO.
