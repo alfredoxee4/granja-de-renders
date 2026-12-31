@@ -131,3 +131,21 @@ Siguiente paso: Cotejar los WAV de entrega con las mediciones y enlaces. Si todo
 Entrega cerrada. Verificados los tres WAV completos, los 39 efectos individuales, los enlaces, niveles y notas y la sintaxis del código. REVISION_1_LISTA y SONIDO_LISTO creados con una línea cada uno. Sonido terminado. No se modificaron la imagen ni los rótulos.
 
 Siguiente paso: Claude puede montar sonido/mezcla.wav en 0,000 s sin ganancia adicional y aplicar las correcciones visuales anotadas en INFORME.md. No queda ningún paso de audio pendiente.
+
+## 19:18 MST
+
+Paso 3. Corregí los tiempos y la posición de los rótulos solo en letras/src/linea.json. La tarjeta de la receta queda a la izquierda de la cuchara, la de la enseñanza debajo del rodillo. Ajusté la frase de la quemadura, la traducción de amasar y el tamaño de las tarjetas. Verifiqué las 17 frases y pedí la nueva capa con trabajo/RENDER_LETRAS a las 19:18:29 MST. Memoria libre 82 %, disco libre 6240000 KiB.
+
+Siguiente paso: Verificar letras_nuevas.mov y trabajo/letras.log, con límite a las 20:18:29 MST. Unir en trabajo/ con limpio.mp4 y sonido/mezcla.wav desde cero, sin cambiar los bips.
+
+## 19:19 MST
+
+El ayudante externo registró FALLO a las 19:18:36 MST. trabajo/letras.log indica que la ruta de Chrome configurada es para Linux. No edité la configuración ni lancé Remotion.
+
+Siguiente paso: Comprobar los flujos de entrada y el volumen al pasar a AAC. Vigilar letras_nuevas.mov hasta las 20:18:29 MST y, si falta, usar letras.mov y documentarlo.
+
+## 19:19 MST
+
+Entradas correctas. Imagen en BT.709 limitado y capa de letras con alfa, ambas a 60 fps, 2004 cuadros y 33,400 s. La prueba de compresión del WAV a AAC 320k mide -14,01 LUFS y -1,01 dBTP. Recuperé el enlace de origen de la pista desde los metadatos del archivo local.
+
+Siguiente paso: Comprobar el estado del ayudante antes de la unión. Conservar el WAV tal cual y medir de nuevo el MP4 final.
