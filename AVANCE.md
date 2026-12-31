@@ -113,3 +113,21 @@ Siguiente paso: Verificar y colocar definitivamente los WAV con entregar.py --gu
 Sustituidos los WAV definitivos después de validar la candidata y la copia en entrega. Nuevos bips a -14,7268 dBFS (+7,000 dB). Revisado el montaje completo con la nueva pista en trabajo/sonido/vision_final.mp4, con copia de imagen y audio de control AAC. Comprobados los cortes, el rebobinado, el giro, la pausa y la reacción. Sin defectos sonoros pendientes.
 
 Siguiente paso: Escribir NOTAS.md con los 39 efectos y las mediciones, e INFORME.md con las marcas visuales para Claude. Verificar todos los archivos y cerrar con REVISION_1_LISTA y SONIDO_LISTO.
+
+## 19:11 MST
+
+NOTAS.md escrito con procedencia y cortes de la canción, correcciones de voz, medida de sonoridad y pico, 39 enlaces a WAV con segundo, duración, pico y valoración individual.
+
+Siguiente paso: Escribir el informe breve para Claude e instrucciones de reproducción del código y comprobar que coincidan las notas con el inventario de entrega.
+
+## 19:12 MST
+
+INFORME.md entregado. FALTA se refiere a imagen y subtítulos de v1. Añadí en codigo/README.md cómo reproducir la mezcla, verificarla y sumar las pistas entregadas.
+
+Siguiente paso: Cotejar los WAV de entrega con las mediciones y enlaces. Si todo coincide, crear las dos señales finales de una línea.
+
+## 19:13 MST
+
+Entrega cerrada. Verificados los tres WAV completos, los 39 efectos individuales, los enlaces, niveles y notas y la sintaxis del código. REVISION_1_LISTA y SONIDO_LISTO creados con una línea cada uno. Sonido terminado. No se modificaron la imagen ni los rótulos.
+
+Siguiente paso: Claude puede montar sonido/mezcla.wav en 0,000 s sin ganancia adicional y aplicar las correcciones visuales anotadas en INFORME.md. No queda ningún paso de audio pendiente.
