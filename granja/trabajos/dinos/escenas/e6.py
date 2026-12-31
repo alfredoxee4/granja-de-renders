@@ -59,12 +59,12 @@ def salsa(sc):
                 t=rad(a+90*i/16);points.append((x*1.98+(.52+d)*cos(t),y*3.08+(.52+d)*sin(t),z))
     faces=[(j,j-j%68+(j+1)%68,j-j%68+(j+1)%68+68,j+68) for j in range(len(points)-68)]
     o=mesh(sc,'Salsera de cinco centímetros',points,faces,porcelain);o.data.shade_smooth()
-    m=mat('Salsa rosada',(.67,.22,.107),.31,**{'Coat Weight':.24,'Coat Roughness':.16,'Subsurface Weight':.07,'Subsurface Scale':.045})
+    m=mat('Salsa rosada',(.74,.29,.08),.36,**{'Coat Weight':.24,'Coat Roughness':.16,'Subsurface Weight':.07,'Subsurface Scale':.045})
     nt=m.node_tree;N=nt.nodes;link=nt.links.new
     no=mist_noise(m,32,.004,.17)
     pat=N.new('ShaderNodeTexNoise');pat.inputs['Scale'].default_value=2.4;pat.inputs['Detail'].default_value=3;pat.inputs['Distortion'].default_value=2.3
     ramp1=N.new('ShaderNodeValToRGB');link(pat.outputs[0],ramp1.inputs[0])
-    ramp1.color_ramp.elements[0].color=(.412,.079,.037,1);ramp1.color_ramp.elements[1].color=(.8,.31,.16,1)
+    ramp1.color_ramp.elements[0].color=(.47,.098,.028,1);ramp1.color_ramp.elements[1].color=(.85,.365,.142,1)
     link(ramp1.outputs[0],N['Principled BSDF'].inputs[0])
     X,Y=np.meshgrid(np.linspace(-2.344,2.344,181),np.linspace(-3.46,3.455,240))
     R=np.hypot(X-.38,Y-.44);A=np.arctan2(Y-.44,X-.38)
@@ -77,11 +77,12 @@ def salsa(sc):
         ball('Burbuja' if i%3 else 'Especia',(X[u,v],Y[u,v],Z[u,v]-.002),(r,r*.91,r*.38),m if i%3 else pepper,seg=8)
 def escena():
     sc,cam=setup(6,234,(.49,.426,.36))
-    fondo(sc,cam);salsa(sc)
-    box('Blanco',(0,0,-.1),(32,32,.2),mat('Plato',(.9,.84,.74),.5))
+    # El fondo (Avril) lo pone une6.py a toda resolución; aquí queda transparente
+    sc.render.film_transparent=True;salsa(sc)
+    box('Blanco',(0,0,-.1),(32,32,.2),mat('Plato',(.9,.84,.74),.5)).visible_camera=False
     vapor(sc,(0,2.9,3.94),6.9,2.05,234,.115)
-    area(sc,'Softbox',(-4,-3,12),(0,1,3),6,545,(1,.93,.84))
-    area(sc,'Reflejo de ventana',(3,7,8),(0,1,3),3.3,530,(1,.82,.6))
+    area(sc,'Softbox',(-4,-3,12),(0,1,3),6,430,(1,.93,.84))
+    area(sc,'Reflejo de ventana',(3,7,8),(0,1,3),3.3,400,(1,.82,.6))
     area(sc,'Tira blanca',(-5,4,6.5),(0,0,3),2,120)
     group={i:actor(sc,i,scale={1:1,4:.67,6:1}[i],eye=1.25) for i in (6,4,1)}
     for f in range(1,235):
