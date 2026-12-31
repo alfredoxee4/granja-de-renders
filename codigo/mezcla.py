@@ -17,7 +17,11 @@ def cancion(v):
         y=filt(y,40,'highpass')
         y-=.44*S.sosfiltfilt(S.butter(2,255,fs=F,output='sos'),y,axis=0)
         # Abrir espacio a las consonantes cuando entran los metales.
-        if i>0:
+        if i==0:
+            # Dejar sitio al primer "Le" y al final de "dedo".
+            t=np.arange(len(y))/F
+            y*=db(np.interp(t,[0,.09,.37,8.65,9.245,9.65],[-.8,-2,0,0,-2.1,-2.1]))[:,None]
+        else:
             t=i+np.arange(len(y))/F
             medios=S.sosfiltfilt(S.butter(2,[795,3660],'bandpass',fs=F,output='sos'),y,axis=0)
             w=np.interp(t,[20.00,21.64,23.55,24.55,27.62,29.2,31.95],
@@ -26,6 +30,8 @@ def cancion(v):
             y*=db(np.interp(t,[12.35,18.92,20.6,21.85,22.68,23.7,24.6,26.3,27.55,29.55,31.95],
                                 [0,0,-1,-3.4,-4.6,-4.45,-3.6,-3.6,-4.0,-3.25,-3.6]))[:,None]
             del medios
+            y*=db(np.interp(t,[23.42,23.93,24.14,24.54,24.92,25.45,25.68,26.14],
+                              [0,-2.45,-2.45,0,0,-2.3,-2.3,0]))[:,None]
         paste(m,fade(y,.001,.004),i)
     for (i,j,_),d in zip(cortes,diferencia(v,m)):
         m[n(i):n(j)]*=db(d-8.72)

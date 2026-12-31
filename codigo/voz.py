@@ -53,6 +53,12 @@ def hacer():
             (21.75,0),(22.36,2.1),(23.36,2.1),(23.65,1.65),(24.1,0),(25.08,1.15),(25.72,0),
             (26.78,0),(27.35,1.5),(27.51,1.5),(27.59,-.6),(28.04,0),(31.44,0),(31.76,1.1),(31.95,0)]
     v*=db(np.interp(np.arange(N)/F,*zip(*puntos)))
+    # Dar aire a las vocales de cierre que caen bajo los acentos de Spicy.
+    for a,b,c,d,g in [(9.205,9.314,9.360,9.422,4.25),
+                      (23.912,23.978,24.04,24.111,5.1),
+                      (25.490,25.578,25.63,25.72,3.75)]:
+        i,j=n(a),n(d)
+        v[i:j]*=db(np.interp(np.arange(i,j)/F,[a,b,c,d],[0,g,g,0]))
     r[:n(.122)]=0
     r[n(.122):]=fade(r[n(.122):],.019,.042)
     # Atenuar sólo los parciales del sonido de fondo de 7,97 a 8,29 s del DJI.
