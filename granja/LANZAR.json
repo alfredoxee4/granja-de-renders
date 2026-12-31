@@ -1,1 +1,1 @@
-{"trabajo": "granja/trabajos/dinos-e7/trabajo.json", "maquinas": 4, "oracle": 0.0, "etiqueta": "dinos-e7-mov1", "solo": "Dinos E7:31;Dinos E7:50;Dinos E7:54;Dinos E7:59;Dinos E7:68;Dinos E7:79;Dinos E7:90", "entrega": "cuadros", "rama_aparte": true, "hora": 1798688010}
+{"trabajo": "granja/trabajos/dinos-e8/trabajo.json", "maquinas": 4, "oracle": 0.0, "etiqueta": "dinos-e8-mov1", "solo": "Dinos E8:60;Dinos E8:172;Dinos E8:189;Dinos E8:323", "entrega": "cuadros", "rama_aparte": true, "hora": 1798688019}
