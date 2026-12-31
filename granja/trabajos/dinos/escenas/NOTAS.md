@@ -9,3 +9,7 @@ Las muestras son pruebas a 270 × 480, 8 muestras, con cuadros salteados y voz d
 ## E1 · 190 cuadros
 
 H 78 a 267, corte en H 268. Un ojo, la cola, el brinco y la pausa antes del choque de hocicos y la carrera. El reencuadre del plano completo en une_real sigue el plato a partir de H 85 y deja la boca fuera a tiempo para evitar la mueca y el posible chicle. La cámara regresa a su encuadre nativo. Usar el rugido de sonido, Bella solo hace el gesto en el original.
+
+## E3 y E8 · hechas en la nube por Claude
+
+Comparten congelador.py (nieve, bolsa con la etiqueta real en tex/bolsa.jpg, hielo, copos). E3 120 cuadros; E8 270: la sombra de la niña es una silueta detrás de la cámara. Astra no tiene que hacerlas.
