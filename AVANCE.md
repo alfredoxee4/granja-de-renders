@@ -17,3 +17,9 @@ Siguiente paso: Renderizar la voz con los desplazamientos de SONIDO.md, revisar 
 Guardada y escuchada voz.wav a 48 kHz. A se entiende entera. Conservé la terminación de "pollo", "proteína" y "quiere". Hay poco aire entre "proteína" e "Y ella" y ruido de la toma real bajo "apurado". Medidos y oídos los arranques de Spicy desde 2,393 y 11,890 s.
 
 Siguiente paso: Preparar los efectos secos, ajustar la música por banda y sacar la primera mezcla de 33,40 s. Después pulir las dos uniones mencionadas.
+
+## 18:18 MST
+
+Inspeccionadas las seis escenas para los golpes. Se pueden aislar crujido de huevo, vertido y fricción del rallador. La comprobación de memoria dio 18 % libre, así que no arrancó el proceso de extracción.
+
+Siguiente paso: Escribir el montaje de música y el limitador sin renderizar, repetir la comprobación y con más de 30 % extraer el audio y mezclar.
