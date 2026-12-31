@@ -1,0 +1,57 @@
+{
+ "trabajo": "dinos-e8",
+ "cuadros": 5,
+ "maquinas": 5,
+ "minutos_de_reloj": 3.9,
+ "minutos_en_una_sola": 14.7,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {},
+ "tabla": [
+  {
+   "maquina": "github_0",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 159.4,
+   "total_min": 2.7
+  },
+  {
+   "maquina": "github_1",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 229.5,
+   "total_min": 3.8
+  },
+  {
+   "maquina": "github_2",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 187.8,
+   "total_min": 3.1
+  },
+  {
+   "maquina": "github_3",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 138.4,
+   "total_min": 2.3
+  },
+  {
+   "maquina": "github_4",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 165.3,
+   "total_min": 2.8
+  }
+ ],
+ "escenas": {
+  "Dinos E8": "1,13,22,31,60"
+ }
+}
