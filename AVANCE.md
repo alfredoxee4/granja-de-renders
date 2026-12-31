@@ -155,3 +155,9 @@ Siguiente paso: Comprobar el estado del ayudante antes de la unión. Conservar e
 Nuevo encargo del 31 de diciembre. Se cancela la unión anterior. Confirmé la imagen con letras de 2030 cuadros. Localicé dos lecturas de "yo mismo" en la nota de voz de Alfredo y medí los límites de los sonidos de A. En la imagen nueva, la tarjeta aparece en 32,28 s y el movimiento de salida se acelera al final.
 
 Siguiente paso: Comparar el empalme de A y la frase de la nota de voz de Alfredo. Oír las opciones aisladas, en contexto, en mono y repetidas.
+
+## 21:10 MST
+
+Primer montaje de sonido de 1.624.000 muestras. Conservé "yo mis-" de A y completé la segunda m y la vocal con 112 ms de la nota de voz de Alfredo. Probé la palabra sola, la frase, la simulación de teléfono y el bucle. Aislé y comparé tres toques con la opción sin efecto. Se quitaron la voz de la cola y el grito. La primera mezcla mide -14,01 LUFS y -1,02 dBTP.
+
+Siguiente paso: Comprobar y afinar el corte de "amasar" y el movimiento que enlaza con el salto. Elegir el toque con la imagen, validar las pistas y unir con copia de video.
