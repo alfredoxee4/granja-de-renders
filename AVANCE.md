@@ -65,3 +65,9 @@ Siguiente paso: Revisar desde el cuadro 582, con atención al congelado y a la u
 Revisados los cuadros 582 a 965. Bips más fuertes en el video, buena duración y pausa limpia. El plato conserva su posición en el empalme de 11,75 s. Hay contornos repetidos en el barrido de la mano y el plato, 11,87 a 12,27 s.
 
 Siguiente paso: Comprobar el cambio de voz, labios y rótulos desde el cuadro 966 y el giro de la pasta hasta el pollo.
+
+## 18:52 MST
+
+Revisado hasta el cuadro 1541. Se adelanta el rótulo "bien rápido" en 18,37 s respecto a la voz, que dice todavía "almuerzo". Giro continuo desde 23,40 s. El golpe del pollo funciona en 23,60 s, hay que despejar la palabra.
+
+Siguiente paso: Ver desde el cuadro 1542 hasta 2003, comprobar el cambio de frase al volver a los guantes y el corte del grito.
