@@ -29,3 +29,9 @@ Siguiente paso: Escribir el montaje de música y el limitador sin renderizar, re
 Programados 38 efectos, los dos tramos de música y el limitador estéreo. La voz y la música tendrán una diferencia objetivo de 8,55 dB en 350–7000 Hz. Aún sin mezcla publicada.
 
 Siguiente paso: Extraer las fuentes de audio de las escenas de una en una, revisar sus transitorios y renderizar mezcla.wav cuando la memoria lo permita.
+
+## 18:35 MST
+
+Primera versión completa publicada en sonido/mezcla.wav. Están voz.wav, musica.wav y los 38 efectos. Medido en el WAV, -13,99 LUFS, -1,02 dBTP y música 8,17 y 8,31 dB bajo la voz. Claude ya puede montar con esta versión.
+
+Siguiente paso: Preparar en trabajo/sonido las escuchas de cada efecto aislado y revisarlas en el visor antes de revisar mezcla1 en ventanas de 3 a 5 s.
