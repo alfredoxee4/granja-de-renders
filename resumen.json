@@ -1,0 +1,33 @@
+{
+ "trabajo": "dinos-e2",
+ "cuadros": 2,
+ "maquinas": 2,
+ "minutos_de_reloj": 2.5,
+ "minutos_en_una_sola": 4.3,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {},
+ "tabla": [
+  {
+   "maquina": "github_0",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 107.8,
+   "total_min": 1.8
+  },
+  {
+   "maquina": "github_1",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 148.6,
+   "total_min": 2.5
+  }
+ ],
+ "escenas": {
+  "Dinos E2": "19,62"
+ }
+}
