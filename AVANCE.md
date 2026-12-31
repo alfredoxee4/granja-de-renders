@@ -83,3 +83,9 @@ Siguiente paso: Trabajar una copia en trabajo/sonido. Separar las frases de voz,
 Voz de prueba escuchada con especial atención a 8,43–9,43, 16,20–20,40 y 24,70–33,40. Acorté 170 ms de silencio antes de "Por eso" y dejé ese aire entre "proteína" e "Y ella". Última sílaba completa y sin mover la entrada de C. Atenuados sólo los parciales del ruido en el DJI. La prueba de Sound no pudo guardarse, así que se ajustan los sonidos de las escenas con código.
 
 Siguiente paso: Ajustar el timbre y los niveles de los efectos en la copia v2, mantener los golpes y llevar los bips a -14,73 dBFS. Oír cada efecto antes de la mezcla.
+
+## 19:00 MST
+
+Escuchadas las 39 piezas aisladas de la prueba. Los huevos ya suenan diferentes, el queso chisporrotea sin silbidos y los golpes siguen en sus tiempos. Queda un vaivén repetido en la cocina amplificada. Los dos brillos se oyen demasiado agudos y las gotas demasiado secas.
+
+Siguiente paso: Repetir el ambiente, los dos brillos y las cuatro gotas. Terminar la automatización de música, ajustar el limitador con los bips fijos y medir la candidata.
