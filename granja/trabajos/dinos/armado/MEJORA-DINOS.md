@@ -25,5 +25,5 @@ Un cuadro por escena en tamaño de teléfono, a una conversación NUEVA que no s
 ## Dónde trabajar
 - Escenas: `../escenas/eN.py`, `../blend/eN.blend`; modelos: `../dinolib.py`. Trabajo de la granja: `granja/trabajos/dinos-eN/`.
 - La MacBook Pro no dibuja: ahí solo piensas, escribes y miras. Las pruebas y el dibujo final van en las 40 máquinas: `granja/lanzar.sh dinos-eN ETIQUETA "Dinos EN:30;…" MAQUINAS` y `granja/recoger.sh ETIQUETA CARPETA` (antes pasa cada .blend por `granja/sombras_limpias.py`, como hace `codigo/lanza.sh`). Una etiqueta frenada no se vuelve a usar.
-- Final: etiquetas `dinos-e1-f`, `dinos-e2-f` … `dinos-e8-f`, todos los cuadros (1: 178, 2: 78, 3: 120, 4: 300, 5: 125, 6: 234, 7: 96, 8: 352). Las 1, 5, 6 y 7 con fondo transparente. Lanza cada una apenas pase la prueba, sin esperar a las demás.
+- Final: etiquetas `dinos-e1-f`, `dinos-e2-f` … `dinos-e8-f`, todos los cuadros (1: 190, 2: 78, 3: 120, 4: 300, 5: 125, 6: 234, 7: 96, 8: 352). Las 1, 5, 6 y 7 con fondo transparente. Lanza cada una apenas pase la prueba, sin esperar a las demás.
 - Al terminar escribe `dinos-listos.txt` con las etiquetas buenas y súbelo. Claude solo mira un cuadro de cada escena y arma la imagen en la nube; después sigues tú con `TERMINAR.md` sobre la imagen nueva (la de `imagen/` se reemplaza) y revisas el reel entero hasta que quede limpio.
