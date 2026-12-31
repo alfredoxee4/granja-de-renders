@@ -11,3 +11,12 @@ Claude puede quedarse sin uso hasta el sábado. Con esto lo cierras tú sola, de
 Datos: 4 borradores para la marca a más tardar el 12 de enero. Etiqueta @realgoodfoods ya puesta en el video (6,7–10,2 s). Portada, historia y caption los hace Estudio de Miniaturas, no tú.
 
 **Cambio de toma (31 dic, 02:35Z):** en 27,33–28,53 s ya no sale Bella (tenía algo turquesa en la boca, no pollo). Entra Alvin mordiendo un nugget de verdad: IMG_0211_dic25, cuadros 210 a 281; cierra la boca en el 264, que cae justo en el crujido de 28,23 s. El archivo `84_crujido_bella` sirve igual. Comprueba que calce y que el paso a la toma siguiente (también Alvin, ahora con salsa) se sienta como «se los comió uno por uno».
+
+## Astra arma TODO (Alfredo, 31 dic, 03:08Z: «Dale todo absolutamente todo a Astra 6.3 max, incluso las revisiones»)
+Claude ya no interviene. Cuando los dinosaurios pasen la prueba: baja los cuadros `dinos-eN-f`, une y arma la imagen nueva con `codigo/` y sigue los pasos 1 a 6. Para que los programas corran en la Pro, cambia `/root/w` por una carpeta de trabajo tuya con esto:
+- `mont/`: todo `codigo/` (incluye `sub_XX.png`, `titulo.png`, `marca.png`; no hay que rehacer letras). `sA/` y `sH/`: `cat mascaras.tgz.parte_* | tar xz`.
+- `A/%05d.jpg`: IMG_0216_dic25 a 1080×1920 desde el cuadro 384 (A1 = cuadro 384 contando desde 0), 768 cuadros. `H/%05d.jpg`: IMG_0215_dic25 completo desde el principio (comprueba contra la escena 1 de `imagen/`: Bella ruge en H 64 a 97).
+- `cg/pN/c_0001.png…`: cuadros de la granja (16 bits). `une.py 1`, `une.py 5`, `une.py 7` y `une6.py` los ponen sobre el video real; las 2, 3, 4 y 8 van directo a `cg/eN/0001.png…`. `plan.py` manda en tomas y tiempos; `arma.py SALIDA.mp4 1080 12` lo arma con letras.
+- Alternativa más simple: partir de `imagen/` (ya trae letras) y reemplazar solo los tramos 3D, volviendo a poner encima las letras.
+- En la Pro, montar con poca memoria y una tarea a la vez. Si falta fuerza, un trabajo de GitHub.
+Revisa los 2362 cuadros, corrige y repite hasta que quede limpio. Entrega: paso 6, y además la copia liviana en `entrega/`.
