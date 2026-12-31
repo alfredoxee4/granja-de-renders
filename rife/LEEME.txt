@@ -1,0 +1,2 @@
+RIFE 4.25 (hzwer, Practical-RIFE, licencia MIT). rife_pro.py es el programa que funcionó en la Mac: x5, de 24 a 120 cuadros, lee BT.601 y guarda BT.709.
+Para la nube: cambiar torch.device('mps') por 'cuda' o 'cpu' y la ruta R por esta carpeta (RIFE_v4.25), y quitar las dos variables PYTORCH_MPS. El modelo va en rife/RIFE_v4.25/train_log/flownet.pkl. Salida: cuadro n original = cuadro n x 5; 120 cuadros dan 596.
