@@ -23,3 +23,9 @@ Siguiente paso: Preparar los efectos secos, ajustar la música por banda y sacar
 Inspeccionadas las seis escenas para los golpes. Se pueden aislar crujido de huevo, vertido y fricción del rallador. La comprobación de memoria dio 18 % libre, así que no arrancó el proceso de extracción.
 
 Siguiente paso: Escribir el montaje de música y el limitador sin renderizar, repetir la comprobación y con más de 30 % extraer el audio y mezclar.
+
+## 18:26 MST
+
+Programados 38 efectos, los dos tramos de música y el limitador estéreo. La voz y la música tendrán una diferencia objetivo de 8,55 dB en 350–7000 Hz. Aún sin mezcla publicada.
+
+Siguiente paso: Extraer las fuentes de audio de las escenas de una en una, revisar sus transitorios y renderizar mezcla.wav cuando la memoria lo permita.
