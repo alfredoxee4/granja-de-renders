@@ -12,6 +12,9 @@ AQUI = Path(__file__).resolve().parent; sys.path[:0] = [str(AQUI), str(AQUI.pare
 from obrero import escribir, solo, vigilar_freno
 ap = argparse.ArgumentParser(); ap.add_argument('etiqueta'); ap.add_argument('pedazos'); ap.add_argument('--salida', default='fuera'); ap.add_argument('--espera', type=float, default=15, help='minutos sin nada nuevo'); ap.add_argument('--arranque', type=float, default=8, help='minutos para que alguna se reporte'); a = ap.parse_args()
 pedazos = json.loads(a.pedazos); faltan = set(range(len(pedazos))); total = len(faltan); perdidos = set(); salida = Path(a.salida); salida.mkdir(exist_ok=True); empece = ultimo = visto = time.time(); enlace = AQUI / 'deposito.txt'
+# LANZAR.json puede decir de que otra etiqueta son los pedazos («deposito»): asi se unen los que ya estan hechos sin volver a dibujarlos
+try: cuna = json.loads((AQUI.parent / 'LANZAR.json').read_text()).get('deposito') or a.etiqueta
+except (OSError, ValueError): cuna = a.etiqueta
 
 
 def vivas():
@@ -19,11 +22,11 @@ def vivas():
     def viva(v):
         try: return time.time() - json.loads(pedir(LEER + v))['t'] < 330
         except (TypeError, ValueError, KeyError): return False
-    with ThreadPoolExecutor(16) as h: return sum(h.map(viva, [v for v in nombres('vivas/') if v.count('/') == 1 or v.startswith(f'vivas/{a.etiqueta}/')]))
+    with ThreadPoolExecutor(16) as h: return sum(h.map(viva, [v for v in nombres('vivas/') if v.count('/') == 1 or v.startswith(f'vivas/{cuna}/')]))
 
 
 def traer(k):
-    b = pedir(LEER + f'{a.etiqueta}/hecho/{k:04d}.tar')
+    b = pedir(LEER + f'{cuna}/hecho/{k:04d}.tar')
     if isinstance(b, int): return False
     try:
         with tarfile.open(fileobj=io.BytesIO(b)) as t: t.extractall(salida, filter='data'); return True
@@ -36,7 +39,7 @@ if enlace.exists() and pedazos:
     vigilar_freno()
     while faltan - perdidos:
         try:
-            hay = nombres(a.etiqueta + '/'); de = lambda c: {int(n.rsplit('/', 1)[1][:4]) for n in hay if f'/{c}/' in n} & faltan; listos = sorted(de('hecho')); perdidos = de('error')
+            hay = nombres(cuna + '/'); de = lambda c: {int(n.rsplit('/', 1)[1][:4]) for n in hay if f'/{c}/' in n} & faltan; listos = sorted(de('hecho')); perdidos = de('error')
             with ThreadPoolExecutor(8) as h: nuevos = {k for k, bien in zip(listos, h.map(traer, listos)) if bien}
             if nuevos: faltan -= nuevos; ultimo = time.time(); decir(f'De Oracle han llegado {total - len(faltan)} de {total} pedazos' + (f'; {len(perdidos - nuevos)} no pudo hacerlos' if perdidos - nuevos else ''))
             if faltan - perdidos and time.time() - empece > a.arranque * 60 and time.time() - visto > 30:
