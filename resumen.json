@@ -1,0 +1,97 @@
+{
+ "trabajo": "dinos-e8",
+ "cuadros": 10,
+ "maquinas": 10,
+ "minutos_de_reloj": 4.3,
+ "minutos_en_una_sola": 30.6,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {},
+ "tabla": [
+  {
+   "maquina": "github_0",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 149.5,
+   "total_min": 2.5
+  },
+  {
+   "maquina": "github_1",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 123.8,
+   "total_min": 2.1
+  },
+  {
+   "maquina": "github_2",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 145.0,
+   "total_min": 2.4
+  },
+  {
+   "maquina": "github_3",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 214.3,
+   "total_min": 3.6
+  },
+  {
+   "maquina": "github_4",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 165.9,
+   "total_min": 2.8
+  },
+  {
+   "maquina": "github_5",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 245.9,
+   "total_min": 4.1
+  },
+  {
+   "maquina": "github_6",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 163.5,
+   "total_min": 2.7
+  },
+  {
+   "maquina": "github_7",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 203.2,
+   "total_min": 3.4
+  },
+  {
+   "maquina": "github_8",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 172.8,
+   "total_min": 2.9
+  },
+  {
+   "maquina": "github_9",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 254.1,
+   "total_min": 4.2
+  }
+ ],
+ "escenas": {
+  "Dinos E8": "6,22-23,34,53,100,153,181,222,350"
+ }
+}
