@@ -11,3 +11,9 @@ Siguiente paso: Escuchar los dos DJI y Video_267440, medir pausas, igualar el ti
 Comparados los dos DJI y Video_267440 en el visor. Hay resto de la frase anterior al entrar al DJI y voces en el ambiente. Comparadas las cuatro músicas permitidas. Elegida "Spicy" por su pulso y acentos de piano. Creadas utilidades de audio en codigo/base.py.
 
 Siguiente paso: Renderizar la voz con los desplazamientos de SONIDO.md, revisar las colas de B y C y medir los golpes de Spicy.
+
+## 18:15 MST
+
+Guardada y escuchada voz.wav a 48 kHz. A se entiende entera. Conservé la terminación de "pollo", "proteína" y "quiere". Hay poco aire entre "proteína" e "Y ella" y ruido de la toma real bajo "apurado". Medidos y oídos los arranques de Spicy desde 2,393 y 11,890 s.
+
+Siguiente paso: Preparar los efectos secos, ajustar la música por banda y sacar la primera mezcla de 33,40 s. Después pulir las dos uniones mencionadas.
