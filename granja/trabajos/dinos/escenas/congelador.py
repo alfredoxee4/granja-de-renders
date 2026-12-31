@@ -44,9 +44,9 @@ def curvas(i):
 def lin(i):
     for c in curvas(i):
         for q in c.keyframe_points:q.interpolation='LINEAR'
-def copos(sc,n,count,caja,viento,r=(.035,.10),seed=1,ancla=None):
+def copos(sc,n,count,caja,viento,r=(.035,.10),seed=1,ancla=None,nace=None):
     q=np.random.default_rng(seed);m=mat('Copo',(.93,.97,1.),.8,**{'Emission Color':(.75,.87,1,1),'Emission Strength':.35});bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1);b=bpy.context.object;me=b.data;me.materials.append(m);bpy.data.objects.remove(b)
-    A=np.array(caja,float);v=np.array(viento,float);T_=count/60
+    A=np.array(caja,float);v=np.array(viento,float);T_=(nace or count)/60
     for j in range(n):
         o=bpy.data.objects.new('Copo',me);sc.collection.objects.link(o);o.scale=(q.uniform(*r)*q.uniform(.7,1.3),)*3;vv=v*q.uniform(.6,1.35)+q.normal(0,2.2,3)*(1,1,.7);p=q.uniform(A[0],A[1])
         L=A[1]-A[0];p0=p-vv*T_/2*q.uniform(.2,1.8);o.visible_shadow=False
