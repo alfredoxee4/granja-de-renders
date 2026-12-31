@@ -71,3 +71,9 @@ Siguiente paso: Comprobar el cambio de voz, labios y rótulos desde el cuadro 96
 Revisado hasta el cuadro 1541. Se adelanta el rótulo "bien rápido" en 18,37 s respecto a la voz, que dice todavía "almuerzo". Giro continuo desde 23,40 s. El golpe del pollo funciona en 23,60 s, hay que despejar la palabra.
 
 Siguiente paso: Ver desde el cuadro 1542 hasta 2003, comprobar el cambio de frase al volver a los guantes y el corte del grito.
+
+## 18:54 MST
+
+Comprobados en Video Understanding los 2004 cuadros distintos de tiempo, del 0 al 2003, con sonido. "Proteína" necesita aire antes de "Y ella". El golpe final cae al llegar a la mesa y el texto "que le enseñe a amasar" sigue durante el grito hasta 32,38 s. Al corte de vuelta se ve todavía parte de la cara.
+
+Siguiente paso: Trabajar una copia en trabajo/sonido. Separar las frases de voz, corregir efectos, subir 7 dB los tres bips, escuchar los cambios y comparar antes de sustituir la entrega.
