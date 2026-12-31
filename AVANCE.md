@@ -53,3 +53,15 @@ Siguiente paso: Preparar sustituciones de efectos y editar los enlaces de voz en
 Primera impresión al ver y oír la versión 1 de principio a fin, antes de leer REVISION.md. Me quedaría por la torre de lasaña y la mentira de las tres horas. Los tres bips y la vuelta al microondas son el mejor chiste. Al ver a Alfredo enseñar la caja en 16,20 s pienso por primera vez en publicidad. La lámina tarda en girar y la segunda caja en 25,75 s con el dato de proteína es donde más fácil me perderían. El grito y la mirada me devuelven al chiste. A tamaño de móvil el inglés me cuesta leerlo. La harina del principio me parece adelantada al sonido. Ya conocía el audio porque lo mezclé.
 
 Siguiente paso: Leer REVISION.md y comprobar los 2004 cuadros de video_v1_con_sonido.mp4 con audio, incluidos los empalmes y las letras.
+
+## 18:47 MST
+
+Revisión de los cuadros 0 a 581 a 60 fps con sonido. El rodillo cruza bajo el título alrededor de 2,53–2,73 s y sale antes del golpe. La harina abre antes del impacto sonoro. El queso tapa un poco "dedo". El rótulo sale al empezar el primer bip.
+
+Siguiente paso: Revisar desde el cuadro 582, con atención al congelado y a la unión entre toma animada, mesa real y microondas.
+
+## 18:49 MST
+
+Revisados los cuadros 582 a 965. Bips más fuertes en el video, buena duración y pausa limpia. El plato conserva su posición en el empalme de 11,75 s. Hay contornos repetidos en el barrido de la mano y el plato, 11,87 a 12,27 s.
+
+Siguiente paso: Comprobar el cambio de voz, labios y rótulos desde el cuadro 966 y el giro de la pasta hasta el pollo.
