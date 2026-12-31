@@ -1,7 +1,6 @@
 """Mezcla sin bombeo. Los WAV de voz, música y efectos están impresos al nivel final."""
 from base import *
 import json
-from scipy.ndimage import maximum_filter1d
 import voz,efectos
 cortes=[(0.,9.65,2.393),(12.35,31.95,11.890)]
 def banda(x):
@@ -17,13 +16,19 @@ def cancion(v):
         y=read(p,s,s+j-i,False)
         y=filt(y,40,'highpass')
         y-=.44*S.sosfiltfilt(S.butter(2,255,fs=F,output='sos'),y,axis=0)
-        # Dos texturas musicales. Transición larga hasta los metales, sin puerta de voz.
+        # Abrir espacio a las consonantes cuando entran los metales.
         if i>0:
-            t=np.arange(len(y))/F
-            y*=db(np.interp(t,[0,6.8,8.6,9.52,11.2,13,19.6],[0,0,-1.2,-2.7,-3.5,-3.2,-3.2]))[:,None]
+            t=i+np.arange(len(y))/F
+            medios=S.sosfiltfilt(S.butter(2,[795,3660],'bandpass',fs=F,output='sos'),y,axis=0)
+            w=np.interp(t,[20.00,21.64,23.55,24.55,27.62,29.2,31.95],
+                          [0,.21,.36,.24,.31,.2,.18])
+            y-=medios*w[:,None]
+            y*=db(np.interp(t,[12.35,18.92,20.6,21.85,22.68,23.7,24.6,26.3,27.55,29.55,31.95],
+                                [0,0,-1,-3.4,-4.6,-4.45,-3.6,-3.6,-4.0,-3.25,-3.6]))[:,None]
+            del medios
         paste(m,fade(y,.001,.004),i)
     for (i,j,_),d in zip(cortes,diferencia(v,m)):
-        m[n(i):n(j)]*=db(d-8.55)
+        m[n(i):n(j)]*=db(d-8.72)
     return m
 def medidor(x):
     sf.write(W/'medir.wav',x,F,'FLOAT')
@@ -37,19 +42,22 @@ def limitar(x):
     meter=pyln.Meter(F)
     g=-14-meter.integrated_loudness(x)
     ceiling=-1.17
-    for iteration in range(4):
+    for iteration in range(5):
         red=np.maximum(level(env)+g-ceiling,0.)
         red=np.maximum(smooth(red,n(.006)),smooth(maximum(red,n(.048)),n(.047))*.76)
         mult=db(g-red)[:,None]
+        # Las tres señales están ya a nivel final, +7,00 dB con respecto a v1.
+        # En este intervalo no hay voz, música ni otro efecto.
+        mult[n(9.65):n(11.05)]=1
         z=x*mult
         if iteration==0:
             g+=-14-meter.integrated_loudness(z)
             continue
         l,tp,lra=medidor(z)
         print('EBU',l,tp,lra,'máx. reducción',round(np.max(red),2))
-        if abs(l+14)<.035 and -1.06<=tp<=-1.00: break
+        if abs(l+14)<.015 and -1.04<=tp<=-1.00: break
         g+=-14-l
-        ceiling+=-1.024-tp
+        ceiling+=-1.015-tp
     assert peak(z)<1
     return mult
 def hacer(version):
@@ -72,12 +80,12 @@ def hacer(version):
         save(E/(nombre+'.wav'),x)
         lista.append([nombre,t,round(len(x)/F,6),round(float(level(peak(x))),2)])
     save(D/'mezcla.wav',z)
-    print('Publicada',D/'mezcla.wav')
+    print('Candidata',D/'mezcla.wav')
     print('Voz menos música',diferencia(v,m))
     stats={'cortes':cortes,'diferencia':diferencia(v,m),'efectos':lista,'EBU':medidor(read(D/'mezcla.wav',mono=False))}
-    (Path(__file__).with_name('niveles.json')).write_text(json.dumps(stats,indent=2,ensure_ascii=False)+'\n')
+    (D/'niveles.json').write_text(json.dumps(stats,indent=2,ensure_ascii=False)+'\n')
     print('Final',stats['EBU'])
     preview('mezcla'+version,z)
 if __name__=='__main__':
     import sys
-    hacer(sys.argv[1] if len(sys.argv)>1 else '1')
+    hacer(sys.argv[1] if len(sys.argv)>1 else '2')

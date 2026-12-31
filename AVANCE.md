@@ -89,3 +89,15 @@ Siguiente paso: Ajustar el timbre y los niveles de los efectos en la copia v2, m
 Escuchadas las 39 piezas aisladas de la prueba. Los huevos ya suenan diferentes, el queso chisporrotea sin silbidos y los golpes siguen en sus tiempos. Queda un vaivén repetido en la cocina amplificada. Los dos brillos se oyen demasiado agudos y las gotas demasiado secas.
 
 Siguiente paso: Repetir el ambiente, los dos brillos y las cuatro gotas. Terminar la automatización de música, ajustar el limitador con los bips fijos y medir la candidata.
+
+## 19:02 MST
+
+Repetidos y escuchados otra vez los dos brillos, el ambiente y las gotas. Lista la candidata v2 en trabajo/sonido. La lectura de loudnorm en el WAV da -14,01 LUFS, -1,01 dBTP, margen voz-música de 8,35 y 8,47 dB. Bips fuera de la ganancia global.
+
+Siguiente paso: Verificar suma, formato, bips y silencios. Oír de nuevo las pistas aisladas y la mezcla estéreo por ventanas, contrastar con la versión 1 y confirmar en mono y bucle.
+
+## 19:04 MST
+
+Verificados 39 efectos, tres WAV de 1.603.200 muestras y silencios. Picos de los bips -14,73 dBFS, +7,00 dB redondeados. Oídas la candidata y la referencia de móvil en nueve ventanas cada una y la vuelta en bucle. Claras las dos frases en 27,55 s. El piano y el chisporroteo rozan el final de "dedo" y un metal tapa la salida de "pollo" en la prueba de teléfono.
+
+Siguiente paso: Ajustar la competencia en 0,03–0,15, 9,26–9,43, 23,75–24,05 y 25,40–25,72 s. Volver a escuchar y publicar únicamente si se distingue mejor cada término.
