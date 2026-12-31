@@ -77,3 +77,9 @@ Siguiente paso: Ver desde el cuadro 1542 hasta 2003, comprobar el cambio de fras
 Comprobados en Video Understanding los 2004 cuadros distintos de tiempo, del 0 al 2003, con sonido. "Proteína" necesita aire antes de "Y ella". El golpe final cae al llegar a la mesa y el texto "que le enseñe a amasar" sigue durante el grito hasta 32,38 s. Al corte de vuelta se ve todavía parte de la cara.
 
 Siguiente paso: Trabajar una copia en trabajo/sonido. Separar las frases de voz, corregir efectos, subir 7 dB los tres bips, escuchar los cambios y comparar antes de sustituir la entrega.
+
+## 18:57 MST
+
+Voz de prueba escuchada con especial atención a 8,43–9,43, 16,20–20,40 y 24,70–33,40. Acorté 170 ms de silencio antes de "Por eso" y dejé ese aire entre "proteína" e "Y ella". Última sílaba completa y sin mover la entrada de C. Atenuados sólo los parciales del ruido en el DJI. La prueba de Sound no pudo guardarse, así que se ajustan los sonidos de las escenas con código.
+
+Siguiente paso: Ajustar el timbre y los niveles de los efectos en la copia v2, mantener los golpes y llevar los bips a -14,73 dBFS. Oír cada efecto antes de la mezcla.

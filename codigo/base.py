@@ -8,7 +8,8 @@ from pathlib import Path
 import pyloudnorm as pyln
 P=Path(__file__).resolve().parents[2]
 W=P/'trabajo/sonido'
-D=P/'entrega/sonido'
+# Se evalúa la candidata antes de sustituir la entrega que ya usa montaje.
+D=W/'v2'
 E=D/'efectos'
 for d in [W,D,E]: d.mkdir(parents=True,exist_ok=True)
 F=48000

@@ -18,11 +18,20 @@ def nivel(x,L):
     env=np.sqrt(np.maximum(smooth(y*y,n(.035)),1e-14))
     y*=db(-.42*smooth(np.maximum(level(env)+17,0),n(.065)))
     return y*db(L-meter.integrated_loudness(y))
+def perspectiva(x):
+    # Reflexiones muy tempranas y débiles. No se abre o cierra ninguna puerta.
+    voz=x.copy()
+    pared=filt(x,[210,5900])
+    for retardo,ganancia in [(.0073,.038),(.0117,-.027),(.021,.029),(.0274,.015)]:
+        paste(voz,pared*ganancia,retardo)
+    return voz
 def hacer():
     A,B,C=[filt(read(P/'voz'/(k+'.wav')),72,'highpass') for k in 'ABC']
     r=filt(read(clip('DJI_143948'),4.6,8.86),87,'highpass')
     gr=filt(read(clip('DJI_143928'),8.17,9.62),100,'highpass')
-    gr[:n(.118)]=filt(gr[:n(.118)],610,'highpass')
+    # En el comienzo del grito hay una fracción de palabra de la toma original.
+    p=np.clip((np.arange(len(gr))/F-.085)/.092,0,1)
+    gr=gr*p+filt(gr,665,'highpass')*(1-p)
     delta=color(r[n(.06):n(4.22)])-color(np.r_[A,B,C])
     delta-=np.mean(delta[2:-2])
     delta=np.clip(smooth(delta,3)*.58,-3.8,3.8)
@@ -30,29 +39,30 @@ def hacer():
     # Los márgenes protegen fonemas que continúan más allá de palabras.json.
     v=np.zeros(N)
     for src,partes in [(A,[(.25,len(A)/F,-.25)]),
-        (B,[(.20,2.70,12.10),(4.883,6.16,10.016),(6.20,9.965,14.20),(10.06,13.62,14.05)]),
-        (C,[(.20,2.36,27.35),(2.565,3.92,27.25),(4.15,4.95,27.)])]:
-        x=nivel(eq(src,delta),-21)
+        # Solo se acorta el hueco de B tras el segundo "pollo". Esos 170 ms
+        # pasan al final de "proteína" para mantener "Y ella" en su sitio.
+        (B,[(.20,2.70,12.10),(4.883,6.16,10.016),(6.20,9.965,14.20),
+            (10.06,11.765,14.05),(11.935,13.655,13.88)]),
+        (C,[(.20,2.36,27.35),(2.565,4.016,27.25),(4.15,4.95,27.)])]:
+        x=nivel(perspectiva(eq(src,delta)),-21)
         for a,b,off in partes:
             y=fade(x[n(a):n(b)],.005,.017)
             paste(v,y,a+off)
-    r[:n(.108)]=0
-    r[n(.108):]=fade(r[n(.108):],.026,.034)
-    paste(v,nivel(eq(r,-delta*.29),-21.2),16.14)
+    # Apoyo de palabras débiles, no de pausas ni de respiraciones.
+    puntos=[(0,1.1),(.33,.5),(.58,0),(8.30,0),(8.95,.7),(9.17,1.8),(9.5,1.8),(9.65,0),
+            (21.75,0),(22.36,2.1),(23.36,2.1),(23.65,1.65),(24.1,0),(25.08,1.15),(25.72,0),
+            (26.78,0),(27.35,1.5),(27.51,1.5),(27.59,-.6),(28.04,0),(31.44,0),(31.76,1.1),(31.95,0)]
+    v*=db(np.interp(np.arange(N)/F,*zip(*puntos)))
+    r[:n(.122)]=0
+    r[n(.122):]=fade(r[n(.122):],.019,.042)
+    # Atenuar sólo los parciales del sonido de fondo de 7,97 a 8,29 s del DJI.
+    fondo=r.copy()
+    for centro in (345,688,1038,1377,1722):
+        b,a=S.iirnotch(centro,centro/42,fs=F)
+        fondo=S.filtfilt(b,a,fondo)
+    w=np.interp(np.arange(len(r))/F+4.6,[7.78,7.98,8.29,8.47],[0,.55,.55,0])
+    r+=(fondo-r)*w
+    paste(v,nivel(eq(r,-delta*.43),-21.25),16.14)
     paste(v,fade(nivel(gr,-23.4),.009,.038),31.95)
     return stereo(v)
-if __name__=='__main__':
-    v=hacer()
-    save(D/'voz.wav',v)
-    preview('voz1',v)
-    for s,edges in [('B',[(9.7,10.26),(13.47,13.79)]),('C',[(3.67,4.15)])]:
-        x=read(P/'voz'/(s+'.wav'))
-        for a,b in edges: print(s,a,'20ms',*[round(level(rms(x[i:i+960]))) for i in range(n(a),n(b),960)])
-    x=read(P/'material/musica/Spicy.mp4',mono=False)
-    sf.write(W/'spicy.wav',x,F,'FLOAT')
-    preview('spicy',x)
-    for band in [[45,150],[1500,7200]]:
-        y=filt(x.mean(1),band)
-        e=np.mean(y[:len(y)//480*480].reshape(-1,480)**2,axis=1)
-        p=S.find_peaks(e,distance=28,prominence=e.max()*.065)[0]
-        print(band,[(i/100,round(level(np.sqrt(e[i])))) for i in p[:85]])
+if __name__=='__main__': preview('voz2',hacer())

@@ -25,9 +25,12 @@ def metal(d,root,q=1):
     return sum(a*np.sin(2*np.pi*f*root*t+p)*np.exp(-t*l/q) for f,a,l,p in
       [(1,.72,24,.1),(1.48,.36,14,.4),(2.71,.48,25,.25),(3.9,.29,38,.02),(4.02,.33,32,.3),(5.66,.17,40,0),(7.6,.12,57,.05)])
 def burbuja(f=420,d=.075):
+    # Una gota de salsa espesa se amortigua mucho antes que una de agua.
     t=time(d)
-    z=seno(f*(1+.76*(1-np.exp(-t*57))))*np.exp(-t*79)
-    return (z+.45*ruido(d,500,3100)*np.exp(-t*123))*np.minimum(1,t/.0018)
+    z=seno(f*(1+.22*(1-np.exp(-t*114))))*np.exp(-t*143)
+    a=ruido(d,f*.74,f*2.20)*np.exp(-t*86)
+    b=ruido(d,880,4340)*np.exp(-t*161)
+    return (.45*z+1.75*a+.92*b)*np.minimum(1,t/.00085)
 def migas(d,num,lo=1300,hi=8400):
     y=np.zeros(n(d))
     base=ruido(d+.04,lo,hi)
@@ -43,14 +46,25 @@ def rebanada(k,a,b,vel=1,rev=False):
     x=np.interp(np.arange(0,len(x)-1,vel),np.arange(len(x)),x)
     return fade(filt(x,[88,12600]),.0015,.012)
 def cocina():
-    x=fuentes[0]
+    # Sólo el aire real de Video_267440. Encadenar trozos de tomas tranquilas
+    # con fundidos de potencia constante. No copiar gritos, golpes ni risas.
+    x=filt(fuentes[0],[116,2450])
+    partes=[(.467,.854),(1.82,2.264),(6.57,7.22),(9.927,10.319)]
     y=np.zeros(n(3.9))
     pos=0
-    for a,b in [(.43,.86),(1.68,2.27),(6.45,7.28),(9.64,10.29),(6.55,7.33),(1.72,2.22),(.45,.88),(9.67,10.29),(6.41,7.32)]:
-        z=filt(x[n(a):n(b)],[105,4800])
-        paste(y,fade(z,.09,.09)/rms(z),pos)
-        pos+=b-a-.09
-    return fade(y,.06,.25)
+    for j in [0,2,1,3,2,0,1,2,3,1,0,3,2,0,1]:
+        a,b=partes[j]
+        z=x[n(a+rng.uniform(0,.052)):n(b-rng.uniform(0,.05))].copy()
+        if pos>1.4 and j in (0,1,2): z=z[::-1]
+        z=z/max(1e-8,rms(z))
+        k=n(.115)
+        w=np.sin(np.linspace(0,np.pi/2,k))
+        z[:k]*=w
+        z[-k:]*=w[::-1]
+        paste(y,z,pos)
+        pos+=(len(z)-k)/F
+        if pos>3.9: break
+    return fade(y,.05,.23)
 def micro():
     # Piezoeléctrico a frecuencia fija, armónicos contenidos y resonancia corta de la carcasa.
     t=time(.28)
@@ -64,24 +78,37 @@ def cinta(origen):
     d=1.25
     t=time(d)
     v=t/d
-    motor=seno(211+889*v**1.48+14*np.sin(v*42)+3*np.sin(t*127))
-    rueda=seno(397+1720*v**1.43+20*np.sin(v*42))
+    rpm=9+44*(1-np.exp(-2.1*v))
+    motor=seno(161+477*(1-np.exp(-3.1*v))+8*seno(rpm))
+    rueda=seno(488+1640*v**1.26+45*seno(rpm*1.26))
     r=origen[::-1]
     p=np.cumsum(1.5+8.4*v**1.65)
     s=np.interp(p/p[-1]*(len(r)-1),np.arange(len(r)),r)
     s=norm(filt(s,[370,7800]))
-    roces=ruido(d,460,6000)*(.5+.25*seno(10+37*v))
-    x=np.tanh(3.4*s)+.24*motor+.12*rueda+.72*roces
-    return capas(d,(0,.44,golpe(317,.064)),(0,1,fade(x,.028,.049)),(1.206,.62,golpe(310,.044)))
+    roces=ruido(d,460,5250)*(.48+.25*seno(rpm))
+    cabeza=ruido(d,1000,3500)*np.maximum(0,seno(.76*rpm))**5
+    x=np.tanh(3*s)+.109*motor+.048*rueda+.71*roces+.32*cabeza
+    return capas(d,(0,.52,golpe(317,.064)),(0,1,fade(x,.022,.073)),
+        (1.19,.28,metal(.06,581,.28)),(1.201,.86,golpe(310,.049)))
 def brillo():
     t=time(.48)
-    x=(np.sin(2*np.pi*1313*t)*.67+np.sin(2*np.pi*1971*t)*.39+np.sin(2*np.pi*3267*t)*.13)
-    return fade(x*np.exp(-t*10),.004,.013)
+    x=np.zeros(len(t))
+    for f,s,g in [(1321,0,.72),(1968,.021,.42),(2631,.05,.23),(3917,.06,.12)]:
+        a=np.maximum(0,t-s)
+        x+=g*np.sin(2*np.pi*f*a)*(1-np.exp(-a*106))*np.exp(-a*12)
+    return fade(x+.21*aire(.48,2400,5800,.17),.007,.041)
 def queso(d):
-    y=capas(d,(0,.32,rebanada(5,2.34,4.95,1.11)),(0,.28,migas(d,int(240*d))),(0,.11,ruido(d,3200,10200)))
-    for s in rng.uniform(0,d,int(32*d)):
-        paste(y,burbuja(rng.uniform(590,1830),.03)*rng.uniform(.03,.19),s)
-    return fade(y,.012,.006)
+    # Crujido de la costra y hervor irregular. Nada de osciladores en el hervido.
+    s=2.47 if d<1 else 2.8
+    fondo=rebanada(5,s,4.99,.94)
+    y=capas(d,(0,.76,fondo),(0,.48,rebanada(6,2.53,4.98,.89)),
+            (0,.34,migas(d,int(96*d),1600,7300)),(0,.10,ruido(d,2500,8700)))
+    for pos in rng.uniform(0,d,int(17*d)):
+        dt=rng.uniform(.012,.055)
+        f=rng.uniform(640,1490)
+        a=ruido(dt,f*.49,1.52*f)*np.exp(-time(dt)*5.4/dt)
+        paste(y,fade(a,.00047,.0014)*rng.uniform(.32,1.23),pos)
+    return fade(y,.021,.004)
 def crear():
     global fuentes,rng
     rng=np.random.default_rng(62711)
