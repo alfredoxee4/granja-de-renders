@@ -31,7 +31,7 @@ export const Titulo: React.FC<{y: number; fin: number; desde?: number}> = ({y, f
             </svg>
           </span>
         </div>
-        <div style={{...letra(22, 500), color: GRIS, letterSpacing: '-0.005em', marginTop: 6}}>I told my wife I cooked for 3 hours</div>
+        <div style={{...letra(25, 520), color: GRIS, letterSpacing: '-0.005em', marginTop: 6}}>I told my wife I cooked for 3 hours</div>
         <Emoji c="1f92b" t={64} style={{position: 'absolute', right: -28, top: -36, filter: 'drop-shadow(0 4px 9px rgba(20,12,6,.28))', transform: `rotate(${10 + 60 * pena}deg) scale(${1 + pena})`}} />
       </div>
     </div>

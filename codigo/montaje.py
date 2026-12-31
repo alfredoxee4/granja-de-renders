@@ -72,12 +72,15 @@ def barrido(fn,a,b,paso,maxn=9):
     n=int(min(maxn,max(1,round(abs(b-a)/paso)))); return prom([fn(a+(b-a)*(i+.5)/n) for i in range(n)])
 # tramos con camara real: (ini, fin, clip, seg0, velocidad)
 REAL=[(12.30,14.80,'Video_267440',1.82,1.0),(14.80,16.20,'Video_267440',4.32,1.65),(16.20,20.40,'DJI_143948',4.66,1.0),
- (25.75,27.55,'DJI_143948',8.9,.95),(31.95,33.40,'DJI_143928',8.17,1.0)]
+ (25.75,27.55,'DJI_143948',8.9,.95)]
 S6=Pch([20.4,21.6,23.36,23.46,23.62,23.8,25.75],[0,11,26,29,42,48,84])
 S5=Pch([27.55,29.75],[70,119]); S2=Pch([31.10,31.40,31.72,31.95],[22,31,41,52])
 clips={}
+def final(k):   # DJI_143928 desde el cuadro 506: se queda pensando a media velocidad y luego se va
+    return cv2.imread(f'{R}f120/8_fin/{k:04d}.jpg') if k<=84 else cv2.imread(f'{R}real/DJI_143928/{min(548+k-84,577):05d}.jpg')
 def cuadro(n):
     t=n/FPS; d=.5/FPS
+    if n>=1917: return final(n-1917)
     if t<CONG[0]-1e-6:
         a,b=float(pos(t)),float(pos(min(t+d,CONG[0]))); return arriba(barrido(continua,a,b,.34),DYt(t),min(int(a//119)+1,5))
     if t<CONG[1]-1e-6: return continua(P(5,88))
@@ -85,7 +88,7 @@ def cuadro(n):
         g=lambda x: P(5,88)*(1-suave(min(max((x-REB3D[0])/(REB3D[1]-REB3D[0]),0),1))); return barrido(continua,g(t),g(t+1/FPS),2.0)
     if t<REBR[1]-1e-6:
         c=clips.setdefault('r',Clip('Video_267440')); g=lambda x:12.50-(12.50-1.82)*((min(x,REBR[1])-REBR[0])/(REBR[1]-REBR[0]))**1.15
-        return lupa(barrido(c.en,g(t+1/FPS),g(t),.06,7),zmicro(g(t)),.5,1)
+        return lupa(barrido(c.en,g(t)+.3*(g(t+1/FPS)-g(t)),g(t),1/60,8),zmicro(g(t)),.5,1)
     for a,b,c,s,v in REAL:
         if a-1e-6<=t<b-1e-6:
             q=s+(t-a)*v; im=clips.setdefault(c+str(a),Clip(c)).en(q); return lupa(limpia_techo(im) if q<4.7 else im,zmicro(q),.5,1) if c=='Video_267440' else im
@@ -97,7 +100,7 @@ def cuadro(n):
     return barrido(lambda f:escena(2,f),float(S2(t)),float(S2(min(t+d,31.95))),.34)
 def serio(x):   # DJI_143928, 0 a 0,70 s, boca cerrada, a media velocidad (cuadros a 120)
     return cv2.imread(f'{R}f120/7_serio/{int(round(x*82)):04d}.jpg')
-FIN=2004
+FIN=2030
 if __name__=='__main__':
     a,b=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)>3 else (0,FIN)
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','60','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','12','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',sys.argv[1]],stdin=subprocess.PIPE)

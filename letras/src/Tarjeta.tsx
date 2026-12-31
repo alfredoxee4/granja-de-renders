@@ -7,7 +7,7 @@ import {GEIST, mez, resorte, s5, tr} from './util';
 export const CLARO = '#FFFCF7';
 export const NEGRO = '#1C1714';
 export const FUEGO = '#F25A00';
-export const GRIS = '#75695F';
+export const GRIS = '#54493F';
 export const SOMBRA_T = '0 2px 6px rgba(20,12,6,.18), 0 12px 34px rgba(20,12,6,.26)';
 const PESO = 720;
 const AIRE = -0.02;
@@ -55,7 +55,7 @@ export const Tarjeta: React.FC<Frase & {f: number; fin?: number}> = ({f, fin = 9
             </div>
           );
         })}
-        {en ? <div style={{...letra(t * 0.56, 500), color: GRIS, letterSpacing: '-0.005em', marginTop: t * 0.05}}>{en}</div> : null}
+        {en ? <div style={{...letra(t * 0.64, 520), color: GRIS, letterSpacing: '-0.005em', marginTop: t * 0.05}}>{en}</div> : null}
       </div>
     </En>
   );
