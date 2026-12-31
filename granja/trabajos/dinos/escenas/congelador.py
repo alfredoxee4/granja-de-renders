@@ -26,13 +26,16 @@ def bolsa(sc,loc,yaw=0,roll=0,tilt=8,w=23.):
     rg=N.new('ShaderNodeMapRange');rg.inputs['From Min'].default_value=.33;rg.inputs['From Max'].default_value=.52;rg.inputs['To Max'].default_value=.86;nt.links.new(mr.outputs[0],rg.inputs[0])
     x=N.new('ShaderNodeMix');x.data_type='RGBA';nt.links.new(rg.outputs[0],x.inputs[0]);nt.links.new(t.outputs[0],x.inputs[6]);x.inputs[7].default_value=(.82,.90,.98,1);nt.links.new(x.outputs[2],N['Principled BSDF'].inputs['Base Color'])
     o.rotation_euler=(rad(-tilt),rad(roll),rad(yaw));o.location=loc;put(o,m);return o
-def niebla(sc,y,z,op,col,vel,n,count,esc=.05,w=120,h=44):
+def niebla(sc,y,z,op,col,vel,n,count,esc=.05,w=120,h=44,sube=0):
     m=bpy.data.materials.new('Niebla');m.use_nodes=True;nt=m.node_tree;N=nt.nodes;N.clear();a=N.new('ShaderNodeOutputMaterial');mx=N.new('ShaderNodeMixShader');tr=N.new('ShaderNodeBsdfTransparent');em=N.new('ShaderNodeEmission');em.inputs[0].default_value=(*col,1)
     ns=N.new('ShaderNodeTexNoise');ns.inputs['Scale'].default_value=esc;ns.inputs['Detail'].default_value=4;mp=N.new('ShaderNodeMapping');co=N.new('ShaderNodeTexCoord');sp=N.new('ShaderNodeSeparateXYZ')
     nt.links.new(co.outputs['Object'],mp.inputs[0]);nt.links.new(mp.outputs[0],ns.inputs[0]);r=N.new('ShaderNodeMapRange');r.inputs['From Min'].default_value=.36;r.inputs['From Max'].default_value=.72;r.inputs['To Max'].default_value=op;nt.links.new(ns.outputs[0],r.inputs[0])
     nt.links.new(co.outputs['Object'],sp.inputs[0]);g=N.new('ShaderNodeMapRange');g.interpolation_type='SMOOTHSTEP';g.inputs['From Min'].default_value=h*.42;g.inputs['From Max'].default_value=-h*.3;nt.links.new(sp.outputs[1],g.inputs[0])
-    k_=N.new('ShaderNodeMath');k_.operation='MULTIPLY';nt.links.new(r.outputs[0],k_.inputs[0]);nt.links.new(g.outputs[0],k_.inputs[1]);nt.links.new(k_.outputs[0],mx.inputs[0]);nt.links.new(tr.outputs[0],mx.inputs[1]);nt.links.new(em.outputs[0],mx.inputs[2]);nt.links.new(mx.outputs[0],a.inputs[0])
-    for f in (1,count):mp.inputs['Location'].default_value=(n*9+vel*f/60,0,n*3+f*.004);mp.inputs['Location'].keyframe_insert('default_value',frame=f)
+    k_=N.new('ShaderNodeMath');k_.operation='MULTIPLY';nt.links.new(r.outputs[0],k_.inputs[0]);nt.links.new(g.outputs[0],k_.inputs[1]);
+    if sube:                              # vapor: se desvanece también abajo, para que no se vea dónde toca el piso
+        g2=N.new('ShaderNodeMapRange');g2.interpolation_type='SMOOTHSTEP';g2.inputs['From Min'].default_value=-h*.36;g2.inputs['From Max'].default_value=-h*.05;nt.links.new(sp.outputs[1],g2.inputs[0]);k2=N.new('ShaderNodeMath');k2.operation='MULTIPLY';nt.links.new(k_.outputs[0],k2.inputs[0]);nt.links.new(g2.outputs[0],k2.inputs[1]);k_=k2
+    nt.links.new(k_.outputs[0],mx.inputs[0]);nt.links.new(tr.outputs[0],mx.inputs[1]);nt.links.new(em.outputs[0],mx.inputs[2]);nt.links.new(mx.outputs[0],a.inputs[0])
+    for f in (1,count):mp.inputs['Location'].default_value=(n*9+vel*f/60,-sube*f/60,n*3+f*.004);mp.inputs['Location'].keyframe_insert('default_value',frame=f)
     lin(nt)
     bpy.ops.mesh.primitive_plane_add(size=1,location=(0,y,z),rotation=(pi/2,0,0));o=bpy.context.object;o.name='Niebla';o.data.transform(Matrix.Diagonal((w,h,1,1)));o.visible_shadow=False;o.visible_diffuse=False;o.visible_glossy=False;return put(o,m)
 def curvas(i):
