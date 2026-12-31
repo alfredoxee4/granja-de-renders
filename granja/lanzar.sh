@@ -12,11 +12,13 @@ import json, os, sys, time
 trabajo, etiqueta, solo, maquinas, entrega, oracle = sys.argv[1:]
 json.load(open(trabajo))
 # La hora hace que cada lanzamiento sea un cambio, aunque se repita igual
-open('granja/LANZAR.json', 'w').write(json.dumps(dict(trabajo=trabajo, maquinas=int(maquinas), oracle=float(oracle), etiqueta=etiqueta, solo=solo, entrega=entrega, rama_aparte=True, hora=int(time.time()), **({'deposito': os.environ['DEPOSITO']} if os.environ.get('DEPOSITO') else {})), ensure_ascii=False) + '\n')
+open('granja/LANZAR.json', 'w').write(json.dumps(dict(trabajo=trabajo, maquinas=int(maquinas), oracle=float(oracle), etiqueta=etiqueta, solo=solo, entrega=entrega, rama_aparte=True, hora=int(time.time())), ensure_ascii=False) + '\n')
+if os.environ.get('DEPOSITO'):
+    p = 'granja/oracle/prestados.json'; d = json.load(open(p)) if os.path.exists(p) else {}; d[etiqueta] = os.environ['DEPOSITO']; json.dump(d, open(p, 'w'), indent=0)
 PY
 python3 granja/plan.py > /dev/null
 if git ls-remote --exit-code origin "refs/heads/parar/$ETIQUETA" > /dev/null; then echo "La etiqueta $ETIQUETA esta frenada: usa otra"; exit 1; fi
-git add granja/LANZAR.json "granja/trabajos/$NOMBRE"
+git add granja/LANZAR.json "granja/trabajos/$NOMBRE"; [ -z "${DEPOSITO:-}" ] || git add granja/oracle/prestados.json
 git commit -q -m "Render: $NOMBRE ($ETIQUETA)" ${COAUTOR:+-m "$COAUTOR"}
 # Si otro hilo lanzo algo en este momento, este lanzamiento queda encima del suyo: los dos se hacen
 for I in 1 2 3 4 5; do git push -q origin HEAD:main 2> /dev/null && break; [ "$I" = 5 ] && { echo "No se pudo subir a GitHub"; exit 1; }; git pull -q --rebase --autostash -X theirs origin main; done

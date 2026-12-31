@@ -12,8 +12,8 @@ AQUI = Path(__file__).resolve().parent; sys.path[:0] = [str(AQUI), str(AQUI.pare
 from obrero import escribir, solo, vigilar_freno
 ap = argparse.ArgumentParser(); ap.add_argument('etiqueta'); ap.add_argument('pedazos'); ap.add_argument('--salida', default='fuera'); ap.add_argument('--espera', type=float, default=15, help='minutos sin nada nuevo'); ap.add_argument('--arranque', type=float, default=8, help='minutos para que alguna se reporte'); a = ap.parse_args()
 pedazos = json.loads(a.pedazos); faltan = set(range(len(pedazos))); total = len(faltan); perdidos = set(); salida = Path(a.salida); salida.mkdir(exist_ok=True); empece = ultimo = visto = time.time(); enlace = AQUI / 'deposito.txt'
-# LANZAR.json puede decir de que otra etiqueta son los pedazos («deposito»): asi se unen los que ya estan hechos sin volver a dibujarlos
-try: cuna = json.loads((AQUI.parent / 'LANZAR.json').read_text()).get('deposito') or a.etiqueta
+# prestados.json dice que lanzamientos usan los pedazos de otra etiqueta («DEPOSITO» en lanzar.sh): asi se unen los que ya estan hechos sin volver a dibujarlos
+try: cuna = json.loads((AQUI / 'prestados.json').read_text()).get(a.etiqueta, a.etiqueta)
 except (OSError, ValueError): cuna = a.etiqueta
 
 
