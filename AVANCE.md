@@ -35,3 +35,15 @@ Siguiente paso: Extraer las fuentes de audio de las escenas de una en una, revis
 Primera versión completa publicada en sonido/mezcla.wav. Están voz.wav, musica.wav y los 38 efectos. Medido en el WAV, -13,99 LUFS, -1,02 dBTP y música 8,17 y 8,31 dB bajo la voz. Claude ya puede montar con esta versión.
 
 Siguiente paso: Preparar en trabajo/sonido las escuchas de cada efecto aislado y revisarlas en el visor antes de revisar mezcla1 en ventanas de 3 a 5 s.
+
+## 18:38 MST
+
+Escuchados por separado los 38 efectos de la versión 1. La suma de pistas reproduce el WAV con error de cuantización de -126,43 dBFS. Rehacer burbujas y gotas demasiado tonales, diferenciar los dos huevos, suavizar el brillo, el guante y la cinta y quitar repeticiones del ambiente.
+
+Siguiente paso: Oír mezcla1 con el visor de 0,00 a 33,40 s por ventanas, comprobar la vuelta y localizar lo que compite con la voz.
+
+## 18:39 MST
+
+Mezcla 1 oída completa en nueve ventanas de 3 a 5 s y en bucle. El grito funciona. Hay que abrir espacio a "Le dije" y "dedo", bajar los metales musicales en "ni siquiera es pasta", separar "proteína" de "Y ella" y aligerar el ruido del DJI sin puerta de ruido.
+
+Siguiente paso: Preparar sustituciones de efectos y editar los enlaces de voz en una copia de prueba. Mantener la primera mezcla disponible hasta la comparación.
