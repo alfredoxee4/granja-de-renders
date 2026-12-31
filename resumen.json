@@ -1,0 +1,443 @@
+{
+ "trabajo": "dinos-e5",
+ "cuadros": 125,
+ "maquinas": 38,
+ "minutos_de_reloj": 13.7,
+ "minutos_en_una_sola": 219.6,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [
+  {
+   "escena": "Dinos E5",
+   "cuadro": 38,
+   "salto_de_luz": -3.63,
+   "zona_que_parpadea": 0.5
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 39,
+   "salto_de_luz": -1.47,
+   "zona_que_parpadea": 0.37
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 41,
+   "salto_de_luz": 1.44,
+   "zona_que_parpadea": 0.82
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 42,
+   "salto_de_luz": 1.87,
+   "zona_que_parpadea": 0.76
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 43,
+   "salto_de_luz": 2.0,
+   "zona_que_parpadea": 0.65
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 46,
+   "salto_de_luz": -1.9,
+   "zona_que_parpadea": 0.71
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 47,
+   "salto_de_luz": -1.91,
+   "zona_que_parpadea": 0.7
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 52,
+   "salto_de_luz": 1.77,
+   "zona_que_parpadea": 1.16
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 55,
+   "salto_de_luz": -0.59,
+   "zona_que_parpadea": 2.25
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 56,
+   "salto_de_luz": -0.73,
+   "zona_que_parpadea": 1.21
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 57,
+   "salto_de_luz": -0.1,
+   "zona_que_parpadea": 1.14
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 58,
+   "salto_de_luz": -0.47,
+   "zona_que_parpadea": 1.03
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 59,
+   "salto_de_luz": 0.06,
+   "zona_que_parpadea": 1.01
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 60,
+   "salto_de_luz": 0.51,
+   "zona_que_parpadea": 1.01
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 61,
+   "salto_de_luz": -0.17,
+   "zona_que_parpadea": 1.06
+  },
+  {
+   "escena": "Dinos E5",
+   "cuadro": 68,
+   "salto_de_luz": 0.3,
+   "zona_que_parpadea": 1.32
+  }
+ ],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {
+  "INTEL(R) XEON(R) PLATINUM 8573C": {
+   "cuadros": 13,
+   "desvio_medio": -0.009
+  },
+  "Intel(R) Xeon(R) 6975P-C": {
+   "cuadros": 42,
+   "desvio_medio": -0.0663
+  },
+  "AMD EPYC 7763 64-Core Processor": {
+   "cuadros": 28,
+   "desvio_medio": -0.0677
+  },
+  "AMD EPYC 9V74 80-Core Processor": {
+   "cuadros": 15,
+   "desvio_medio": -0.0513
+  },
+  "AMD EPYC 9V45 96-Core Processor": {
+   "cuadros": 22,
+   "desvio_medio": 0.093
+  },
+  "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz": {
+   "cuadros": 3,
+   "desvio_medio": 0.5267
+  }
+ },
+ "tabla": [
+  {
+   "maquina": "github_0",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 142.8,
+   "total_min": 9.3
+  },
+  {
+   "maquina": "github_1",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 114.1,
+   "total_min": 7.4
+  },
+  {
+   "maquina": "github_2",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 69.5,
+   "total_min": 4.5
+  },
+  {
+   "maquina": "github_3",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 144.3,
+   "total_min": 9.4
+  },
+  {
+   "maquina": "github_4",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 71.2,
+   "total_min": 4.6
+  },
+  {
+   "maquina": "github_5",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 108.5,
+   "total_min": 7.1
+  },
+  {
+   "maquina": "github_6",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 68.4,
+   "total_min": 4.4
+  },
+  {
+   "maquina": "github_7",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 70.3,
+   "total_min": 4.6
+  },
+  {
+   "maquina": "github_8",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 121.8,
+   "total_min": 13.5
+  },
+  {
+   "maquina": "github_9",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 113.7,
+   "total_min": 7.2
+  },
+  {
+   "maquina": "github_10",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 73.4,
+   "total_min": 4.7
+  },
+  {
+   "maquina": "github_11",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 74.8,
+   "total_min": 3.9
+  },
+  {
+   "maquina": "github_12",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 73.0,
+   "total_min": 3.8
+  },
+  {
+   "maquina": "github_13",
+   "equipo": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 130.7,
+   "total_min": 6.6
+  },
+  {
+   "maquina": "github_14",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 76.7,
+   "total_min": 3.9
+  },
+  {
+   "maquina": "github_15",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 78.2,
+   "total_min": 3.9
+  },
+  {
+   "maquina": "github_16",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 87.9,
+   "total_min": 4.6
+  },
+  {
+   "maquina": "github_17",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 72.2,
+   "total_min": 3.7
+  },
+  {
+   "maquina": "github_18",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 70.0,
+   "total_min": 3.6
+  },
+  {
+   "maquina": "github_19",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 72.5,
+   "total_min": 3.8
+  },
+  {
+   "maquina": "github_20",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 71.3,
+   "total_min": 3.6
+  },
+  {
+   "maquina": "github_21",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 72.5,
+   "total_min": 3.6
+  },
+  {
+   "maquina": "github_22",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 150.3,
+   "total_min": 7.4
+  },
+  {
+   "maquina": "github_23",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 149.6,
+   "total_min": 7.3
+  },
+  {
+   "maquina": "github_24",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 151.4,
+   "total_min": 7.4
+  },
+  {
+   "maquina": "github_25",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 73.9,
+   "total_min": 3.6
+  },
+  {
+   "maquina": "github_26",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 78.8,
+   "total_min": 9.1
+  },
+  {
+   "maquina": "github_27",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 124.2,
+   "total_min": 5.9
+  },
+  {
+   "maquina": "github_28",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 154.6,
+   "total_min": 7.2
+  },
+  {
+   "maquina": "github_29",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 127.8,
+   "total_min": 5.9
+  },
+  {
+   "maquina": "github_30",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 120.2,
+   "total_min": 5.5
+  },
+  {
+   "maquina": "github_31",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 156.3,
+   "total_min": 7.2
+  },
+  {
+   "maquina": "github_32",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 156.4,
+   "total_min": 7.3
+  },
+  {
+   "maquina": "github_33",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 131.2,
+   "total_min": 6.0
+  },
+  {
+   "maquina": "github_34",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 80.3,
+   "total_min": 3.7
+  },
+  {
+   "maquina": "github_35",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 78.3,
+   "total_min": 3.5
+  },
+  {
+   "maquina": "github_36",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 159.2,
+   "total_min": 7.3
+  },
+  {
+   "maquina": "github_37",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 78.1,
+   "total_min": 3.5
+  }
+ ],
+ "escenas": {
+  "Dinos E5": "1-125"
+ }
+}
