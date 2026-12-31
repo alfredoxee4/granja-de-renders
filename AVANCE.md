@@ -149,3 +149,9 @@ Siguiente paso: Comprobar los flujos de entrada y el volumen al pasar a AAC. Vig
 Entradas correctas. Imagen en BT.709 limitado y capa de letras con alfa, ambas a 60 fps, 2004 cuadros y 33,400 s. La prueba de compresión del WAV a AAC 320k mide -14,01 LUFS y -1,01 dBTP. Recuperé el enlace de origen de la pista desde los metadatos del archivo local.
 
 Siguiente paso: Comprobar el estado del ayudante antes de la unión. Conservar el WAV tal cual y medir de nuevo el MP4 final.
+
+## 21:04 MST
+
+Nuevo encargo del 31 de diciembre. Se cancela la unión anterior. Confirmé la imagen con letras de 2030 cuadros. Localicé dos lecturas de "yo mismo" en la nota de voz de Alfredo y medí los límites de los sonidos de A. En la imagen nueva, la tarjeta aparece en 32,28 s y el movimiento de salida se acelera al final.
+
+Siguiente paso: Comparar el empalme de A y la frase de la nota de voz de Alfredo. Oír las opciones aisladas, en contexto, en mono y repetidas.
