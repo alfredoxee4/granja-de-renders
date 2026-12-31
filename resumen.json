@@ -1,0 +1,389 @@
+{
+ "trabajo": "reel4-osito",
+ "cuadros": 132,
+ "maquinas": 39,
+ "minutos_de_reloj": 3.7,
+ "minutos_en_una_sola": 67.9,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [
+  {
+   "escena": "t8_osito",
+   "cuadro": 2,
+   "salto_de_luz": 0.82,
+   "zona_que_parpadea": 0.09
+  },
+  {
+   "escena": "t8_osito",
+   "cuadro": 5,
+   "salto_de_luz": 4.72,
+   "zona_que_parpadea": 0.25
+  },
+  {
+   "escena": "t8_osito",
+   "cuadro": 6,
+   "salto_de_luz": -1.23,
+   "zona_que_parpadea": 0.07
+  },
+  {
+   "escena": "t8_osito",
+   "cuadro": 45,
+   "salto_de_luz": 0.78,
+   "zona_que_parpadea": 0.0
+  },
+  {
+   "escena": "t8_osito",
+   "cuadro": 131,
+   "salto_de_luz": 2.93,
+   "zona_que_parpadea": 0.19
+  }
+ ],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {
+  "AMD EPYC 9V45 96-Core Processor": {
+   "cuadros": 33,
+   "desvio_medio": 0.0367
+  },
+  "AMD EPYC 9V74 80-Core Processor": {
+   "cuadros": 20,
+   "desvio_medio": 0.1585
+  },
+  "Intel(R) Xeon(R) 6975P-C": {
+   "cuadros": 20,
+   "desvio_medio": 0.1596
+  },
+  "Intel(R) Xeon(R) 6973P-C": {
+   "cuadros": 10,
+   "desvio_medio": 0.0349
+  },
+  "AMD EPYC 7763 64-Core Processor": {
+   "cuadros": 33,
+   "desvio_medio": -0.0279
+  },
+  "INTEL(R) XEON(R) PLATINUM 8573C": {
+   "cuadros": 11,
+   "desvio_medio": 0.0065
+  },
+  "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz": {
+   "cuadros": 3,
+   "desvio_medio": -0.0538
+  }
+ },
+ "tabla": [
+  {
+   "maquina": "refuerzo_0",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 44.5,
+   "total_min": 2.9
+  },
+  {
+   "maquina": "refuerzo_1",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 20.7,
+   "total_min": 1.4
+  },
+  {
+   "maquina": "refuerzo_2",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 36.4,
+   "total_min": 2.4
+  },
+  {
+   "maquina": "refuerzo_3",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 21.0,
+   "total_min": 1.4
+  },
+  {
+   "maquina": "refuerzo_4",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 18.4,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_5",
+   "equipo": "Intel(R) Xeon(R) 6973P-C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 18.3,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_6",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 44.7,
+   "total_min": 3.0
+  },
+  {
+   "maquina": "refuerzo_7",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 44.7,
+   "total_min": 3.0
+  },
+  {
+   "maquina": "refuerzo_8",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 29.5,
+   "total_min": 2.0
+  },
+  {
+   "maquina": "refuerzo_9",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 34.4,
+   "total_min": 2.3
+  },
+  {
+   "maquina": "refuerzo_10",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 18.2,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_11",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 22.5,
+   "total_min": 1.5
+  },
+  {
+   "maquina": "refuerzo_12",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 45.0,
+   "total_min": 3.0
+  },
+  {
+   "maquina": "refuerzo_13",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 37.5,
+   "total_min": 2.5
+  },
+  {
+   "maquina": "refuerzo_14",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 18.4,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_15",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 24.0,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_16",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 23.2,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_17",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 22.7,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_18",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 45.3,
+   "total_min": 2.3
+  },
+  {
+   "maquina": "refuerzo_19",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 45.1,
+   "total_min": 2.3
+  },
+  {
+   "maquina": "refuerzo_20",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 36.5,
+   "total_min": 1.8
+  },
+  {
+   "maquina": "refuerzo_21",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 18.2,
+   "total_min": 0.9
+  },
+  {
+   "maquina": "refuerzo_22",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 44.7,
+   "total_min": 2.3
+  },
+  {
+   "maquina": "refuerzo_23",
+   "equipo": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 35.3,
+   "total_min": 1.8
+  },
+  {
+   "maquina": "refuerzo_24",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 23.4,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_25",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 44.7,
+   "total_min": 2.3
+  },
+  {
+   "maquina": "refuerzo_26",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 37.0,
+   "total_min": 1.9
+  },
+  {
+   "maquina": "refuerzo_27",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 21.2,
+   "total_min": 1.1
+  },
+  {
+   "maquina": "refuerzo_28",
+   "equipo": "Intel(R) Xeon(R) 6973P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 16.9,
+   "total_min": 0.9
+  },
+  {
+   "maquina": "refuerzo_29",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 44.7,
+   "total_min": 2.3
+  },
+  {
+   "maquina": "refuerzo_30",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 36.6,
+   "total_min": 1.8
+  },
+  {
+   "maquina": "refuerzo_31",
+   "equipo": "Intel(R) Xeon(R) 6973P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 20.1,
+   "total_min": 1.0
+  },
+  {
+   "maquina": "refuerzo_32",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 18.5,
+   "total_min": 0.9
+  },
+  {
+   "maquina": "refuerzo_33",
+   "equipo": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 38.0,
+   "total_min": 1.9
+  },
+  {
+   "maquina": "refuerzo_34",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 23.4,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_35",
+   "equipo": "Intel(R) Xeon(R) 6975P-C",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 18.4,
+   "total_min": 0.9
+  },
+  {
+   "maquina": "refuerzo_36",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 44.9,
+   "total_min": 2.3
+  },
+  {
+   "maquina": "refuerzo_37",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 23.2,
+   "total_min": 1.2
+  },
+  {
+   "maquina": "refuerzo_38",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 37.1,
+   "total_min": 1.9
+  }
+ ],
+ "escenas": {
+  "t8_osito": "1-132"
+ }
+}
