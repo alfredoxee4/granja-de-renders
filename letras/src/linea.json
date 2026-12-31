@@ -1,0 +1,21 @@
+{"dura":2004,
+ "titulo":{"y":388,"fin":186},
+ "frases":[
+  {"a":194,"b":258,"y":338,"t":40,"texto":"La amasé yo… a mano","en":"Made the pasta by hand","clave":["a","mano"]},
+  {"a":266,"b":352,"y":322,"t":37,"texto":"Receta secreta de mi abuela","en":"Grandma’s secret recipe","clave":["secreta"],"emoji":"1f475"},
+  {"a":364,"b":486,"y":338,"t":38,"texto":"Y el queso lo rallé yo mismito","en":"Grated the cheese myself","clave":["yo","mismito"]},
+  {"a":500,"b":579,"y":338,"t":38,"corte":true,"texto":"Hasta me quemé un dedo","en":"I even burned my finger","clave":["quemé"],"emoji":"1f915"},
+  {"a":740,"b":836,"y":338,"t":40,"texto":"Bueno… fueron 6 minutos","en":"Okay… it was 6 minutes","clave":["6","minutos"]},
+  {"a":842,"b":890,"y":338,"t":40,"texto":"En el microondas","en":"In the microwave","clave":["microondas"]},
+  {"a":895,"b":971,"y":338,"t":40,"texto":"Ni una olla ensucié","en":"Didn’t even dirty a pot","clave":["Ni","una"]},
+  {"a":974,"b":1098,"y":326,"t":36,"texto":"La verdad, esto resuelve el almuerzo","en":"Honestly, this takes care of lunch","clave":["resuelve"]},
+  {"a":1102,"b":1222,"y":326,"t":36,"texto":"bien rápido cuando estás apurado","en":"real quick when you’re in a rush","clave":["rápido"]},
+  {"a":1228,"b":1338,"y":338,"t":38,"texto":"¿Y la pasta que “amasé”?","en":"And the pasta I “made by hand”?","clave":["“amasé”?"]},
+  {"a":1343,"b":1404,"y":338,"t":40,"texto":"Ni siquiera es pasta","en":"It’s not even pasta","clave":["Ni","siquiera"]},
+  {"a":1410,"b":1446,"y":342,"t":56,"texto":"Es pollo","en":"It’s chicken","clave":["pollo"],"emoji":"1f357"},
+  {"a":1450,"b":1542,"y":338,"t":38,"texto":"De verdad, las capas son de pollo","en":"For real, the layers are chicken","clave":["capas"]},
+  {"a":1547,"b":1653,"y":326,"t":38,"texto":"Por eso trae 26 g de proteína","en":"That’s why it has 26 g of protein  ·  @realgoodfoods","clave":["26","g"]},
+  {"a":1657,"b":1784,"y":338,"t":38,"texto":"Y ella, feliz… le encantó","en":"She was so happy… she loved it","clave":["feliz…"],"emoji":"1f60d"},
+  {"a":1790,"b":1866,"y":338,"t":38,"texto":"El problema es que ahora quiere…","en":"Problem is, now she wants me…","clave":["problema"]},
+  {"a":1870,"b":1944,"y":338,"t":42,"texto":"que le enseñe a amasar","en":"to teach her how to make pasta","clave":["enseñe"],"emoji":"1f633"}
+ ]}
