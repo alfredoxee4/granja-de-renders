@@ -102,11 +102,35 @@ def unir(e,f,rgba,base=W):
     v=fade(e,f)
     if v<=0:return src
     clean,protect,unit=foam(src,letter,n)
+    if e in (5,7):
+        # La salsa y el reflejo de la pared tienen el color del empanizado.
+        # Conservar la esquina real allí donde antes la rozaba la cola.
+        xc,yc=geo.proj([[-1.75,-1.10,geo.floor(-1.75,-1.10)+2.10]],n)[0]*w/1080-.5
+        y0=max(0,int(yc-3.2*unit));y1=min(h,int(yc+3.4*unit))
+        x0=max(0,int(xc-1.25*unit));x1=min(w,int(xc+1.3*unit))
+        if x0<x1 and y0<y1:
+            t=(np.arange(y0,y1)-yc)/unit
+            if e==7:
+                # Trayectoria de la arista exterior medida sobre la toma A.
+                borde=np.interp(f,[1,17,39,48,67,86,96],[.64,.66,.735,.74,.69,.73,.72])
+                borde=borde-np.interp(t,[-2.35,-.55,-.32,0,.4,1.6,2.6],[.13,0,0,.10,.16,.24,.33])
+            else:
+                borde=np.interp(f,[1,26,66,88,105,115,125],[.82,.85,.85,.79,.72,.665,.57])
+                borde=borde-np.interp(t,[-2.35,-1.2,-.65,1.6],[.17,.05,0,0])
+            dist=xc+unit*borde[:,None]-np.arange(x0,x1)[None,:]
+            mask=(np.clip(dist+.5,0,1)*np.interp(t,[-3.1,-2,2.3,3.3],[0,1,1,0])[:,None]).astype('f')
+            np.maximum(protect[y0:y1,x0:x1],blur(mask,max(.55,.036*unit)),out=protect[y0:y1,x0:x1])
     # El PNG de Blender tiene alfa recto. Filtrar y distorsionar en premultiplicado.
     x=rgba.astype('f')/(65535 if rgba.dtype==np.uint16 else 255)
     x[:,:,:3]*=x[:,:,3:]
     x=cv.remap(x,inverse(letter,w,h),None,cv.INTER_LINEAR)
-    x=blur(x,max(.34,w/1080*(.84 if e==1 else 1.05)))
+    # La ampliación óptica de E7 agranda también el filtro de integración.
+    # Compensar solo sobre los actores, antes de volver a poner la toma real.
+    r=.84 if e==1 else 1.05
+    if e==7:
+        u=np.clip((f-18)/32,0,1)
+        r/=(3.16-1.86*u*u*(3-2*u))
+    x=blur(x,max(.3,w/1080*r))
     alpha=x[:,:,3:]
     # Mantener la textura de la penumbra del teléfono cuando cruza el borde inferior.
     shade=(np.clip(clean[:,:,1:2]/199,.57,1) if e==1 else 1.)

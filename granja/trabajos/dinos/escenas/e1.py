@@ -59,6 +59,7 @@ def mist_noise(m,scale,depth,amount=.38):
     b=nt.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=amount;b.inputs['Distance'].default_value=depth
     nt.links.new(n.outputs[0],b.inputs['Height']);nt.links.new(b.outputs[0],nt.nodes['Principled BSDF'].inputs['Normal'])
     return n
+elenco=[]
 def setup(n,count,amb=(.42,.4,.37)):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene;sc.name='Dinos E%d'%n
@@ -83,6 +84,11 @@ def look(cam,p,target,lens=35,fstop=0,focus=None,f=None):
     if f:
         cam.keyframe_insert('location',frame=f);cam.keyframe_insert('rotation_euler',frame=f);cam.data.keyframe_insert('lens',frame=f)
 def finish(sc,n):
+    if os.environ.get('DINOS_REVISION') and elenco:
+        salida=os.environ['DINOS_REVISION']
+        sys.path.insert(0,str(Path(salida).parent))
+        from comprueba import revisa
+        revisa(n,elenco,sc.camera,sc,salida)
     sc.frame_set(1);bpy.ops.file.pack_all()
     assert len(bpy.data.scenes)==1
     assert all(im.packed_file or im.source!='FILE' for im in bpy.data.images)
@@ -90,32 +96,16 @@ def finish(sc,n):
     bpy.ops.wm.save_as_mainfile(filepath=str(dst),compress=True)
     assert dst.stat().st_size<90000000
     print('Empacado',dst,dst.stat().st_size,flush=True)
-    if '--prueba' not in sys.argv:return
-    out=T/('e%d'%n);out.mkdir(exist_ok=True)
-    frames=sys.argv[sys.argv.index('--prueba')+1:]
-    sc.render.resolution_percentage=25;sc.cycles.samples=8;sc.cycles.max_bounces=3
-    sc.render.image_settings.color_depth='8';sc.render.use_persistent_data=True
-    sc.cycles.denoising_use_gpu=False
-    if sys.platform=='darwin':
-        cp=bpy.context.preferences.addons['cycles'].preferences
-        cp.compute_device_type='METAL';cp.get_devices()
-        for dev in cp.devices:dev.use=dev.type=='METAL'
-        if any(dev.use for dev in cp.devices):sc.cycles.device='GPU'
-    sc.render.threads_mode='FIXED';sc.render.threads=4
-    start=time.monotonic()
-    for f in map(int,frames):
-        if time.monotonic()-start>420: print('Tanda terminada',flush=True);break
-        sc.frame_set(f);sc.render.filepath=str(out/('%04d.png'%f))
-        bpy.ops.render.render(write_still=True)
-        print('Cuadro',f,round(time.monotonic()-start,2),flush=True)
+
 def actor(sc,i,parent=None,cold=False,scale=1,eye=1.12):
-    d=dl.dino(i,sc,frio=cold);ar=d['ar'];ar.parent=parent
-    for o in ar.children:
-        if '_ojo' in o.name:o.scale=(eye,)*3
-    d['ojos']=[(o,sg,mb@Matrix.Diagonal((eye,eye,eye,1))) for o,sg,mb in d['ojos']]
-    d['size']=scale
-    # Subconjunto de la piel, en reposo, con los mismos grupos y pesos que la malla.
-    me=d['ob'].data;vv=me.vertices;idx=np.arange(0,len(vv),11)
+    d=dl.dino(i,sc,frio=cold,real=parent is not None)
+    ar=d['ar'];ar.parent=parent
+    d.update(size=scale,radio=eye)
+    if os.environ.get("DINOS_REVISION"):elenco.append(d)
+    # Puntos de control de la piel. Los apoyos y las órbitas se evalúan
+    # durante el armado, sin simulaciones ni scripts en la granja.
+    me=d['ob'].data;vv=me.vertices
+    idx=np.arange(0,len(vv),6)
     pts=np.asarray([(*vv[int(j)].co,1) for j in idx],np.float32)
     weights=np.zeros((len(idx),len(ar.pose.bones)),np.float32)
     for row,j in enumerate(idx):
@@ -128,37 +118,77 @@ def actor(sc,i,parent=None,cold=False,scale=1,eye=1.12):
         d['support'].append((group.name,b.parent.name if b.parent else '',a,b.parent.bone.matrix_local.inverted()@a if b.parent else a,a.inverted(),js,pts[js]*weights[js,gi,None]))
     d['len']=len(idx)
     return d
-def pose(d,f,x,y,yaw,roll=0,pitch=0,z=0,neck=0,head=0,turn=0,tail=0,step=0,eye=1,flat=0,exact=False,body=0,base=0,lean=0,one=False,extra=None):
+
+def pose(d,f,x,y,yaw,roll=0,pitch=0,z=0,neck=0,head=0,turn=0,tail=0,step=0,eye=1,flat=0,exact=False,body=0,base=0,lean=0,one=0,extra=None,brota=None,encoge=0,escala=1.,aire=0.,curva=0.,apoyo=0.):
     ar=d['ar'];prev=ar.rotation_quaternion.copy()
     q=Euler((rad(roll),-rad(pitch),rad(yaw))).to_quaternion()
     if flat:q=q.slerp(d['acostado'].to_quaternion(),flat)
     if exact:q=d['acostado'].to_quaternion()
     if q.dot(prev)<0:q.negate()
-    ang={'cuerpo':(0,0,-body),'cuello':(.55*turn,lean,-neck),'cabeza':(.45*turn,0,-head),
-         'cola1':(0,0,tail),'cola2':(0,0,.45*tail),'pataA':(0,0,-step),'pataB':(0,0,step)}
+    a=(1-flat if brota is None else brota) if not exact else 0.
+    t=ramp(a,.56,1) if d['reposo'] else 1.
+    largo=d['i']==4
+    ang={'cuerpo':(0,0,-body),
+         'cuello':(.30*turn,lean,-neck*(.63 if largo else 1)),
+         'arco':(.12*turn,0,-neck*.26),'nuca':(.1*turn,0,-neck*.11),
+         'cabeza':((.48 if largo else .70)*turn,0,-head),
+         'cola1':(curva*.31,0,tail*.48),'cola2':(curva*.36,0,tail*.44),'cola3':(curva*.33,0,tail*.32),
+         'pataA':(0,0,-step),'pataB':(0,0,step),'pataC':(0,0,step),'pataD':(0,0,-step),
+         'brazo-1':(0,0,step*.47),'brazo1':(0,0,-step*.47)}
+    if apoyo:
+        for h in ('pataA','pataB','pataC','pataD'):
+            ang[h]=(0,-roll*.78*apoyo,ang[h][2])
     if extra:ang.update(extra)
-    # Apoyar la piel deformada, incluso al girar de canto. El salto es independiente.
-    mats={};h=np.zeros(d['len'],np.float32)
+    mats={};pts=np.zeros((d['len'],3),'f')
+    st,sp=dl.volumen(a)
+    c=d['centro']
     for name,parent,rest,rel,inv,idx,wp in d['support']:
         b=ar.pose.bones[name]
-        v=ang.get(name,(0,0,0)) if not exact else (0,0,0)
-        key(b,'rotation_euler',f,tuple(rad(t) for t in v))
+        key(b,'rotation_euler',f,tuple(rad(v*t) for v in ang.get(name,(0,0,0))))
+        if name.startswith('pata'):
+            # Levantar alternadamente las dos diagonales cuando avanzan.
+            pie=1 if name in ('pataA','pataD') else -1
+            # Equilibrar ambos lados al inclinar el lomo hacia la cámara.
+            # Conservar la oscilación vertical de las patas en marcha.
+            pos=b.bone.head_local
+            delta=apoyo*(pos.y*sin(rad(roll))+pos.x*sin(rad(pitch)))/pos.z
+            key(b,'scale',f,(1+t*(delta-encoge-max(0,aire*pie)),1,1))
         m=(mats[parent]@rel if parent else rest)@b.matrix_basis;mats[name]=m
-        axis=np.asarray((q.to_matrix().to_4x4()@m@inv)[2],np.float32)
-        h[idx]+=np.sum(wp*axis,axis=1)
-    size=d['size'];ar.scale=(size,)*3
-    xyz=(x,y,base+z+(-float(h.min())+.009)*size)
+        mat_=np.array(m@inv,dtype='f',copy=True)[:3]
+        if st<1.:
+            mat_[:,3]+=mat_[:,:3]@c*(1-st);mat_[:,:3]*=st
+        pts[idx]+=wp@mat_.T
+    dl.despertar(d,a,f)
+    size=(d['size']*escala)*(1-flat)+flat
+    v=pts@np.asarray(q.to_matrix(),dtype='f').T
+    low=v[:,2].min()
+    nube=None
+    if d['reposo'] and a<.95:
+        nube=(d['loc'][::10]*sp+c*(1-sp))@np.array(q.to_matrix()).T
+        low=min(low,nube[:,2].min())
+    xy=np.array([x,y])
     if flat:
         dest=d['acostado'].translation
-        xyz=tuple(a*(1-flat)+b*flat for a,b in zip(xyz[:2],dest[:2]))+(xyz[2]+(.62-xyz[2])*flat**16,)
+        # Interpolar el núcleo del cuerpo, evitando que gire alrededor de los pies.
+        q0=np.array(d['acostado'].to_3x3())@c;qt=np.array(q.to_matrix())@c
+        q1=np.array(Euler((rad(roll),-rad(pitch),rad(yaw))).to_matrix())@c
+        xy=(xy+q1[:2]*size)*(1-flat)+(np.array(dest[:2])+q0[:2])*flat-qt[:2]*size
+    altura=(-float(low)+.006)*size
+    if flat:altura+=(dl.T-altura)*flat**6
+    xyz=(*xy,base+z+altura)
     if exact:xyz=d['acostado'].translation
-    at(ar,f,xyz);key(ar,'rotation_quaternion',f,q)
-    dl.parpado(d,eye*1.17,f)
-    if one:
+    at(ar,f,xyz);key(ar,'rotation_quaternion',f,q);key(ar,'scale',f,(size,)*3)
+    dl.parpado(d,eye,f,a,one)
+    if os.environ.get('DINOS_REVISION'):
+        p=v[::5]*size+xyz
+        if nube is not None:p=np.vstack([p,nube[::7]*size+xyz])
+        ojos=[]
         for o,sg,mb in d['ojos']:
-            if o['fuera']>0:
-                o.matrix_basis=mb@Matrix.Rotation(-pi/2,4,'X');o.keyframe_insert('rotation_euler',frame=f)
+            local=mb.translation+Vector((0,ar.data.bones['cabeza'].length,0))
+            ojos.append(tuple((q@(mats['cabeza']@local))*size+Vector(xyz)))
+        d.setdefault('revision',[]).append((f,p,ojos,a))
     return Vector(xyz)
+
 def real(n,count,start):
     import geo,geoH
     g=geoH if n==1 else geo
@@ -181,27 +211,30 @@ def real(n,count,start):
 def escena():
     sc,floor=real(1,190,78)
     for i in (5,6):
-        d=actor(sc,i,floor,eye=1.24);left=i==5
+        d=actor(sc,i,floor,eye=1.12);left=i==5
         for f in range(1,191):
             n=f+77;t=n-(5 if left else 0)
-            up=ramp(t,104,122);run=ramp(n,234,248);dash=sat((n-244)/23)**1.4
+            up=ramp(t,104,122);vivo=ramp(t,107,119)
+            run=ramp(n,234,248);dash=sat((n-239)/25)**1.47
             phase=(n-233)*.61+(pi if left else 0)
             gait=sin(phase)*run
             if left:
-                x=k(n,(121,-2.65),(166,-2.96),(216,-2.47),(235,-2.12),(242,-3.03))-6.8*dash
-                y=k(n,(119,-3.6),(175,-2.6),(228,-2.38),(250,-3.3))-1.85*dash
-                yaw=k(n,(112,208),(153,150),(172,143),(203,10),(233,13),(249,-144),(267,-161))
+                x=k(n,(123,.9),(164,.79),(200,.47),(213,.12),(227,-2.35),(233,-2.01),(238,-2.37))+12.9*dash
+                y=k(n,(122,-1.26),(158,-.23),(186,.11),(215,-2.93),(232,-2.27),(236,-2.23),(245,-5.14))
+                yaw=k(n,(122,4),(159,6),(195,2),(218,5),(232,19),(237,19),(248,-4),(267,4))
             else:
-                x=k(n,(121,3.63),(163,3.33),(218,3.91),(235,3.73),(243,3.95))+6.45*dash
-                y=k(n,(121,.56),(175,.15),(235,-.65),(250,-2.66))-2.8*dash
-                yaw=k(n,(110,26),(156,54),(169,54),(199,199),(234,198),(249,327),(267,340))
-            look_up=k(t,(115,0),(126,16),(169,17),(183,25),(211,8),(231,7),(237,-8),(244,13),(253,1))
-            side=(-1 if left else 1)*k(n,(115,0),(158,-17),(181,-19),(212,21),(236,23),(253,-11))
-            spring=.84*jump(t,104,125)+.11*jump(t,126,133)+.22*jump(n,236,245)
-            wag=sin((t-90)*.37)*pulse(t,93,7)*9
-            pose(d,f,x,y,yaw,roll=side+gait*12,pitch=up*(3+3*cos(phase)*run),z=spring+.15*run*gait*gait,
-                 neck=look_up,head=look_up*.42-5*gait,turn=(1 if left else -1)*(pulse(n,191,19)*24-10*gait),
-                 tail=wag+up*(6+gait*16-11*pulse(t,124,8)),step=27*gait+12*jump(t,104,125),
-                 eye=ramp(t,87,94)*blink(t,129,222 if left else 181),flat=1-up,exact=t<87)
+                x=k(n,(122,6.55),(177,7.04),(203,4.88),(215,3.79),(227,5.43),(233,5.12),(238,5.40))-13.9*dash
+                y=k(n,(122,2.95),(166,4.53),(192,4.13),(214,2.46),(230,-.75),(237,-.74),(246,-1.01))
+                yaw=k(n,(122,186),(163,188),(198,183),(213,188),(231,199),(237,199),(247,185),(267,181))
+            look_up=k(t,(115,0),(126,12),(169,13),(183,19),(204,8),(231,5),(237,-6),(244,9),(253,3))
+            look_up+=(11 if left else -10)*pulse(n,233,18)
+            side=-cos(rad(yaw))*k(n,(114,25),(144,31),(184,32),(218,30),(232,26),(246,25),(260,34))
+            spring=.90*jump(t,104,125)+.125*jump(t,126,133)+.28*jump(n,236,245)
+            pose(d,f,x,y,yaw,roll=side+gait*5,pitch=up*(1+2*cos(phase)*run),
+                 z=spring+.12*run*gait*gait,apoyo=.98,neck=look_up,head=look_up*.35-5*gait,
+                 turn=(1 if left else -1)*(pulse(n,191,19)*11-6*gait),
+                 tail=up*(5+gait*17-10*pulse(t,124,8)),step=24*gait+12*jump(t,104,125),
+                 aire=.15*run*cos(phase),escala=1+.044*pulse(t,119,6)-.034*pulse(t,125,4),
+                 eye=ramp(t,87,94)*blink(t,112,129,222 if left else 181),flat=1-up,brota=vivo,exact=t<87)
     finish(sc,1)
 if __name__=='__main__':escena()

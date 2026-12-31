@@ -2,10 +2,17 @@
 from e1 import *
 RN=np.random.default_rng(11)
 _P=[(RN.uniform(-1,1,2)*w,RN.uniform(0,6.28),a) for w,a,n in ((.09,.9,5),(.22,.34,6),(.6,.10,7)) for _ in range(n)]
+PASO=None
 MONT=[]                                   # montones: (x,y,radio,alto)
 def H(x,y):
     x=np.asarray(x,float);y=np.asarray(y,float);z=sum(a*np.sin(w[0]*x+w[1]*y+p) for w,p,a in _P)*.42
     for mx,my,r,h in MONT:z=z+h*np.exp(-(((x-mx)**2+(y-my)**2)/r**2)**1.15)
+    if PASO:
+        x0,x1,y0,y1=PASO
+        # La huella compactada queda plana. Los montículos se conservan
+        # fuera de la zona donde pisan, con una transición sin escalones.
+        u=np.clip(np.maximum(np.maximum(x0-x,x-x1),np.maximum(y0-y,y-y1))/6,0,1)
+        z=z*u*u*(3-2*u)
     return z
 def nieve():
     m=mat('Nieve',(.80,.89,1.),.62,**{'Specular IOR Level':.35,'Subsurface Weight':.22,'Subsurface Scale':.7});m.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(.35,.65,1.)

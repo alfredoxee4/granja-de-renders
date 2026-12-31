@@ -35,10 +35,10 @@ for a,x,y,es,en in S:
 for i in range(len(SUBS)-1): 
     if SUBS[i][1]>SUBS[i+1][0]-1 or SUBS[i+1][0]-SUBS[i][1]<14: SUBS[i][1]=SUBS[i+1][0]
 def reen7(im,f):
-    """E7 y lo que sigue: empieza cerca del plato y se abre hasta ver la mirada de Avril (1.7 -> 1.3 -> 1)."""
+    """E7 y lo que sigue: empieza cerca del plato y se abre hasta ver la mirada de Avril (3.16 a 1.3 a 1)."""
     import cv2,numpy as np
     s=lambda a,b:(lambda t:t*t*(3-2*t))(min(1,max(0,(f-a)/(b-a))))
-    K=lambda z,c,t:np.array([z,t[0]-c[0]*z,t[1]-c[1]*z]); A,B,C=K(1.7,(.5,.735),(.5,.60)),K(1.3,(.5,.52),(.5,.52)),K(1.,(0,0),(0,0))
+    K=lambda z,c,t:np.array([z,t[0]-c[0]*z,t[1]-c[1]*z]); A,B,C=K(3.16,(.54,.711),(.5,.393)),K(1.3,(.5,.52),(.559,.52)),K(1.,(0,0),(0,0))
     z,x,y=(A+(B-A)*s(18,50))if f<110 else B+(C-B)*s(118,200)
     if abs(z-1)<1e-4:return im
     h,w=im.shape[:2]; o=cv2.warpAffine(im,np.float32([[z,0,x*w+(z-1)/2],[0,z,y*h+(z-1)/2]]),(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
