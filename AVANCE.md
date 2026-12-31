@@ -161,3 +161,9 @@ Siguiente paso: Comparar el empalme de A y la frase de la nota de voz de Alfredo
 Primer montaje de sonido de 1.624.000 muestras. Conservé "yo mis-" de A y completé la segunda m y la vocal con 112 ms de la nota de voz de Alfredo. Probé la palabra sola, la frase, la simulación de teléfono y el bucle. Aislé y comparé tres toques con la opción sin efecto. Se quitaron la voz de la cola y el grito. La primera mezcla mide -14,01 LUFS y -1,02 dBTP.
 
 Siguiente paso: Comprobar y afinar el corte de "amasar" y el movimiento que enlaza con el salto. Elegir el toque con la imagen, validar las pistas y unir con copia de video.
+
+## 21:12 MST
+
+Mezcla afinada. Aparté el rallador de "mismo" y bajé el último acento del piano y parte del golpe bajo "amasar". El toque del texto entra en el cuadro 1937, a los 32,283 s. Revisé los tres efectos nuevos, el bucle y el teléfono en el visor. La mezcla da -14,01 LUFS y -1,02 dBTP. El MP4 ya está en la raíz y su pista visual tiene el mismo SHA-256 que imagen_final.mp4. Se decodifican los 2030 cuadros. El AAC da -14,02 LUFS y -1,04 dBTP.
+
+Siguiente paso: Ver y escuchar PARA VER v2.mp4 completo, cotejar los dos cambios, guardar las pistas, el código y la documentación y verificar las partes.
