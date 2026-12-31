@@ -1,0 +1,49 @@
+{
+ "trabajo": "dinos-e6",
+ "cuadros": 8,
+ "maquinas": 4,
+ "minutos_de_reloj": 3.9,
+ "minutos_en_una_sola": 10.3,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {},
+ "tabla": [
+  {
+   "maquina": "github_0",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 115.9,
+   "total_min": 3.9
+  },
+  {
+   "maquina": "github_1",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 86.9,
+   "total_min": 2.9
+  },
+  {
+   "maquina": "github_2",
+   "equipo": "AMD EPYC 9V45 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 47.9,
+   "total_min": 1.6
+  },
+  {
+   "maquina": "github_3",
+   "equipo": "AMD EPYC 9V74 80-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 58.2,
+   "total_min": 1.9
+  }
+ ],
+ "escenas": {
+  "Dinos E6": "1,32,59,96,121,137,151,162"
+ }
+}
