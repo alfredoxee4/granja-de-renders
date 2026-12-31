@@ -47,3 +47,9 @@ Siguiente paso: Oír mezcla1 con el visor de 0,00 a 33,40 s por ventanas, compro
 Mezcla 1 oída completa en nueve ventanas de 3 a 5 s y en bucle. El grito funciona. Hay que abrir espacio a "Le dije" y "dedo", bajar los metales musicales en "ni siquiera es pasta", separar "proteína" de "Y ella" y aligerar el ruido del DJI sin puerta de ruido.
 
 Siguiente paso: Preparar sustituciones de efectos y editar los enlaces de voz en una copia de prueba. Mantener la primera mezcla disponible hasta la comparación.
+
+## 18:43 MST
+
+Primera impresión al ver y oír la versión 1 de principio a fin, antes de leer REVISION.md. Me quedaría por la torre de lasaña y la mentira de las tres horas. Los tres bips y la vuelta al microondas son el mejor chiste. Al ver a Alfredo enseñar la caja en 16,20 s pienso por primera vez en publicidad. La lámina tarda en girar y la segunda caja en 25,75 s con el dato de proteína es donde más fácil me perderían. El grito y la mirada me devuelven al chiste. A tamaño de móvil el inglés me cuesta leerlo. La harina del principio me parece adelantada al sonido. Ya conocía el audio porque lo mezclé.
+
+Siguiente paso: Leer REVISION.md y comprobar los 2004 cuadros de video_v1_con_sonido.mp4 con audio, incluidos los empalmes y las letras.
