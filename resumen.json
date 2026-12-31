@@ -1,0 +1,25 @@
+{
+ "trabajo": "dinos-e6",
+ "cuadros": 1,
+ "maquinas": 1,
+ "minutos_de_reloj": 2.7,
+ "minutos_en_una_sola": 2.7,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {},
+ "tabla": [
+  {
+   "maquina": "github_0",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 1,
+   "segundos_por_cuadro": 163.4,
+   "total_min": 2.7
+  }
+ ],
+ "escenas": {
+  "Dinos E6": "1"
+ }
+}
