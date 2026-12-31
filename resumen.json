@@ -1,0 +1,1811 @@
+{
+ "trabajo": "pollo",
+ "cuadros": 838,
+ "maquinas": 167,
+ "minutos_de_reloj": 18.3,
+ "minutos_en_una_sola": 1629.3,
+ "cambiados_en_el_camino": [],
+ "posibles_parpadeos": [
+  {
+   "escena": "Scene",
+   "cuadro": 248,
+   "salto_de_luz": -0.64,
+   "zona_que_parpadea": 0.05
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 249,
+   "salto_de_luz": 0.61,
+   "zona_que_parpadea": 0.05
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 431,
+   "salto_de_luz": -0.08,
+   "zona_que_parpadea": 1.02
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 433,
+   "salto_de_luz": 0.38,
+   "zona_que_parpadea": 1.14
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 434,
+   "salto_de_luz": 0.11,
+   "zona_que_parpadea": 1.22
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 435,
+   "salto_de_luz": -0.09,
+   "zona_que_parpadea": 1.27
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 436,
+   "salto_de_luz": -0.18,
+   "zona_que_parpadea": 1.21
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 437,
+   "salto_de_luz": -0.52,
+   "zona_que_parpadea": 1.07
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 438,
+   "salto_de_luz": -0.72,
+   "zona_que_parpadea": 1.06
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 439,
+   "salto_de_luz": -0.15,
+   "zona_que_parpadea": 1.24
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 440,
+   "salto_de_luz": 0.08,
+   "zona_que_parpadea": 1.24
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 441,
+   "salto_de_luz": -0.25,
+   "zona_que_parpadea": 1.14
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 442,
+   "salto_de_luz": 0.01,
+   "zona_que_parpadea": 1.39
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 443,
+   "salto_de_luz": -0.57,
+   "zona_que_parpadea": 1.09
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 444,
+   "salto_de_luz": -0.84,
+   "zona_que_parpadea": 1.04
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 445,
+   "salto_de_luz": 0.22,
+   "zona_que_parpadea": 1.07
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 447,
+   "salto_de_luz": 0.24,
+   "zona_que_parpadea": 1.03
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 448,
+   "salto_de_luz": 0.41,
+   "zona_que_parpadea": 1.18
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 449,
+   "salto_de_luz": 0.46,
+   "zona_que_parpadea": 1.11
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 450,
+   "salto_de_luz": 0.51,
+   "zona_que_parpadea": 1.43
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 451,
+   "salto_de_luz": 0.9,
+   "zona_que_parpadea": 1.26
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 452,
+   "salto_de_luz": 0.66,
+   "zona_que_parpadea": 1.13
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 454,
+   "salto_de_luz": 0.36,
+   "zona_que_parpadea": 1.02
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 455,
+   "salto_de_luz": 0.4,
+   "zona_que_parpadea": 1.18
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 456,
+   "salto_de_luz": 0.19,
+   "zona_que_parpadea": 1.22
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 457,
+   "salto_de_luz": -0.0,
+   "zona_que_parpadea": 1.13
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 458,
+   "salto_de_luz": -0.15,
+   "zona_que_parpadea": 1.31
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 459,
+   "salto_de_luz": -0.32,
+   "zona_que_parpadea": 1.39
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 460,
+   "salto_de_luz": -0.25,
+   "zona_que_parpadea": 1.64
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 461,
+   "salto_de_luz": -0.2,
+   "zona_que_parpadea": 1.42
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 462,
+   "salto_de_luz": -0.25,
+   "zona_que_parpadea": 1.41
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 463,
+   "salto_de_luz": -0.26,
+   "zona_que_parpadea": 1.16
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 464,
+   "salto_de_luz": -0.2,
+   "zona_que_parpadea": 1.32
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 465,
+   "salto_de_luz": -0.08,
+   "zona_que_parpadea": 1.34
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 466,
+   "salto_de_luz": -0.11,
+   "zona_que_parpadea": 1.43
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 467,
+   "salto_de_luz": -0.84,
+   "zona_que_parpadea": 1.59
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 468,
+   "salto_de_luz": 0.35,
+   "zona_que_parpadea": 1.63
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 469,
+   "salto_de_luz": 0.27,
+   "zona_que_parpadea": 1.68
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 470,
+   "salto_de_luz": -0.05,
+   "zona_que_parpadea": 1.57
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 471,
+   "salto_de_luz": -0.11,
+   "zona_que_parpadea": 1.59
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 472,
+   "salto_de_luz": -0.12,
+   "zona_que_parpadea": 1.65
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 473,
+   "salto_de_luz": -0.16,
+   "zona_que_parpadea": 1.42
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 474,
+   "salto_de_luz": -0.13,
+   "zona_que_parpadea": 1.41
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 475,
+   "salto_de_luz": -0.14,
+   "zona_que_parpadea": 1.27
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 476,
+   "salto_de_luz": -0.14,
+   "zona_que_parpadea": 1.03
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 570,
+   "salto_de_luz": -0.1,
+   "zona_que_parpadea": 1.01
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 572,
+   "salto_de_luz": 0.1,
+   "zona_que_parpadea": 1.02
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 595,
+   "salto_de_luz": 0.2,
+   "zona_que_parpadea": 1.11
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 596,
+   "salto_de_luz": 0.22,
+   "zona_que_parpadea": 1.18
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 597,
+   "salto_de_luz": 0.15,
+   "zona_que_parpadea": 1.14
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 598,
+   "salto_de_luz": 0.06,
+   "zona_que_parpadea": 1.21
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 599,
+   "salto_de_luz": 0.0,
+   "zona_que_parpadea": 1.21
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 600,
+   "salto_de_luz": -0.08,
+   "zona_que_parpadea": 1.16
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 601,
+   "salto_de_luz": -0.12,
+   "zona_que_parpadea": 1.04
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 603,
+   "salto_de_luz": -0.12,
+   "zona_que_parpadea": 1.04
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 604,
+   "salto_de_luz": -0.09,
+   "zona_que_parpadea": 1.18
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 605,
+   "salto_de_luz": -0.05,
+   "zona_que_parpadea": 1.14
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 606,
+   "salto_de_luz": -0.05,
+   "zona_que_parpadea": 1.28
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 608,
+   "salto_de_luz": 0.03,
+   "zona_que_parpadea": 1.02
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 610,
+   "salto_de_luz": 0.03,
+   "zona_que_parpadea": 1.01
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 618,
+   "salto_de_luz": 0.66,
+   "zona_que_parpadea": 0.87
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 620,
+   "salto_de_luz": -0.57,
+   "zona_que_parpadea": 1.03
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 772,
+   "salto_de_luz": -0.09,
+   "zona_que_parpadea": 1.03
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 773,
+   "salto_de_luz": -0.08,
+   "zona_que_parpadea": 1.43
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 775,
+   "salto_de_luz": -0.13,
+   "zona_que_parpadea": 1.11
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 776,
+   "salto_de_luz": -0.02,
+   "zona_que_parpadea": 1.21
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 777,
+   "salto_de_luz": -0.01,
+   "zona_que_parpadea": 1.26
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 778,
+   "salto_de_luz": 0.11,
+   "zona_que_parpadea": 1.29
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 780,
+   "salto_de_luz": 0.11,
+   "zona_que_parpadea": 1.07
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 783,
+   "salto_de_luz": 0.6,
+   "zona_que_parpadea": 0.96
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 785,
+   "salto_de_luz": -0.57,
+   "zona_que_parpadea": 1.03
+  },
+  {
+   "escena": "Scene",
+   "cuadro": 786,
+   "salto_de_luz": -0.01,
+   "zona_que_parpadea": 1.02
+  }
+ ],
+ "iguales_al_anterior": {},
+ "congeladas": [],
+ "por_procesador": {
+  "AMD EPYC 9J45 128-Core Processor": {
+   "cuadros": 593,
+   "desvio_medio": -0.0143
+  },
+  "AMD EPYC 7J13 64-Core Processor": {
+   "cuadros": 163,
+   "desvio_medio": 0.0042
+  },
+  "AMD EPYC 7742 64-Core Processor": {
+   "cuadros": 15,
+   "desvio_medio": 0.0114
+  },
+  "AMD EPYC 9J14 96-Core Processor": {
+   "cuadros": 22,
+   "desvio_medio": -0.0071
+  },
+  "AMD EPYC 7763 64-Core Processor": {
+   "cuadros": 25,
+   "desvio_medio": -0.0576
+  },
+  "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz": {
+   "cuadros": 18,
+   "desvio_medio": 0.0042
+  }
+ },
+ "tabla": [
+  {
+   "maquina": "oracle_batch-02ae0ce1",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 56.9,
+   "total_min": 8.0
+  },
+  {
+   "maquina": "oracle_batch-03aa2e13",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 55.8,
+   "total_min": 7.4
+  },
+  {
+   "maquina": "oracle_batch-0453c78a",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 77.9,
+   "total_min": 9.6
+  },
+  {
+   "maquina": "oracle_batch-056ae0b1",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 87.5,
+   "total_min": 4.1
+  },
+  {
+   "maquina": "oracle_batch-0796f60d",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 64.3,
+   "total_min": 9.1
+  },
+  {
+   "maquina": "oracle_batch-0864040d",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 84.8,
+   "total_min": 2.8
+  },
+  {
+   "maquina": "oracle_batch-094386de",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 77.8,
+   "total_min": 9.6
+  },
+  {
+   "maquina": "oracle_batch-0a6fbac4",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 55.9,
+   "total_min": 8.5
+  },
+  {
+   "maquina": "oracle_batch-0ae1aef3",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 56.0,
+   "total_min": 8.5
+  },
+  {
+   "maquina": "oracle_batch-1044c0c2",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 9,
+   "segundos_por_cuadro": 55.7,
+   "total_min": 9.0
+  },
+  {
+   "maquina": "oracle_batch-12d355b8",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 9,
+   "segundos_por_cuadro": 58.6,
+   "total_min": 9.1
+  },
+  {
+   "maquina": "oracle_batch-1c2221fe",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 64.9,
+   "total_min": 3.5
+  },
+  {
+   "maquina": "oracle_batch-1fc982b0",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 58.7,
+   "total_min": 9.1
+  },
+  {
+   "maquina": "oracle_batch-22c23191",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 104.2,
+   "total_min": 4.6
+  },
+  {
+   "maquina": "oracle_batch-237906d5",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 59.3,
+   "total_min": 8.8
+  },
+  {
+   "maquina": "oracle_batch-27bc5c97",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 91.3,
+   "total_min": 3.0
+  },
+  {
+   "maquina": "oracle_batch-2942b24f",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 60.5,
+   "total_min": 8.6
+  },
+  {
+   "maquina": "oracle_batch-297c17fe",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 55.9,
+   "total_min": 8.1
+  },
+  {
+   "maquina": "oracle_batch-324ef450",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 79.5,
+   "total_min": 8.7
+  },
+  {
+   "maquina": "oracle_batch-333b9b06",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 64.6,
+   "total_min": 9.5
+  },
+  {
+   "maquina": "oracle_batch-34405461",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 62.8,
+   "total_min": 3.5
+  },
+  {
+   "maquina": "oracle_batch-410f9000",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 85.5,
+   "total_min": 9.4
+  },
+  {
+   "maquina": "oracle_batch-4207cdec",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 75.3,
+   "total_min": 8.4
+  },
+  {
+   "maquina": "oracle_batch-428eba33",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 59.3,
+   "total_min": 8.5
+  },
+  {
+   "maquina": "oracle_batch-45ae4920",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 84.8,
+   "total_min": 8.0
+  },
+  {
+   "maquina": "oracle_batch-467e484d",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 59.2,
+   "total_min": 7.9
+  },
+  {
+   "maquina": "oracle_batch-4c9be13f",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 87.8,
+   "total_min": 2.9
+  },
+  {
+   "maquina": "oracle_batch-4f45ab8a",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 77.8,
+   "total_min": 7.5
+  },
+  {
+   "maquina": "oracle_batch-56284fa5",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 89.6,
+   "total_min": 3.0
+  },
+  {
+   "maquina": "oracle_batch-59989285",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 95.5,
+   "total_min": 3.2
+  },
+  {
+   "maquina": "oracle_batch-5c0c4185",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 86.9,
+   "total_min": 9.3
+  },
+  {
+   "maquina": "oracle_batch-5c3659e3",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 74.7,
+   "total_min": 8.7
+  },
+  {
+   "maquina": "oracle_batch-5c43c0ef",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 55.8,
+   "total_min": 7.6
+  },
+  {
+   "maquina": "oracle_batch-5c7b3e22",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 87.1,
+   "total_min": 8.1
+  },
+  {
+   "maquina": "oracle_batch-5d698600",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 97.8,
+   "total_min": 4.5
+  },
+  {
+   "maquina": "oracle_batch-5fa96682",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 58.1,
+   "total_min": 8.2
+  },
+  {
+   "maquina": "oracle_batch-60d79480",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 61.7,
+   "total_min": 8.8
+  },
+  {
+   "maquina": "oracle_batch-62fa5b55",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 67.8,
+   "total_min": 7.8
+  },
+  {
+   "maquina": "oracle_batch-633b004e",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 57.9,
+   "total_min": 7.8
+  },
+  {
+   "maquina": "oracle_batch-65f4932a",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 66.7,
+   "total_min": 7.9
+  },
+  {
+   "maquina": "oracle_batch-6861c532",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 66.0,
+   "total_min": 9.3
+  },
+  {
+   "maquina": "oracle_batch-721ea5ef",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 69.0,
+   "total_min": 8.2
+  },
+  {
+   "maquina": "oracle_batch-72fbecbc",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 74.6,
+   "total_min": 9.6
+  },
+  {
+   "maquina": "oracle_batch-7720fe19",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 66.3,
+   "total_min": 3.8
+  },
+  {
+   "maquina": "oracle_batch-78f76bd1",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 84.8,
+   "total_min": 2.8
+  },
+  {
+   "maquina": "oracle_batch-796d6a9a",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 84.1,
+   "total_min": 2.8
+  },
+  {
+   "maquina": "oracle_batch-7a07bb5a",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 58.5,
+   "total_min": 8.6
+  },
+  {
+   "maquina": "oracle_batch-7aa72dfe",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 85.1,
+   "total_min": 2.8
+  },
+  {
+   "maquina": "oracle_batch-7e8788fc",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 59.2,
+   "total_min": 7.8
+  },
+  {
+   "maquina": "oracle_batch-80a5c227",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 71.8,
+   "total_min": 9.5
+  },
+  {
+   "maquina": "oracle_batch-81c5f324",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 65.4,
+   "total_min": 9.5
+  },
+  {
+   "maquina": "oracle_batch-87639cf9",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 89.1,
+   "total_min": 4.5
+  },
+  {
+   "maquina": "oracle_batch-88537632",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 79.2,
+   "total_min": 4.1
+  },
+  {
+   "maquina": "oracle_batch-8beaab95",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 9,
+   "segundos_por_cuadro": 60.3,
+   "total_min": 9.3
+  },
+  {
+   "maquina": "oracle_batch-9a7c512c",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 87.7,
+   "total_min": 8.4
+  },
+  {
+   "maquina": "oracle_batch-9ad31158",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 55.3,
+   "total_min": 7.9
+  },
+  {
+   "maquina": "oracle_batch-9d7116c7",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 84.2,
+   "total_min": 8.8
+  },
+  {
+   "maquina": "oracle_batch-9f6dfbeb",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 55.1,
+   "total_min": 8.4
+  },
+  {
+   "maquina": "oracle_batch-a2bd1c03",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 73.6,
+   "total_min": 8.4
+  },
+  {
+   "maquina": "oracle_batch-a312e100",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 51.6,
+   "total_min": 8.6
+  },
+  {
+   "maquina": "oracle_batch-a4a0af7b",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 90.3,
+   "total_min": 3.0
+  },
+  {
+   "maquina": "oracle_batch-a8cd104b",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 91.4,
+   "total_min": 3.0
+  },
+  {
+   "maquina": "oracle_batch-a9ab5b87",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 71.3,
+   "total_min": 8.4
+  },
+  {
+   "maquina": "oracle_batch-aa48e4c3",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 104.2,
+   "total_min": 3.5
+  },
+  {
+   "maquina": "oracle_batch-ae6e4052",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 5,
+   "segundos_por_cuadro": 93.4,
+   "total_min": 7.8
+  },
+  {
+   "maquina": "oracle_batch-b0eaa7be",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 74.8,
+   "total_min": 9.6
+  },
+  {
+   "maquina": "oracle_batch-b638485b",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 58.6,
+   "total_min": 8.8
+  },
+  {
+   "maquina": "oracle_batch-b6bdcb97",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 66.1,
+   "total_min": 7.8
+  },
+  {
+   "maquina": "oracle_batch-ba325845",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 65.2,
+   "total_min": 3.3
+  },
+  {
+   "maquina": "oracle_batch-bb25cf88",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 74.7,
+   "total_min": 2.5
+  },
+  {
+   "maquina": "oracle_batch-c0141f30",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 102.7,
+   "total_min": 4.5
+  },
+  {
+   "maquina": "oracle_batch-c0c845bc",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 66.5,
+   "total_min": 8.6
+  },
+  {
+   "maquina": "oracle_batch-c3cab916",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 69.6,
+   "total_min": 9.3
+  },
+  {
+   "maquina": "oracle_batch-c438dfd5",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 63.8,
+   "total_min": 8.4
+  },
+  {
+   "maquina": "oracle_batch-c4dc2de0",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 66.1,
+   "total_min": 3.3
+  },
+  {
+   "maquina": "oracle_batch-c4ee4d42",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 79.2,
+   "total_min": 9.7
+  },
+  {
+   "maquina": "oracle_batch-c84c6884",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 108.4,
+   "total_min": 3.6
+  },
+  {
+   "maquina": "oracle_batch-ceb5d2ff",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 53.2,
+   "total_min": 8.2
+  },
+  {
+   "maquina": "oracle_batch-d0870856",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 66.8,
+   "total_min": 8.2
+  },
+  {
+   "maquina": "oracle_batch-d0e626c5",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 68.3,
+   "total_min": 8.4
+  },
+  {
+   "maquina": "oracle_batch-d34cb779",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 57.8,
+   "total_min": 3.0
+  },
+  {
+   "maquina": "oracle_batch-d375559c",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 63.7,
+   "total_min": 3.5
+  },
+  {
+   "maquina": "oracle_batch-d943ceba",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 109.2,
+   "total_min": 3.6
+  },
+  {
+   "maquina": "oracle_batch-d958f582",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 74.1,
+   "total_min": 8.1
+  },
+  {
+   "maquina": "oracle_batch-dc1176d6",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 95.9,
+   "total_min": 3.2
+  },
+  {
+   "maquina": "oracle_batch-dc637bb7",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 68.9,
+   "total_min": 3.7
+  },
+  {
+   "maquina": "oracle_batch-e093913b",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 71.4,
+   "total_min": 8.2
+  },
+  {
+   "maquina": "oracle_batch-e3f7874f",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 79.7,
+   "total_min": 9.9
+  },
+  {
+   "maquina": "oracle_batch-ed32b5e6",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 65.1,
+   "total_min": 3.2
+  },
+  {
+   "maquina": "oracle_batch-ed917a5c",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 58.4,
+   "total_min": 8.5
+  },
+  {
+   "maquina": "oracle_batch-ede9d08b",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 2,
+   "segundos_por_cuadro": 80.9,
+   "total_min": 2.7
+  },
+  {
+   "maquina": "oracle_batch-f03f4320",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 3,
+   "segundos_por_cuadro": 65.5,
+   "total_min": 3.7
+  },
+  {
+   "maquina": "oracle_batch-f0fffecc",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 56.1,
+   "total_min": 7.9
+  },
+  {
+   "maquina": "oracle_batch-f230fc37",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 9,
+   "segundos_por_cuadro": 53.6,
+   "total_min": 8.6
+  },
+  {
+   "maquina": "oracle_batch-f9f46bdb",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 57.7,
+   "total_min": 8.1
+  },
+  {
+   "maquina": "oracle_batch-fdc62993",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 61.6,
+   "total_min": 8.4
+  },
+  {
+   "maquina": "oracle_funcion-0add5992",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 222.9,
+   "total_min": 12.3
+  },
+  {
+   "maquina": "oracle_funcion-17c7efc9",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 370.8,
+   "total_min": 12.4
+  },
+  {
+   "maquina": "oracle_funcion-190c7656",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 365.6,
+   "total_min": 15.8
+  },
+  {
+   "maquina": "oracle_funcion-2bc3925c",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 312.3,
+   "total_min": 10.4
+  },
+  {
+   "maquina": "oracle_funcion-34dac600",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 305.3,
+   "total_min": 15.4
+  },
+  {
+   "maquina": "oracle_funcion-37a3bc95",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 341.5,
+   "total_min": 15.4
+  },
+  {
+   "maquina": "oracle_funcion-3d6393c0",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 3,
+   "cuadros": 4,
+   "segundos_por_cuadro": 202.1,
+   "total_min": 15.7
+  },
+  {
+   "maquina": "oracle_funcion-3de8b050",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 3,
+   "cuadros": 4,
+   "segundos_por_cuadro": 209.2,
+   "total_min": 14.0
+  },
+  {
+   "maquina": "oracle_funcion-43550712",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 227.8,
+   "total_min": 14.7
+  },
+  {
+   "maquina": "oracle_funcion-444a9883",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 195.9,
+   "total_min": 13.7
+  },
+  {
+   "maquina": "oracle_funcion-4945eb71",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 265.9,
+   "total_min": 14.6
+  },
+  {
+   "maquina": "oracle_funcion-4994f204",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 3,
+   "segundos_por_cuadro": 288.0,
+   "total_min": 13.2
+  },
+  {
+   "maquina": "oracle_funcion-4b68e9e3",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 253.4,
+   "total_min": 14.6
+  },
+  {
+   "maquina": "oracle_funcion-4fea3ab6",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 239.8,
+   "total_min": 13.7
+  },
+  {
+   "maquina": "oracle_funcion-58545dfb",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 4,
+   "segundos_por_cuadro": 213.0,
+   "total_min": 15.4
+  },
+  {
+   "maquina": "oracle_funcion-58595a17",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 2,
+   "cuadros": 2,
+   "segundos_por_cuadro": 425.0,
+   "total_min": 14.2
+  },
+  {
+   "maquina": "oracle_funcion-5f4329d2",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 3,
+   "segundos_por_cuadro": 280.5,
+   "total_min": 12.4
+  },
+  {
+   "maquina": "oracle_funcion-611ff523",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 363.6,
+   "total_min": 12.1
+  },
+  {
+   "maquina": "oracle_funcion-616c7d2a",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 239.0,
+   "total_min": 14.7
+  },
+  {
+   "maquina": "oracle_funcion-6562f0cf",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 240.6,
+   "total_min": 17.8
+  },
+  {
+   "maquina": "oracle_funcion-713394e9",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 377.6,
+   "total_min": 16.0
+  },
+  {
+   "maquina": "oracle_funcion-71a37717",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 292.3,
+   "total_min": 15.0
+  },
+  {
+   "maquina": "oracle_funcion-71f2969c",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 194.0,
+   "total_min": 10.8
+  },
+  {
+   "maquina": "oracle_funcion-72e91f13",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 392.8,
+   "total_min": 13.1
+  },
+  {
+   "maquina": "oracle_funcion-7364501d",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 267.6,
+   "total_min": 14.3
+  },
+  {
+   "maquina": "oracle_funcion-7c053ce9",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 403.7,
+   "total_min": 13.5
+  },
+  {
+   "maquina": "oracle_funcion-7d2acc05",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 243.9,
+   "total_min": 14.9
+  },
+  {
+   "maquina": "oracle_funcion-829e1d27",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 231.4,
+   "total_min": 11.4
+  },
+  {
+   "maquina": "oracle_funcion-8c5cb9a8",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 3,
+   "segundos_por_cuadro": 231.7,
+   "total_min": 11.9
+  },
+  {
+   "maquina": "oracle_funcion-92322ca5",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 4,
+   "segundos_por_cuadro": 204.9,
+   "total_min": 14.6
+  },
+  {
+   "maquina": "oracle_funcion-9332c759",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 3,
+   "segundos_por_cuadro": 317.9,
+   "total_min": 14.6
+  },
+  {
+   "maquina": "oracle_funcion-95d7b86d",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 236.5,
+   "total_min": 15.2
+  },
+  {
+   "maquina": "oracle_funcion-98c3fb1b",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 4,
+   "segundos_por_cuadro": 229.2,
+   "total_min": 15.5
+  },
+  {
+   "maquina": "oracle_funcion-9d9efa20",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 357.9,
+   "total_min": 16.4
+  },
+  {
+   "maquina": "oracle_funcion-a2205277",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 370.3,
+   "total_min": 12.3
+  },
+  {
+   "maquina": "oracle_funcion-a41ed14b",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 3,
+   "segundos_por_cuadro": 276.5,
+   "total_min": 13.9
+  },
+  {
+   "maquina": "oracle_funcion-a46189c0",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 3,
+   "cuadros": 5,
+   "segundos_por_cuadro": 188.2,
+   "total_min": 14.8
+  },
+  {
+   "maquina": "oracle_funcion-a6967f2c",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 309.0,
+   "total_min": 13.5
+  },
+  {
+   "maquina": "oracle_funcion-a96ce379",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 243.9,
+   "total_min": 12.8
+  },
+  {
+   "maquina": "oracle_funcion-b2a39607",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 352.1,
+   "total_min": 16.3
+  },
+  {
+   "maquina": "oracle_funcion-b6d01568",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 303.3,
+   "total_min": 10.1
+  },
+  {
+   "maquina": "oracle_funcion-b6d43475",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 317.0,
+   "total_min": 10.6
+  },
+  {
+   "maquina": "oracle_funcion-c5aabd08",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 4,
+   "segundos_por_cuadro": 190.0,
+   "total_min": 15.1
+  },
+  {
+   "maquina": "oracle_funcion-c7f7a387",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 248.3,
+   "total_min": 13.8
+  },
+  {
+   "maquina": "oracle_funcion-ceeb986f",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 241.8,
+   "total_min": 12.2
+  },
+  {
+   "maquina": "oracle_funcion-cf5af42d",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 306.8,
+   "total_min": 14.0
+  },
+  {
+   "maquina": "oracle_funcion-d145c9b7",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 3,
+   "segundos_por_cuadro": 306.2,
+   "total_min": 15.1
+  },
+  {
+   "maquina": "oracle_funcion-d98fcd7b",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 234.0,
+   "total_min": 14.1
+  },
+  {
+   "maquina": "oracle_funcion-dd05bc4e",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 202.4,
+   "total_min": 12.3
+  },
+  {
+   "maquina": "oracle_funcion-e72dd063",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 4,
+   "segundos_por_cuadro": 228.0,
+   "total_min": 15.8
+  },
+  {
+   "maquina": "oracle_funcion-ea9e8e84",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 2,
+   "cuadros": 3,
+   "segundos_por_cuadro": 250.3,
+   "total_min": 12.5
+  },
+  {
+   "maquina": "oracle_funcion-eb483305",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 2,
+   "segundos_por_cuadro": 355.4,
+   "total_min": 11.8
+  },
+  {
+   "maquina": "oracle_funcion-f3ee8c7a",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 3,
+   "segundos_por_cuadro": 221.0,
+   "total_min": 12.3
+  },
+  {
+   "maquina": "oracle_funcion-f4fbdb2f",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 275.3,
+   "total_min": 15.8
+  },
+  {
+   "maquina": "oracle_funcion-fc1ff8dd",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 15,
+   "cuadros": 3,
+   "segundos_por_cuadro": 215.3,
+   "total_min": 12.6
+  },
+  {
+   "maquina": "oracle_funcion-ff7ab93f",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 7,
+   "cuadros": 4,
+   "segundos_por_cuadro": 245.6,
+   "total_min": 15.9
+  },
+  {
+   "maquina": "oracle_dataflow-04bc555f",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 94.7,
+   "total_min": 12.5
+  },
+  {
+   "maquina": "oracle_dataflow-0f656cf8",
+   "equipo": "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz",
+   "nucleos": 4,
+   "cuadros": 7,
+   "segundos_por_cuadro": 108.0,
+   "total_min": 13.9
+  },
+  {
+   "maquina": "oracle_dataflow-1310eaa5",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 14,
+   "segundos_por_cuadro": 50.0,
+   "total_min": 13.9
+  },
+  {
+   "maquina": "oracle_dataflow-15683d23",
+   "equipo": "AMD EPYC 7742 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 200.0,
+   "total_min": 12.4
+  },
+  {
+   "maquina": "oracle_dataflow-18a4de60",
+   "equipo": "AMD EPYC 9J45 128-Core Processor",
+   "nucleos": 4,
+   "cuadros": 12,
+   "segundos_por_cuadro": 62.9,
+   "total_min": 12.9
+  },
+  {
+   "maquina": "oracle_dataflow-2792bcdd",
+   "equipo": "AMD EPYC 9J14 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 9,
+   "segundos_por_cuadro": 81.5,
+   "total_min": 13.5
+  },
+  {
+   "maquina": "oracle_dataflow-2e7e64a0",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 120.8,
+   "total_min": 12.6
+  },
+  {
+   "maquina": "oracle_dataflow-49354843",
+   "equipo": "AMD EPYC 9J14 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 8,
+   "segundos_por_cuadro": 108.2,
+   "total_min": 13.9
+  },
+  {
+   "maquina": "oracle_dataflow-66acdcf9",
+   "equipo": "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz",
+   "nucleos": 4,
+   "cuadros": 5,
+   "segundos_por_cuadro": 164.8,
+   "total_min": 13.4
+  },
+  {
+   "maquina": "oracle_dataflow-72e276d4",
+   "equipo": "AMD EPYC 7742 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 5,
+   "segundos_por_cuadro": 167.5,
+   "total_min": 12.5
+  },
+  {
+   "maquina": "oracle_dataflow-a679dbbc",
+   "equipo": "AMD EPYC 7742 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 138.4,
+   "total_min": 14.0
+  },
+  {
+   "maquina": "oracle_dataflow-ab51a97e",
+   "equipo": "Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 122.8,
+   "total_min": 12.0
+  },
+  {
+   "maquina": "oracle_dataflow-c995cc39",
+   "equipo": "AMD EPYC 7763 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 4,
+   "segundos_por_cuadro": 173.4,
+   "total_min": 11.6
+  },
+  {
+   "maquina": "oracle_dataflow-cfe43d70",
+   "equipo": "AMD EPYC 7J13 64-Core Processor",
+   "nucleos": 4,
+   "cuadros": 6,
+   "segundos_por_cuadro": 124.9,
+   "total_min": 12.7
+  },
+  {
+   "maquina": "oracle_dataflow-e10ceea3",
+   "equipo": "AMD EPYC 9J14 96-Core Processor",
+   "nucleos": 4,
+   "cuadros": 5,
+   "segundos_por_cuadro": 152.3,
+   "total_min": 11.9
+  }
+ ],
+ "escenas": {
+  "Scene": "0-837"
+ }
+}
