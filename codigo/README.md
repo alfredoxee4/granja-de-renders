@@ -1,23 +1,45 @@
-# Reproducir el sonido del reel 1
+# Sonido del reel 1 · 31 de diciembre
 
-El montaje usa los originales de `voz/`, los dos clips DJI, `Video_267440.mp4`, las pistas de audio de `escenas/` y `material/musica/Spicy.mp4`. No requiere modelos ni servicios de generación. Se necesitan FFmpeg y Python con NumPy, SciPy, SoundFile y pyloudnorm.
+## Archivos entregados
 
-Ejecutar desde la raíz de reel1. Comprobar con `memory_pressure -Q` que haya más del 30 % libre antes de cada proceso de audio. Ejecutar una orden cada vez.
+Los tres WAV duran 1.624.000 muestras por canal, 800 muestras por cuadro. Tienen 48 kHz, 24 bits y dos canales. La mezcla se puede usar desde la primera muestra con ganancia unitaria.
+
+Para reconstruirla desde las pistas, colocar `voz.wav` y `musica.wav` en cero y sumar cada archivo de `efectos/` a partir de la muestra más próxima a su tiempo de entrada. Los niveles y el panorama ya están aplicados. Cada fila de `efectos` en [niveles.json](niveles.json) contiene, en orden, nombre, inicio en segundos, duración en segundos y pico en dBFS. Las [notas](../sonido/NOTAS.md) describen los 42 sonidos y las decisiones de montaje.
+
+## Repetir la mezcla en esta Mac
+
+Ejecutar desde la raíz de reel1, una tarea a la vez. Antes de cada orden con carga, comprobar más de 35 % de memoria libre y al menos 5 GB disponibles. Se necesitan FFmpeg y Python con NumPy, SciPy, SoundFile y pyloudnorm. Ningún paso reproduce audio por los altavoces.
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHON_AUDIO=/Users/alfredoxee4/piano-build/venv/bin/python
-memory_pressure -Q
-"$PYTHON_AUDIO" entrega/codigo/mezcla.py 3
-memory_pressure -Q
-"$PYTHON_AUDIO" entrega/codigo/revisar.py 3
-memory_pressure -Q
-"$PYTHON_AUDIO" entrega/codigo/entregar.py
+comprobar_recursos_reel() {
+  libre=$(memory_pressure | awk '/free percentage/{print int($NF)}')
+  disco=$(df -k . | awk 'NR==2{print $4}')
+  [ "$libre" -gt 35 ] && [ "$disco" -ge 5242880 ]
+}
+comprobar_recursos_reel && nice -n 15 "$PYTHON_AUDIO" entrega/codigo/entregar.py --entrega
+comprobar_recursos_reel && nice -n 15 "$PYTHON_AUDIO" entrega/codigo/mezcla.py 31
+comprobar_recursos_reel && nice -n 15 "$PYTHON_AUDIO" entrega/codigo/revisar.py 31
+comprobar_recursos_reel && nice -n 15 "$PYTHON_AUDIO" entrega/codigo/entregar.py
 ```
 
-- `mezcla.py` monta voz, música y efectos a 48 kHz, ajusta el nivel con detección enlazada y escribe la candidata en `trabajo/sonido/v2/`. El número del argumento identifica la copia de escucha, no cambia el audio.
-- `revisar.py` comprueba la suma y genera los MP4 de pantalla negra de los efectos aislados, el filtrado de teléfono y el empalme. El archivo de efectos aislados está normalizado para escuchar detalles. Los niveles de entrega figuran en `niveles.json` y en las notas.
-- `entregar.py` comprueba la candidata. Sólo la opción `--guardar` sustituye los WAV locales y el inventario de niveles tras la escucha. La mezcla se sustituye al final mediante cambio de nombre. No se toca el video original.
+- `entregar.py --entrega` comprueba los archivos que ya están en entrega, incluida la suma, los bips y el silencio de la voz y la música desde 31,950 s.
+- `mezcla.py` vuelve a montar los originales locales y deja los WAV de prueba en `trabajo/sonido/dic31/`. Para el cierre de "mismo" se necesitan 112 ms de la nota de voz de Alfredo. La fuente permanece fuera de la entrega.
+- `revisar.py` prepara las pruebas de pantalla negra en `trabajo/sonido/`. Incluye la palabra en bucle, la frase aislada, mono de 350 a 7000 Hz, los efectos solos y el empalme del reel.
+- `entregar.py` valida esa copia de prueba. Para reemplazar las pistas tras la escucha se usa la opción `--guardar`. La mezcla se sustituye en último lugar.
 
-Para reconstruir el WAV con las pistas entregadas, colocar `voz.wav` y `musica.wav` en cero y sumar cada efecto estéreo en la muestra más cercana a su hora de inicio, sin volver a aplicar volumen, panorama ni limitador. Cada fila de `niveles.json` en `efectos` contiene el nombre sin extensión, el inicio en segundos, la duración en segundos y el pico de muestra en dBFS. Todas las pistas incluyen la misma ganancia final.
+## Video
 
+La pista visual va por copia. La escala de tiempo del contenedor permite representar exactamente la duración de los dos flujos. Con los archivos locales se puede hacer una copia de control sin sobrescribir el MP4 revisado.
+
+```sh
+comprobar_recursos_reel && nice -n 15 ffmpeg -nostdin -n -threads 1 -i imagen_final.mp4 -threads 1 -i entrega/sonido/mezcla.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -aac_tns 0 -aac_pns 0 -threads:a 1 -movie_timescale 48000 -movflags +faststart "trabajo/control_v2.mp4"
+```
+
+Desde la carpeta `para_ver_v2.partes` se recupera el MP4 idéntico concatenando `paa`, `pab` y `pac` en ese orden. [md5.txt](../para_ver_v2.partes/md5.txt) contiene el MD5 del archivo completo y el de cada parte.
+
+```sh
+test ! -e "PARA VER v2.mp4" && nice -n 15 cat paa pab pac > "PARA VER v2.mp4"
+nice -n 15 md5 -q "PARA VER v2.mp4"
+```

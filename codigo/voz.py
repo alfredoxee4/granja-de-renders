@@ -1,4 +1,4 @@
-"""Voz original, sin síntesis, puertas de ruido ni sustitución de palabras."""
+"""Voz original, cortes de Alfredo sin síntesis ni puertas de ruido."""
 from base import *
 def color(x):
     # Promedio por octavas parciales sobre la porción hablada.
@@ -25,20 +25,58 @@ def perspectiva(x):
     for retardo,ganancia in [(.0073,.038),(.0117,-.027),(.021,.029),(.0274,.015)]:
         paste(voz,pared*ganancia,retardo)
     return voz
+def unir_fase(izq,der,d):
+    # Alinear los periodos graves dentro de la vocal o la nasal.
+    # La transición suma uno y sólo usa muestras de las dos tomas.
+    k=n(d)
+    h=der[:k+n(.008)]
+    c=S.correlate(h,izq[-k:],mode='valid')/np.sqrt(S.correlate(h*h,np.ones(k),mode='valid')+1e-12)
+    der=der[c.argmax():]
+    w=np.sin(np.linspace(0,np.pi/2,k))**2
+    return np.r_[izq[:-k],izq[-k:]*(1-w)+der[:k]*w,der[k:]]
+
+def mismo(A):
+    # De A se conservan el "yo", el ataque de "mis" y la entrada de la segunda m.
+    # Se prolonga la i unos 30 ms con ciclos contiguos de esa misma vocal.
+    a=n(7.46)
+    x=unir_fase(A[a:n(7.982)],A[n(7.936):n(8.042)],.012)
+    x*=db(np.interp(np.arange(len(x))/F,
+        [.425,.477,.492,.527,.546,.576,.61],[0,0,1,1.6,1,-1,0]))
+    # Se toman 112 ms de "yo mismo" sin la s de la palabra siguiente.
+    # El original permanece en material. Sólo se lee la porción que se va a usar.
+    nota=next(p for p in sorted((P/'material/voz_notas').glob('*.m4a')) if p.stat().st_size>1000000)
+    mo=filt(read(nota,78.575,78.687),72,'highpass')
+    assert len(mo)==n(.112) and abs(level(rms(mo))+24.7)<1.0
+    # Cambio progresivo de velocidad para acercar la altura de la vocal
+    # al descenso de tono que ya se oye al final de la frase en A.
+    k=round(2*len(mo)/(.803+.720))
+    pos=np.cumsum(np.linspace(.803,.720,k))-.803
+    y=np.interp(pos,np.arange(len(mo)),mo)
+    y*=db(np.interp(np.arange(len(y))/F,[0,.02,.036,.065,.088,.108,.124,.135,.16],
+                    [5,5,5.8,8,6.4,3.8,1.8,-1,-8]))
+    y=eq(y,np.array([0,-1,0,0,3.9,4.7,5,4,3.8,4,1.5,.6,0,-2]))
+    z=unir_fase(x,fade(y,0,.034),.025)
+    # Caída de aire de la vocal de A sin la explosión de la t.
+    aire=A[n(8.195):n(8.296)].copy()
+    aire*=db(np.interp(np.arange(len(aire))/F,
+                [0,.014,.025,.035,.05,.06,.104],[9,12,10,7,2,4,3]))
+    w=np.sin(np.linspace(0,np.pi/2,n(.063)))**2
+    z=np.r_[z[:-len(w)],z[-len(w):]*(1-w*.65)+aire[:len(w)]*w,aire[len(w):]]
+    final=A.copy()
+    final[a:n(8.296)]=0
+    final[a:a+len(z)]=fade(z,0,.009)
+    return final
+
 def hacer():
     A,B,C=[filt(read(P/'voz'/(k+'.wav')),72,'highpass') for k in 'ABC']
     r=filt(read(clip('DJI_143948'),4.6,8.86),87,'highpass')
-    gr=filt(read(clip('DJI_143928'),8.17,9.62),100,'highpass')
-    # En el comienzo del grito hay una fracción de palabra de la toma original.
-    p=np.clip((np.arange(len(gr))/F-.085)/.092,0,1)
-    gr=gr*p+filt(gr,665,'highpass')*(1-p)
     delta=color(r[n(.06):n(4.22)])-color(np.r_[A,B,C])
     delta-=np.mean(delta[2:-2])
     delta=np.clip(smooth(delta,3)*.58,-3.8,3.8)
     print('Corrección en dB',np.round(delta,1))
     # Los márgenes protegen fonemas que continúan más allá de palabras.json.
     v=np.zeros(N)
-    for src,partes in [(A,[(.25,len(A)/F,-.25)]),
+    for src,partes in [(mismo(A),[(.25,len(A)/F,-.25)]),
         # Solo se acorta el hueco de B tras el segundo "pollo". Esos 170 ms
         # pasan al final de "proteína" para mantener "Y ella" en su sitio.
         (B,[(.20,2.70,12.10),(4.883,6.16,10.016),(6.20,9.965,14.20),
@@ -51,7 +89,7 @@ def hacer():
     # Apoyo de palabras débiles, no de pausas ni de respiraciones.
     puntos=[(0,1.1),(.33,.5),(.58,0),(8.30,0),(8.95,.7),(9.17,1.8),(9.5,1.8),(9.65,0),
             (21.75,0),(22.36,2.1),(23.36,2.1),(23.65,1.65),(24.1,0),(25.08,1.15),(25.72,0),
-            (26.78,0),(27.35,1.5),(27.51,1.5),(27.59,-.6),(28.04,0),(31.44,0),(31.76,1.1),(31.95,0)]
+            (26.78,0),(27.35,1.5),(27.51,1.5),(27.59,-.6),(28.04,0),(31.44,0),(31.672,1.3),(31.718,3.6),(31.75,3.6),(31.776,1.3),(31.80,1.5),(31.838,3.1),(31.884,3.1),(31.95,0)]
     v*=db(np.interp(np.arange(N)/F,*zip(*puntos)))
     # Dar aire a las vocales de cierre que caen bajo los acentos de Spicy.
     for a,b,c,d,g in [(9.205,9.314,9.360,9.422,4.25),
@@ -69,6 +107,6 @@ def hacer():
     w=np.interp(np.arange(len(r))/F+4.6,[7.78,7.98,8.29,8.47],[0,.55,.55,0])
     r+=(fondo-r)*w
     paste(v,nivel(eq(r,-delta*.43),-21.25),16.14)
-    paste(v,fade(nivel(gr,-23.4),.009,.038),31.95)
+    assert not v[n(31.95):].any()
     return stereo(v)
-if __name__=='__main__': preview('voz2',hacer())
+if __name__=='__main__': preview('voz31',hacer())

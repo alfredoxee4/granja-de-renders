@@ -9,12 +9,12 @@ import pyloudnorm as pyln
 P=Path(__file__).resolve().parents[2]
 W=P/'trabajo/sonido'
 # Se evalúa la candidata antes de sustituir la entrega que ya usa montaje.
-D=W/'v2'
+D=W/'dic31'
 E=D/'efectos'
 for d in [W,D,E]: d.mkdir(parents=True,exist_ok=True)
 F=48000
 n=lambda s: int(round(s*F))
-N=n(33.4)
+N=1624000  # 2030 cuadros, 800 muestras por cuadro
 db=lambda g: 10**(g/20)
 level=lambda v: 20*np.log10(np.maximum(1e-10,v))
 rms=lambda x: np.sqrt(np.mean(x*x))

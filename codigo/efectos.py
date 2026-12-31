@@ -179,4 +179,48 @@ def crear():
     add('36_destello',27.99,brillo(973),-26.4)
     add('37_harina_corta',31.15,fade(harina[:n(.168)],.0004,.057),-15)
     add('38_rodillo_final',31.72,capas(.23,(0,1,madera),(.005,.64,golpe(123,.22,.52)),(.038,.34,golpe(419,.098,.76)),(.003,.43,r(2,1.762,1.94,1.16))),-10.3)
+    # Aliviar el último raspado sólo bajo la sílaba final de "mismo".
+    for nombre,s,x in L:
+        if nombre=='38_rodillo_final':
+            x*=db(np.interp(np.arange(len(x))/F,[0,.036,.13,.23],[-2.7,-3.5,-2.2,-1.5]))[:,None]
+        if nombre in ('16_rallador','17_nevada'):
+            x*=db(np.interp(s+np.arange(len(x))/F,
+                [7.61,7.745,7.91,8],[0,-2.9,-3.2,0]))[:,None]
+    # No se usa la toma de la reacción ni siquiera a bajo volumen.
+    # Se continúa el ambiente limpio de la cocina, fuera del roce de plato.
+    room=next(x for name,s,x in L if name=='26_cocina')
+    largo=N-n(31.95)
+    y=room[n(1.39):n(1.39)+largo].copy()
+    L.append(('39_ambiente_pausa',31.95,fade(y*db(-1.8),.017,.069)))
+    # Un solo contacto seco, corto y hueco, en el primer cuadro de la pregunta.
+    add('40_toque',1937/60,toque(1),-27.4)
+    # El roce llega antes del giro. La cola acompaña el regreso al primer golpe.
+    add('41_salida',33.35,salida(),-25.35,(.10,-.26))
     return L
+
+def toque(var):
+    t=time(.183)
+    if var==1:
+        # Tapa hueca de madera con un apoyo leve, sin campanilla.
+        caja=golpe(382,.125,.85)
+        cup=seno(464+173*(1-np.exp(-t*106)))*np.exp(-t*60)
+        return capas(.183,(0,.91,caja),(.001,.62,cup),(.002,.42,golpe(635,.103,.3)),
+                    (.003,.44,golpe(202,.156,.2)),(.001,.22,rebanada(3,1.677,1.816,1.5)))
+    if var==2:
+        tap=ruido(.183,535,3610)*np.exp(-t*235)
+        cup=seno(485+236*(1-np.exp(-t*97)))*np.exp(-t*55)
+        return capas(.183,(0,.63,tap),(.001,.91,cup),(.004,.57,golpe(298,.125,.34)))
+    return capas(.183,(0,.44,golpe(244,.136,.32)),(.002,.95,metal(.177,915,.60)),
+                   (.003,.72,rebanada(3,1.668,1.826,1.51)))
+
+def salida():
+    d=(N-n(33.35))/F
+    t=time(d)
+    # Roce de manga y desplazamiento de aire. Se acelera hacia el cambio de plano.
+    tela=fade(filt(rebanada(4,1.84,2.53,1.40),[335,7050]),.048,.041)[:len(t)]
+    tela*=np.interp(t,[0,.067,.135,.219,.27,.361,.438,d],[0,.11,.46,.31,.58,1,.39,0])
+    aire1=aire(d,137,1070,.734)
+    aire2=fade(filt(rebanada(3,.298,.837,1.12),[156,1350]),.04,.066)
+    cerca=aire(.275,190,1650,.56)
+    return fade(capas(d,(0,.76,tela),(0,.88,aire1),(.034,.65,aire2),
+                       (.211,.54,cerca),(.162,.064,migas(.299,37,720,4900))),.019,.024)

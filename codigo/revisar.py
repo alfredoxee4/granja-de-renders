@@ -16,7 +16,12 @@ def aislados(version,lista):
 def pruebas(version):
     datos=json.loads((D/'niveles.json').read_text())
     x=read(D/'mezcla.wav',mono=False)
-    y=read(D/'voz.wav',mono=False)+read(D/'musica.wav',mono=False)
+    v=read(D/'voz.wav')
+    y=stereo(v)+read(D/'musica.wav',mono=False)
+    palabra=np.r_[fade(v[n(7.57):n(8.10)],.002,.02),np.zeros(n(.25))]
+    frase=fade(v[n(5.875):n(9.60)],.007,.01)
+    telefono=norm(filt(frase,[350,7000],order=4))*.82
+    preview('mismo'+version,np.r_[np.tile(palabra,4),frase,np.zeros(n(.26)),telefono])
     solos=[]
     for nombre,inicio,dur,pico in datos['efectos']:
         a=read(E/(nombre+'.wav'),mono=False)
@@ -27,7 +32,7 @@ def pruebas(version):
     aislados(version,solos)
     mono=filt(x.mean(axis=1),[350,7000],order=4)
     preview('movil'+version,norm(mono)*.82)
-    preview('bucle'+version,np.concatenate([x[-n(2.52):],x[:n(2.32)]]))
+    preview('bucle'+version,np.concatenate([x[-n(3.6):],x[:n(1.27)]]))
 if __name__=='__main__':
     if sys.argv[1]=='antes':
         import efectos

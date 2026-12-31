@@ -5,8 +5,9 @@ import sys,json,shutil
 
 salida=P/'entrega/sonido'
 def validar(d):
-    info=json.loads((D/'niveles.json').read_text())
-    def abrir(p,dur=33.4):
+    datos=(P/'entrega/codigo' if d==salida else d)/'niveles.json'
+    info=json.loads(datos.read_text())
+    def abrir(p,dur=N/F):
         q=sf.info(p)
         assert (q.samplerate,q.channels,q.subtype,q.frames)==(F,2,'PCM_24',n(dur)),(q,p)
         return read(p,mono=False)
@@ -15,9 +16,10 @@ def validar(d):
     m=abrir(d/'musica.wav')
     assert peak(m[n(9.65):n(12.35)])==0 and peak(m[n(31.95):])==0
     assert peak(v[n(9.65):n(11.05)])==0
+    assert not v[n(31.95):].any() and peak(x[n(31.95):])<db(-17)
     assert not x[0].any() and not x[-1].any()
     y=v+m
-    assert len(info['efectos'])==len(list((d/'efectos').glob('*.wav')))==39
+    assert len(info['efectos'])==len(list((d/'efectos').glob('*.wav')))==42
     for nom,t,dur,pk in info['efectos']:
         w=abrir(d/'efectos'/(nom+'.wav'),dur)
         assert abs(level(peak(w))-pk)<.011,nom
@@ -55,4 +57,5 @@ def guardar():
     validar(salida)
 if __name__=='__main__':
     if '--guardar' in sys.argv: guardar()
+    elif '--entrega' in sys.argv: validar(salida)
     else: validar(D)

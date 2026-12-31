@@ -167,3 +167,21 @@ Siguiente paso: Comprobar y afinar el corte de "amasar" y el movimiento que enla
 Mezcla afinada. Aparté el rallador de "mismo" y bajé el último acento del piano y parte del golpe bajo "amasar". El toque del texto entra en el cuadro 1937, a los 32,283 s. Revisé los tres efectos nuevos, el bucle y el teléfono en el visor. La mezcla da -14,01 LUFS y -1,02 dBTP. El MP4 ya está en la raíz y su pista visual tiene el mismo SHA-256 que imagen_final.mp4. Se decodifican los 2030 cuadros. El AAC da -14,02 LUFS y -1,04 dBTP.
 
 Siguiente paso: Ver y escuchar PARA VER v2.mp4 completo, cotejar los dos cambios, guardar las pistas, el código y la documentación y verificar las partes.
+
+## 21:14 MST
+
+Vi el MP4 completo en el visor con sonido. La palabra coincide con el texto y el rallador no la tapa. Volví a mirar la entrada de la pregunta y la salida a 60 fps. El toque cae en el primer cuadro del texto. El último roce enlaza con el salto. No oigo fallos que requieran grabar.
+
+Siguiente paso: Pasar las pistas, el inventario y el código verificados a entrega/, partir el MP4 en bloques de 45m y cotejar las sumas MD5.
+
+## 21:16 MST
+
+Guardados el código, las tres pistas y los 42 efectos individuales. Volví a sumar lo guardado y el error máximo es -126,43 dBFS. La mezcla es idéntica a la usada para el video. Los tres bloques paa, pab y pac, unidos en ese orden, reproducen el MD5 f20891dfead225f453b3c723fcf2702f del MP4 de 111.257.979 bytes.
+
+Siguiente paso: Actualizar las notas y el informe. Verificar otra vez la entrega y crear CAMBIOS_LISTOS en una sola línea.
+
+## 21:17 MST
+
+Cambios del 31 de diciembre terminados. INFORME.md queda en LISTO. Revisé el MP4 completo, las pistas impresas, las 42 filas de efectos, los enlaces y los cuatro MD5. Verifiqué que no se incluyeran fuentes privadas y que ningún archivo en entrega alcance los 90 MB. Cierro con CAMBIOS_LISTOS.
+
+Siguiente paso: Ningún paso pendiente. El archivo para ver es PARA VER v2.mp4 en la raíz y la sincronización de entrega es automática.

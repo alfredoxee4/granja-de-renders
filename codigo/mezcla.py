@@ -32,6 +32,9 @@ def cancion(v):
             del medios
             y*=db(np.interp(t,[23.42,23.93,24.14,24.54,24.92,25.45,25.68,26.14],
                               [0,-2.45,-2.45,0,0,-2.3,-2.3,0]))[:,None]
+            # Justo antes del corte entra un acento de piano de 90 ms.
+            # Dejar libre la r de "amasar" sin adelantar el silencio.
+            y*=db(np.interp(t,[31.75,31.81,31.857,31.95],[0,-2,-8,-8]))[:,None]
         paste(m,fade(y,.001,.004),i)
     for (i,j,_),d in zip(cortes,diferencia(v,m)):
         m[n(i):n(j)]*=db(d-8.72)
@@ -74,7 +77,7 @@ def hacer(version):
     for nombre,t,x in items: paste(f,x,t)
     mult=limitar(v+m+f)
     z=(v+m+f)*mult
-    assert len(z)==1603200
+    assert len(z)==N==1624000
     v*=mult
     m*=mult
     save(D/'voz.wav',v)
@@ -94,4 +97,4 @@ def hacer(version):
     preview('mezcla'+version,z)
 if __name__=='__main__':
     import sys
-    hacer(sys.argv[1] if len(sys.argv)>1 else '2')
+    hacer(sys.argv[1] if len(sys.argv)>1 else '31')
