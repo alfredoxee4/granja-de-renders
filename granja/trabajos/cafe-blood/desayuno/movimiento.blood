@@ -1,0 +1,117 @@
+/// El último dominó. 1 unidad = 10 cm. El reloj común está en cuadros de 60 Hz.
+namespace bloodshot.desayuno
+
+priv fn v(x:f32,y:f32,z:f32) -> bloodshot.V3 { bloodshot.v3(x,y,z) }
+priv fn at(x:f32,y:f32,z:f32) -> bloodshot.Transform3D { bloodshot.Transform3D.at(v(x,y,z)) }
+priv fn rz(x:f32,y:f32,z:f32,a:f32) -> bloodshot.Transform3D { at(x,y,z).rotated_about(v(0.0,0.0,1.0),a) }
+priv fn co(x:f32) -> f32 { std.f32.cos(x) }
+priv fn si(x:f32) -> f32 { std.f32.sin(x) }
+priv fn sat(x:f32) -> f32 { std.f32.clamp(x,0.0,1.0) }
+priv fn curve(x:f32) -> f32 { let u=sat(x); u*u*(3.0-2.0*u) }
+priv fn mix(a:f32,b:f32,t:f32) -> f32 { a+(b-a)*t }
+priv fn frac(x:f32) -> f32 { x-std.f32.floor(x) }
+priv fn hash(i:f32) -> f32 { frac(si(12.73*i+1.17)*7321.67) }
+
+priv const H:f32=0.64
+priv const D:f32=0.118
+priv const STEP:f32=0.34
+priv const BALL:f32=0.178
+priv const X:f32=6.59
+priv const Z:f32=-0.26
+priv const TOP:f32=1.728
+priv const BASE:f32=0.203
+priv const PRESS:f32=144.0
+
+// En el frente de la ola, giro acelerado. Por detrás, la punta se apoya en el
+// dorso siguiente. h sen(a-b) + grosor = separación cos(b).
+priv fn angle(i:u64,f:f32) -> f32 {
+    let q=(f-66.0)/5.0
+    if q<=i.to_f32() { return 0.0 }
+    let lead=std.num.min<u64>(13,std.f32.floor(q).to_u64())
+    let u=q-lead.to_f32()
+    let contact=std.f32.asin((STEP-D)/H)
+    let a=contact*u*(0.80+0.20*u)
+    if lead==13 && f>=PRESS {
+        let d=f-PRESS
+        a=std.f32.acos((0.251-0.052*curve(d/2.7)+0.0035*si(d*1.22)*std.f32.exp(-d*0.29))/H)
+    } else if lead==13 {
+        a=std.num.min<f32>(a,std.f32.acos(0.251/H))
+    }
+    let n=lead
+    while n>i {
+        a=a+std.f32.asin((STEP*co(a)-D)/H)
+        n=n-1
+    }
+    a
+}
+
+priv fn cookie(i:u64,f:f32) -> bloodshot.Transform3D {
+    let a=angle(i,f)
+    let pivot=D+STEP*i.to_f32()
+    rz(pivot,0.0,(hash(i.to_f32())-0.5)*0.034,-a).compose(at(-D*0.5,H*0.5,0.0))
+}
+
+priv fn ball(f:f32) -> bloodshot.Transform3D {
+    // Plano inclinado tangente a la trayectoria de la esfera. Breve rebote en la junta.
+    let u=sat(f/59.0)
+    let d=0.128*u+0.872*u*u
+    let x=mix(-3.316,-0.745,d)
+    let y=BALL+(-0.745-x)*0.377
+    if f>59.0 {
+        x=mix(-0.745,-BALL,sat((f-59.0)/7.0))
+        y=BALL+0.027*si(std.f32.PI*sat((f-59.0)/6.0))
+    }
+    if f>66.0 {
+        let a=angle(0,f)
+        let stop=D-(D+BALL-BALL*si(a))/co(a)
+        x=std.num.min<f32>(stop,-BALL+0.050*(1.0-std.f32.exp(-(f-66.0)*0.70)))-0.067*curve((f-68.0)/14.0)
+    }
+    rz(x,y,0.0,-(x+3.316+0.177*d)/BALL)
+}
+
+priv fn push(f:f32) -> f32 { 0.052*curve((f-PRESS)/2.7) }
+priv fn level(f:f32) -> f32 {
+    let p=sat((f-188.0)/125.0)
+    BASE+0.082+0.525*p*(1.18-0.18*p)
+}
+priv fn surface_radius(f:f32) -> f32 { 0.260+0.157*(level(f)-BASE) }
+priv fn stream(f:f32) -> bloodshot.Transform3D {
+    let a=sat((f-177.0)/11.0)
+    let b=sat((f-304.0)/9.0)
+    let bottom=mix(TOP,level(f)-0.013,a*a)
+    let top=mix(TOP+0.007,level(f)-0.007,b*b)
+    let len=std.num.max<f32>(top-bottom,0.0002)
+    let radius=0.032*(1.0+0.041*si(f*0.63)+0.024*si(f*1.07))*(1.0-0.41*curve((f-295.0)/10.0))
+    at(X+0.002*si(f*0.33),bottom,Z).yaw(f*0.051).scaled(radius,len,radius)
+}
+priv fn drop(f:f32) -> bloodshot.Transform3D {
+    let a=sat((f-315.0)/9.0)
+    let y=TOP-(TOP-level(f)+0.052)*a*a
+    let w=0.032*curve((f-310.0)/5.0)*(1.0-curve((f-322.0)/3.0))+0.0002
+    at(X,y,Z).scaled(w,w*1.48,w)
+}
+
+// Trayectoria cúbica con velocidades de entrada y salida, en unidades por cuadro.
+priv fn herm(x:f32,a:f32,b:f32,da:f32,db:f32,n:f32) -> f32 {
+    let t=sat(x/n)
+    let k=1.0-t
+    mix(a,b,t*t*(3.0-2.0*t))+n*t*k*(k*da-t*db)
+}
+priv fn cam_x(f:f32) -> f32 {
+    if f<60.0 { return herm(f,-3.045,-0.47,0.005,0.078,60.0) }
+    if f<129.0 { return herm(f-60.0,-0.47,4.384,0.078,0.0655,69.0) }
+    if f<184.0 { return herm(f-129.0,4.384,6.565,0.0655,0.001,55.0) }
+    herm(f-184.0,6.565,X,0.001,0.0,176.0)
+}
+priv fn camera(f:f32) -> bloodshot.Camera3D {
+    let start=curve(f/63.0)
+    let reveal=curve((f-107.0)/65.0)
+    let master=curve((f-155.0)/59.0)
+    let finish=curve((f-213.0)/149.0)
+    let aim=v(cam_x(f),1.046-0.688*start+0.908*reveal-0.117*master-0.201*finish,-0.025+Z*reveal)
+    let yaw= -0.32-0.335*start+0.455*reveal+0.29*curve((f-151.0)/210.0)
+    let tilt=0.297+0.097*start-0.18*reveal+0.222*finish
+    let r=4.22+0.52*curve(f/86.0)+0.62*reveal-0.17*master-2.40*finish
+    let eye=aim.add(v(si(yaw)*co(tilt),si(tilt),co(yaw)*co(tilt)).mul(r))
+    bloodshot.Camera3D.photograph(eye,aim,r-0.066-0.078*reveal,0.36,0.417,7.1)
+}

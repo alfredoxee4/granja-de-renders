@@ -1,0 +1,74 @@
+/// Cada cuadrante de las imágenes nativas aporta color y microrelieve al material.
+namespace bloodshot.desayuno
+
+priv struct Tex {
+    color:bloodshot.Map3D = bloodshot.Map3D {}
+    normal:bloodshot.Map3D = bloodshot.Map3D {}
+}
+priv fn texture(mut g:bloodshot.Geometry3D,img:bloodshot.DecodedImage,part:u64,relief:f32) -> Tex fails {bloodshot.Error} {
+    let full=part==4
+    let w=if full { img.width.to_u64() } else { img.width.to_u64()/2-10 }
+    let h=if full { img.height.to_u64() } else { img.height.to_u64()/2-10 }
+    let lx=if full {0u64} else {(part%2)*(w+10)+5}
+    let ly=if full {0u64} else {(part/2)*(h+10)+5}
+    let pixels=Vec.with_capacity<u8>(w*h*4)
+    let height=bloodshot.Field2D.zeros(w.to_u32(),h.to_u32())
+    let src=img.rgba.view_of()
+    for y in 0..h {
+        for x in 0..w {
+            let n=((y+ly)*img.width.to_u64()+x+lx)*4
+            pixels.push(src[n]); pixels.push(src[n+1]); pixels.push(src[n+2]); pixels.push(255u8)
+            height.set(x.to_u32(),y.to_u32(),(src[n].to_f32()*0.44+src[n+1].to_f32()*0.44+src[n+2].to_f32()*0.12)/255.0)
+        }
+    }
+    let c=g.image(w.to_u32(),h.to_u32(),pixels.view_of())?
+    let normal=height.to_slope(relief,.Repeat).upload_normal16(mut g)?
+    Tex {color:c.mirror(),normal:normal.mirror()}
+}
+priv fn load_materials(mut sc:Set,maps:bool) needs {bloodshot.Host} fails {bloodshot.Error} {
+    let t:Vec<Tex>=[]
+    if maps {
+        let a=bloodshot.decode_image_rgba("texturas/roble.png")?
+        let b=bloodshot.decode_image_rgba("texturas/sabores.png")?
+        let c=bloodshot.decode_image_rgba("texturas/taller.png")?
+        let d=bloodshot.decode_image_rgba("texturas/cocina.png")?
+        t.push(texture(mut sc.geometry,a,4,2.4)?)
+        for i in 0..4 {t.push(texture(mut sc.geometry,b,i,if i==0 {3.4} else {0.94})?)}
+        for i in 0..4 {t.push(texture(mut sc.geometry,c,i,0.98)?)}
+        for i in 0..4 {t.push(texture(mut sc.geometry,d,i,1.6)?)}
+    } else {
+        for _k in 0..13 { t.push(Tex {}) }
+    }
+    // Roble, masa, trufa, crema, líquido, esmalte, níquel, loza, goma, azulejo, lino, corcho, arce,
+    // tostado de los cantos, latón, cacao, piloto, junta, papel, migas, bandeja, rayas, trufa clara.
+    let ids=[0u64,1,2,3,4,5,6,7,8,9,10,11,12,1,6,2,7,9,7,1,6,8,2]
+    let colors=[
+        v(0.45,0.29,0.18),v(0.80,0.56,0.27),v(0.173,0.069,0.038),v(0.59,0.31,0.11),
+        v(0.12,0.042,0.013),v(0.72,0.064,0.048),v(0.48,0.50,0.51),v(0.88,0.84,0.75),
+        v(0.052,0.065,0.076),v(0.75,0.755,0.74),v(0.099,0.204,0.325),v(0.45,0.27,0.14),
+        v(0.84,0.54,0.21),v(0.59,0.32,0.135),v(0.79,0.51,0.216),v(0.188,0.07,0.02),
+        v(0.05,0.65,0.14),v(0.43,0.39,0.34),v(0.70,0.62,0.47),v(0.81,0.50,0.235),
+        v(0.195,0.18,0.176),v(0.07,0.035,0.012),v(0.30,0.14,0.08)]
+    let tint=[
+        v(0.73,0.806,0.89),v(1.00,1.00,0.97),v(0.90,0.72,0.67),v(1.0,1.0,0.97),
+        v(1.0,0.94,0.75),v(0.815,0.54,0.55),v(1.0,1.0,1.0),v(0.99,1.0,0.987),
+        v(0.65,0.70,0.74),v(0.89,0.93,0.955),v(0.91,1.0,1.0),v(0.78,0.70,0.67),
+        v(1.0,0.99,0.96),v(0.87,0.65,0.54),v(1.0,0.65,0.295),v(0.56,0.39,0.24),
+        v(0.024,0.74,0.18),v(0.46,0.419,0.351),v(0.843,0.847,0.71),v(1.0,0.906,0.87),
+        v(0.40,0.32,0.30),v(0.55,0.31,0.11),v(1.0,1.0,0.98)]
+    let rough=[0.45f32,0.72,0.285,0.27,0.16,0.285,0.202,0.215,0.48,0.29,0.71,0.74,0.47,0.73,0.217,0.58,0.205,0.74,0.67,0.73,0.285,0.6,0.302]
+    for i in 0..23 {
+        let src=t[ids[i]]
+        let metal=i==6 || i==14 || i==20
+        let m=bloodshot.Material3D {
+            albedo:if maps {tint[i]} else {colors[i]},roughness:if maps {rough[i]} else {0.58},
+            metallic:if metal && maps {0.94} else {0.0},albedo_map:src.color,normal_map:src.normal,
+            normal_strength:if maps {1.0} else {0.0},specular_aa:0.75,
+            specular_weight:if maps {1.0} else {0.48},
+            clearcoat:if maps && (i==5 || i==7 || i==2 || i==9) {0.36} else {0.0},
+            coat_roughness:0.151
+        }
+        sc.materials.push(move m)
+    }
+    sc.materials.push(bloodshot.Material3D {albedo:v(0.8,0.9,1.0),emission:v(1.94,2.19,2.46),albedo_map:t[9].color})
+}

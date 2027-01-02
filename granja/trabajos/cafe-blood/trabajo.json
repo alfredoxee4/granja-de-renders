@@ -1,0 +1,47 @@
+{
+  "nombre": "cafe-blood",
+  "tipo": "comando",
+  "comando": [
+    "{python}",
+    "comparar.py",
+    "{escena}",
+    "{cuadros}",
+    "{salida}"
+  ],
+  "paquetes": [
+    "bpy==5.3.1",
+    "pillow"
+  ],
+  "librerias": [
+    "libx11-6",
+    "libxrender1",
+    "libxrandr2",
+    "libxinerama1",
+    "libxcursor1",
+    "libxkbcommon-x11-0",
+    "libwayland-client0",
+    "libdecor-0-0",
+    "libfontconfig1"
+  ],
+  "formato": "PNG",
+  "bits": 8,
+  "fps": 60,
+  "ancho": 1080,
+  "alto": 1920,
+  "muestras": 128,
+  "semilla": 0,
+  "escenas": [
+    {
+      "escena": "Texturas",
+      "cuadros": "0-359"
+    },
+    {
+      "escena": "Base",
+      "cuadros": "0-359"
+    }
+  ],
+  "sha256": {
+    "Base": "d16a177ff8050ce9c6d7c0cffaf800ab05663c6bc0e024c842bca8a16af3433f",
+    "Texturas": "fb67d671d6cacdc7208626ca3d0c9a029342ce01ff7bddf4d29581301dc4aa13"
+  }
+}

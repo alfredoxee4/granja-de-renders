@@ -1,0 +1,56 @@
+/// Volcado nativo al pase de fotografía de Metal. Geometría, materiales, mapas y
+/// cámara se leen de la misma Scene que usa el trazador de rayos de Bloodshot.
+namespace bloodshot.desayuno
+
+@inline priv fn pack(mut bufout:Vec<u8>,a:u32) {
+    bufout.push((a & 255u32).to_u8())
+    bufout.push(((a >> 8u32) & 255u32).to_u8())
+    bufout.push(((a >> 16u32) & 255u32).to_u8())
+    bufout.push((a >> 24u32).to_u8())
+}
+priv fn xyz(mut out:Vec<u8>,a:bloodshot.V3,q:f32) {
+    pack(mut out,a.x.to_bits()); pack(mut out,a.y.to_bits()); pack(mut out,a.z.to_bits()); pack(mut out,q.to_bits())
+}
+priv fn dump_scene(s:bloodshot.Scene<Kitchen>,path:str) -> u8 needs {std.sys.Fs,std.sys.Stdio} {
+    let g=s.geometry
+    let r=s.rig
+    let out=Vec.with_capacity<u8>((g.vertices.len()+g.indices.len()+g.maps.len())*4+19000000)
+    pack(mut out,20270101u32)
+    pack(mut out,r.items.len().to_u32())
+    pack(mut out,r.materials.len().to_u32())
+    pack(mut out,g.map_count)
+    pack(mut out,g.vertices.len().to_u32())
+    pack(mut out,g.indices.len().to_u32())
+    pack(mut out,g.maps.len().to_u32())
+    pack(mut out,360u32)
+    for it in r.items.view_of() {
+        let b=it.id.index.to_u64()*4
+        for i in 0..4 { pack(mut out,g.spans[b+i]) }
+        pack(mut out,it.surface.to_u32()); pack(mut out,it.motion.to_u32())
+    }
+    for m in r.materials.view_of() {
+        xyz(mut out,m.albedo,m.roughness)
+        pack(mut out,m.albedo_map.index)
+        pack(mut out,m.metallic.to_bits())
+        pack(mut out,m.clearcoat.to_bits())
+        pack(mut out,m.specular_weight.to_bits())
+    }
+    for a in g.vertices.view_of() {pack(mut out,a.to_bits())}
+    for a in g.indices.view_of() {pack(mut out,a)}
+    for a in g.maps.view_of() {pack(mut out,a)}
+    for n in 0..1441u64 {
+        let f=n.to_f32()*0.25
+        let c=camera(f)
+        xyz(mut out,c.eye,c.fov_y_deg)
+        xyz(mut out,c.target,c.focus_distance)
+        for i in 0..43 {
+            let xf=pose(i,f)
+            xyz(mut out,xf.x,0.0); xyz(mut out,xf.y,0.0); xyz(mut out,xf.z,0.0); xyz(mut out,xf.origin,1.0)
+        }
+    }
+    try {std.sys.Fs.write_atomic(path,out.view_of())?} catch { _e => {
+        std.sys.Stdio.eprintln("No se pudo escribir la escena de Metal")
+        return 2u8
+    }}
+    0u8
+}

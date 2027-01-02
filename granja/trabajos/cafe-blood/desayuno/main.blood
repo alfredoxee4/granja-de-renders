@@ -1,0 +1,137 @@
+/// Un café a las siete. Una toma continua en Bloodshot para Alfredo.
+namespace bloodshot.desayuno
+
+priv struct Item {
+    id:bloodshot.MeshId
+    surface:u64
+    motion:u64
+}
+priv struct Set {
+    geometry:bloodshot.Geometry3D = bloodshot.Geometry3D {}
+    items:Vec<Item> = []
+    materials:Vec<bloodshot.Material3D> = []
+}
+pub struct Kitchen {
+    priv items:Vec<Item>
+    priv materials:Vec<bloodshot.Material3D>
+    priv card:bloodshot.MeshId
+    priv maps:bool
+}
+priv fn record(mut scene:Set, move shape:bloodshot.Mesh3D, surface:u64, motion:u64) {
+    let id=scene.geometry.add(move shape)
+    scene.items.push(Item {id,surface,motion})
+}
+priv fn prop(mut scene:Set, move shape:bloodshot.Mesh3D, surface:u64) {
+    record(mut scene,move shape,surface,0)
+}
+priv fn p(r:f32,y:f32) -> bloodshot.Profile3D { bloodshot.profile3d(r,y) }
+priv fn slab(mut m:bloodshot.Mesh3D,x:f32,y:f32,z:f32,w:f32,h:f32,d:f32,r:f32) {
+    m.push_beveled_box(v(w,h,d),r,4,at(x,y,z))
+}
+priv fn placed(mut m:bloodshot.Mesh3D,move shape:bloodshot.Mesh3D,xf:bloodshot.Transform3D) {
+    m.push_mesh(shape,xf)
+}
+priv fn sphere(mut m:bloodshot.Mesh3D,x:f32,y:f32,z:f32,w:f32,h:f32,d:f32) {
+    m.push_mesh(bloodshot.Mesh3D.sphere(1.0,1),at(x,y,z).scaled(w,h,d))
+}
+priv fn pose(m:u64,f:f32) -> bloodshot.Transform3D {
+    if m==1 { return ball(f) }
+    if m>=10 && m<24 { return cookie(m-10,f) }
+    if m==30 { return at(0.0,-push(f),0.0) }
+    if m==31 { return stream(f) }
+    if m==32 {
+        let r=surface_radius(f)
+        return at(X,level(f),Z).yaw(-curve((f-188.0)/159.0)*1.77).scaled(r,1.0,r)
+    }
+    if m==33 { return drop(f) }
+    if m==34 {
+        let a=curve((f-183.0)/7.0)*(1.0-curve((f-310.0)/14.0))
+        let w=0.001+a*(0.057+0.006*si(f*0.74))
+        return at(X,level(f)+0.008*a-0.004,Z).scaled(w,w*0.19,w)
+    }
+    if m>=40 && m<43 {
+        let i=(m-40).to_f32()
+        let q=frac((f-188.0)/31.0+i/3.0)
+        let fade=curve((f-188.0)/11.0)*(1.0-curve((f-318.0)/22.0))
+        let h=0.0057*si(q*std.f32.PI)*fade
+        let r=0.017+q*surface_radius(f)*0.94
+        return at(X,level(f)+h-0.004,Z).scaled(r,0.0045+0.003*h,r)
+    }
+    at(0.0,0.0,0.0)
+}
+priv fn illuminate(mut s:bloodshot.Scene3D,card:bloodshot.MeshId) {
+    let up=v(0.0,1.0,0.0)
+    let a=v(1.8,0.45,0.0)
+    s.directional(card,v(0.82,-0.96,-0.39),3.3,v(4.48,3.51,2.40))
+    s.area_light(card,v(-2.1,5.18,3.8),a,up,7.9,3.8,v(181.0,202.0,242.0))
+    s.area_light(card,v(6.97,3.96,-1.96),v(5.9,0.75,0.0),up,3.35,1.8,v(55.0,49.0,40.0))
+}
+priv fn draw_set(r:Kitchen,mut s:bloodshot.Scene3D,f:f32,e:f32) {
+    s.begin_shutter(camera(f),camera(e),bloodshot.Trace3D {
+        spp:24u32,bounces:4u32,denoise_passes:4u32,coverage_filter:0.66,
+        environment:v(0.27,0.286,0.33),zenith:v(0.075,0.09,0.13),exposure:1.02,
+        firefly_limit:7.5,filter_glossy:1.0,sample_key:.Some(570u64)
+    })
+    for it in r.items.view_of() {
+        let k=it.motion
+        if k==31 && (f<176.0 || f>=314.0) { continue }
+        if k==33 && (f<310.0 || f>=326.0) { continue }
+        if k>=40 && (f<188.0 || f>=341.0) { continue }
+        let mat=r.materials[it.surface].clone()
+        if it.surface==16 {
+            let on=curve((f-161.0)/4.0)
+            mat.emission=v(0.12,3.88,0.88).mul(on)
+            mat.albedo=v(0.022,0.14+0.55*on,0.048)
+        }
+        if k==0 { s.instance(it.id,at(0.0,0.0,0.0),mat) }
+        else { s.moving_instance_trs(it.id,pose(k,f),pose(k,e),mat) }
+    }
+    illuminate(mut s,r.card)
+}
+impl bloodshot.Painter for Kitchen {
+    fn draw(r:Kitchen,sample:bloodshot.Sample,mut stage:bloodshot.Stage,mut view:ui.View<bloodshot.PreviewMsg>) {
+        view.stack("Al primer toque",ui.Box {w:ui.Sizing.Fill,h:ui.Sizing.Fill}) { mut _scope =>
+            let f=bloodshot.secs(sample.t_ns)*60.0
+            draw_set(r,mut stage.scene3d,f,f+stage.shutter_s*60.0)
+            stage.set_cinema_grade(bloodshot.gpu.CinemaGrade {
+                log_contrast:1.069,bloom_threshold:1.62,bloom_intensity:0.052,
+                bloom_radius_px:22.0,vignette:0.157
+            })
+        }
+    }
+}
+priv fn build(maps:bool) -> bloodshot.Scene<Kitchen> needs {bloodshot.Host} fails {bloodshot.Error} {
+    let sc=Set {}
+    load_materials(mut sc,maps)?
+    kitchen(mut sc)
+    dominoes(mut sc)
+    espresso(mut sc)
+    let seq=bloodshot.Seq.new()
+    let _=seq.beat("Pendiente")
+    seq.seek(bloodshot.ms(1100)); let _=seq.beat("Primera galleta")
+    seq.seek(bloodshot.ms(2400)); let _=seq.beat("Botón")
+    seq.seek(bloodshot.ms(2950)); let _=seq.beat("Extracción")
+    seq.seek(bloodshot.ms(5400)); let _=seq.beat("Última gota")
+    seq.seek(bloodshot.ms(6000))
+    let card=sc.geometry.add(bloodshot.Mesh3D.panel())
+    let rig=Kitchen {items:move sc.items,materials:move sc.materials,card,maps}
+    let spec=bloodshot.CanvasSpec.hd1080p60()
+    spec.width_px=bloodshot.EvenPx(1080u32)
+    spec.height_px=bloodshot.EvenPx(1920u32)
+    spec.shutter_deg=bloodshot.ShutterDeg(144u16)
+    bloodshot.Scene<Kitchen> {
+        title:"Al primer toque",duration_ns:bloodshot.ms(6000),rig:move rig,
+        geometry:move sc.geometry,spec,tl:seq.compile_timeline()?,audio:[]
+    }
+}
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        let maps=(std.sys.Env.var("ACABADO") ?? "1")!="0"
+        let film=try { build(maps)? } catch { e => {
+            std.sys.Stdio.eprintln("Error de escena: ${e.detail}")
+            return 1u8
+        } }
+        if std.sys.Env.var("ESCENA_METAL") is .Some(path) {return dump_scene(film,path)}
+        bloodshot.run_cli(film)
+    }
+}
